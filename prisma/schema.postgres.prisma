@@ -1,0 +1,163 @@
+// Wayora Prisma Schema - PostgreSQL Production Target
+// Use this schema when connecting to PostgreSQL (Supabase, Neon, AWS RDS, Railway, etc.)
+// Set DATABASE_URL="postgresql://username:password@localhost:5432/wayora?schema=public"
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Trip {
+  id                  String                 @id @default(uuid())
+  title               String
+  origin              String
+  destination         String
+  destinationCountry  String?
+  startDate           String
+  endDate             String
+  durationDays        Int
+  travelersCount      Int                    @default(1)
+  travelerType        String                 @default("SOLO")
+  totalBudget         Float
+  currency            String                 @default("USD")
+  budgetTier          String                 @default("MODERATE")
+  pace                String                 @default("BALANCED")
+  interests           String                 // JSON string array
+  preferences         String?                // JSON string
+  notes               String?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  dayPlans            DayPlan[]
+  flights             FlightOption[]
+  accommodations      AccommodationOption[]
+  transits            TransitOption[]
+  budget              BudgetAllocation?
+  chatMessages        ChatMessage[]
+}
+
+model DayPlan {
+  id          String     @id @default(uuid())
+  tripId      String
+  dayNumber   Int
+  date        String
+  title       String
+  theme       String?
+  notes       String?
+  trip        Trip       @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  activities  Activity[]
+
+  @@index([tripId])
+}
+
+model Activity {
+  id              String   @id @default(uuid())
+  dayPlanId       String
+  timeSlot        String
+  title           String
+  description     String
+  category        String
+  cost            Float    @default(0)
+  durationMinutes Int      @default(90)
+  lat             Float?
+  lng             Float?
+  address         String?
+  bookingUrl      String?
+  isCustom        Boolean  @default(false)
+  providerSource  String   @default("DEMO")
+  providerName    String?
+  dayPlan         DayPlan  @relation(fields: [dayPlanId], references: [id], onDelete: Cascade)
+
+  @@index([dayPlanId])
+}
+
+model FlightOption {
+  id             String   @id @default(uuid())
+  tripId         String
+  airline        String
+  flightNumber   String
+  originIata     String
+  destIata       String
+  departureTime  String
+  arrivalTime    String
+  price          Float
+  currency       String   @default("USD")
+  stops          Int      @default(0)
+  cabinClass     String   @default("ECONOMY")
+  providerSource String   @default("DEMO")
+  providerName   String?
+  trip           Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId])
+}
+
+model AccommodationOption {
+  id             String   @id @default(uuid())
+  tripId         String
+  name           String
+  type           String   @default("HOTEL")
+  pricePerNight  Float
+  totalCost      Float
+  rating         Float    @default(4.5)
+  lat            Float?
+  lng            Float?
+  address        String?
+  providerSource String   @default("DEMO")
+  providerName   String?
+  trip           Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId])
+}
+
+model TransitOption {
+  id             String   @id @default(uuid())
+  tripId         String
+  type           String
+  operator       String
+  fromStation    String
+  toStation      String
+  durationMinutes Int
+  price          Float
+  providerSource String   @default("DEMO")
+  providerName   String?
+  trip           Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId])
+}
+
+model BudgetAllocation {
+  id               String   @id @default(uuid())
+  tripId           String   @unique
+  flightsTarget    Float
+  flightsActual    Float
+  staysTarget      Float
+  staysActual      Float
+  foodTarget       Float
+  foodActual       Float
+  activitiesTarget  Float
+  activitiesActual Float
+  transitTarget    Float
+  transitActual    Float
+  bufferTarget     Float
+  bufferActual     Float
+  totalTarget      Float
+  totalEstimated   Float
+  trip             Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model ChatMessage {
+  id            String   @id @default(uuid())
+  tripId        String
+  role          String
+  content       String
+  actionPayload String?
+  applied       Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  trip          Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId])
+}

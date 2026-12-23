@@ -1,0 +1,793 @@
+'use client';
+
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  TripWizardFormData,
+  TravelerType,
+  BudgetTier,
+  TravelPace,
+} from '@/lib/types/trip';
+import {
+  MapPin,
+  Calendar,
+  Users,
+  DollarSign,
+  Heart,
+  Sparkles,
+  ArrowRight,
+  ArrowLeft,
+  Check,
+  Plane,
+  Building,
+  Utensils,
+  Compass,
+} from 'lucide-react';
+
+const POPULAR_DESTINATIONS = [
+  { city: 'Tokyo', country: 'Japan', code: 'HND', tag: 'Neon & Heritage' },
+  { city: 'Paris', country: 'France', code: 'CDG', tag: 'Art & Romance' },
+  { city: 'Rome', country: 'Italy', code: 'FCO', tag: 'Ancient History' },
+  { city: 'New York', country: 'United States', code: 'JFK', tag: 'Urban Energy' },
+  { city: 'Bali', country: 'Indonesia', code: 'DPS', tag: 'Tropical Serenity' },
+  { city: 'London', country: 'United Kingdom', code: 'LHR', tag: 'Royalty & Culture' },
+];
+
+const INTEREST_OPTIONS = [
+  { id: 'CULTURE', label: 'Historic & Cultural Heritage', icon: '🏛️' },
+  { id: 'FOOD', label: 'Culinary & Local Gastronomy', icon: '🍣' },
+  { id: 'NATURE', label: 'Nature & Scenic Landscapes', icon: '🌿' },
+  { id: 'ADVENTURE', label: 'Adventure & Active Outdoor', icon: '🧗' },
+  { id: 'RELAXATION', label: 'Wellness, Spas & Leisure', icon: '🧘' },
+  { id: 'NIGHTLIFE', label: 'Nightlife & Live Performances', icon: '🍸' },
+  { id: 'SHOPPING', label: 'Artisan Markets & Boutiques', icon: '🛍️' },
+  { id: 'PHOTOGRAPHY', label: 'Architecture & Panoramic Views', icon: '📸' },
+];
+
+export function TripWizard() {
+  const router = useRouter();
+  const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  // Default dates: next week for 5 days
+  const today = new Date();
+  const defaultStart = new Date(today.getTime() + 7 * 86400000).toISOString().split('T')[0];
+  const defaultEnd = new Date(today.getTime() + 12 * 86400000).toISOString().split('T')[0];
+
+  const [formData, setFormData] = useState<TripWizardFormData>({
+    origin: 'New York (JFK)',
+    destination: 'Tokyo',
+    destinationCountry: 'Japan',
+    startDate: defaultStart,
+    endDate: defaultEnd,
+    travelersCount: 2,
+    travelerType: 'COUPLE',
+    totalBudget: 3200,
+    currency: 'USD',
+    budgetTier: 'MODERATE',
+    pace: 'BALANCED',
+    interests: ['CULTURE', 'FOOD', 'NATURE'],
+    preferences: {
+      dietary: [],
+      accommodationType: 'HOTEL',
+      transitPreference: 'ANY',
+      mobilityNeeds: false,
+      indoorPreference: false,
+      notes: '',
+    },
+  });
+
+  // Calculate days accurately using UTC date boundaries
+  const startMs = Date.parse(formData.startDate);
+  const endMs = Date.parse(formData.endDate);
+  const diffDays =
+    !isNaN(startMs) && !isNaN(endMs) && endMs >= startMs
+      ? Math.max(1, Math.round((endMs - startMs) / 86400000))
+      : 5;
+
+  function toggleInterest(id: string) {
+    setFormData((prev) => {
+      const exists = prev.interests.includes(id);
+      return {
+        ...prev,
+        interests: exists ? prev.interests.filter((i) => i !== id) : [...prev.interests, id],
+      };
+    });
+  }
+
+  async function handleGenerateTrip() {
+    setIsSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+      if (data.success && data.trip?.id) {
+        router.push(`/trip/${data.trip.id}`);
+      } else {
+        setErrorMsg(data.error || 'Failed to generate itinerary. Please try again.');
+        setIsSubmitting(false);
+      }
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Network error generating trip.');
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <div style={{ maxWidth: '840px', margin: '0 auto' }}>
+      {/* Step Indicator Progress Bar */}
+      <div
+        className="glass-panel"
+        style={{
+          padding: '1.25rem 1.5rem',
+          marginBottom: '2rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          position: 'relative',
+        }}
+      >
+        {[
+          { num: 1, title: 'Destination', icon: MapPin },
+          { num: 2, title: 'Travelers', icon: Users },
+          { num: 3, title: 'Budget', icon: DollarSign },
+          { num: 4, title: 'Interests', icon: Heart },
+          {/*
+          { num: 5, title: 'Preferences', icon: Settings2 },
+        */}
+        { num: 5, title: 'Preferences' },
+          { num: 6, title: 'Review', icon: Sparkles },
+        ].map((s) => {
+          const Icon = s.icon;
+          const isDone = s.num < step;
+          const isCurrent = s.num === step;
+
+          return (
+            <div
+              key={s.num}
+              onClick={() => s.num < step && setStep(s.num)}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.35rem',
+                cursor: s.num < step ? 'pointer' : 'default',
+                opacity: isCurrent || isDone ? 1 : 0.45,
+              }}
+            >
+              <div
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  backgroundColor: isCurrent
+                    ? '#0B6B50'
+                    : isDone
+                    ? '#EDF4EF'
+                    : '#EFF5EC',
+                  color: isCurrent ? '#FFFFFF' : isDone ? '#0B6B50' : '#526356',
+                  border: `2px solid ${
+                    isCurrent
+                      ? '#0B6B50'
+                      : isDone
+                      ? '#C6B58A'
+                      : '#DCE8DF'
+                  }`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 800,
+                  fontSize: '0.85rem',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {isDone ? <Check size={16} /> : <Icon size={16} />}
+              </div>
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  fontWeight: 600,
+                  color: isCurrent ? '#0B6B50' : 'var(--text-muted)',
+                }}
+              >
+                {s.title}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {errorMsg && (
+        <div
+          style={{
+            padding: '1rem',
+            backgroundColor: 'rgba(244, 63, 94, 0.15)',
+            border: '1px solid rgba(244, 63, 94, 0.3)',
+            borderRadius: 'var(--radius-md)',
+            color: '#fb7185',
+            fontSize: '0.85rem',
+            marginBottom: '1.5rem',
+          }}
+        >
+          {errorMsg}
+        </div>
+      )}
+
+      {/* Step Content Container */}
+      <div className="glass-panel" style={{ padding: '2.5rem', minHeight: '440px' }}>
+        {/* STEP 1: DESTINATION & DATES */}
+        {step === 1 && (
+          <div className="animate-fade-in">
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Where and when are you traveling?</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+              Choose your departure point, destination, and travel timeline.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+              <div>
+                <label className="form-label">Departure Origin (Airport / City)</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.origin}
+                  onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="form-label">Destination City</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.destination}
+                  onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
+                />
+              </div>
+            </div>
+
+            {/* Quick Popular Destination Chips */}
+            <div style={{ marginBottom: '1.75rem' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Quick Popular Destinations:
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                {POPULAR_DESTINATIONS.map((d) => {
+                  const isSelected = formData.destination.toLowerCase() === d.city.toLowerCase();
+                  return (
+                    <button
+                      key={d.city}
+                      type="button"
+                      onClick={() => setFormData({ ...formData, destination: d.city, destinationCountry: d.country })}
+                      style={{
+                        padding: '0.5rem 1rem',
+                        borderRadius: 'var(--radius-full)',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                      backgroundColor: isSelected ? '#0B6B50' : '#FFFFFF',
+                      color: isSelected ? '#FFFFFF' : '#263A32',
+                      border: isSelected ? '1.5px solid #0B6B50' : '1px solid #DCE8DF',
+                        transition: 'all 0.15s ease',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                      }}
+                    >
+                      <span style={{ color: isSelected ? '#FFFFFF' : '#263A32', fontWeight: 700 }}>
+                        {d.city} ({d.country})
+                      </span>
+                      <span style={{ color: isSelected ? 'rgba(255, 255, 255, 0.7)' : '#C6B58A' }}>•</span>
+                      <span style={{                         color: isSelected ? '#EDF4EF' : '#0B6B50', fontWeight: 600, fontSize: '0.78rem' }}>
+            {d.tag}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
+              <div>
+                <label className="form-label">Start Date</label>
+                <input
+                  type="date"
+                  className="form-input"
+                  value={formData.startDate}
+                  onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="form-label">End Date</label>
+                <input
+                  type="date"
+                  className="form-input"
+                  value={formData.endDate}
+                  onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#0B6B50', fontWeight: 600 }}>
+              🗓️ Calculated trip length: {diffDays} Days
+            </div>
+          </div>
+        )}
+
+        {/* STEP 2: TRAVELERS */}
+        {step === 2 && (
+          <div className="animate-fade-in">
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Who is joining the adventure?</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+              Wayora customizes activity pacing, venue selections, and logistics according to your travel group.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem', marginBottom: '1.75rem' }}>
+              {[
+                { type: 'SOLO' as TravelerType, title: 'Solo Explorer', desc: 'Social spots, flexible walks', icon: '🎒' },
+                { type: 'COUPLE' as TravelerType, title: 'Couple / Romance', desc: 'Intimate dining, scenic sunsets', icon: '🥂' },
+                { type: 'FAMILY' as TravelerType, title: 'Family with Kids', desc: 'Child-friendly, relaxed pacing', icon: '🧸' },
+                { type: 'FRIENDS' as TravelerType, title: 'Group of Friends', desc: 'Nightlife, shared adventures', icon: '🎉' },
+              ].map((t) => {
+                const isSelected = formData.travelerType === t.type;
+                return (
+                  <div
+                    key={t.type}
+                    onClick={() => setFormData({ ...formData, travelerType: t.type })}
+                    className="glass-card"
+                    style={{
+                      padding: '1.25rem',
+                      cursor: 'pointer',
+                      border: `2px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
+                      backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                      boxShadow: isSelected ? 'var(--shadow-sm)' : 'none',
+                    }}
+                  >
+                    <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>{t.icon}</div>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#263A32', marginBottom: '0.25rem' }}>
+                      {t.title}
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: '#748078' }}>{t.desc}</div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div>
+              <label className="form-label">Total Number of Travelers</label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <input
+                  type="number"
+                  min="1"
+                  max="16"
+                  className="form-input"
+                  style={{ maxWidth: '140px' }}
+                  value={formData.travelersCount}
+                  onChange={(e) => setFormData({ ...formData, travelersCount: parseInt(e.target.value, 10) || 1 })}
+                />
+                <span style={{ color: '#748078', fontSize: '0.85rem' }}>
+                  {formData.travelersCount === 1 ? 'traveler' : 'travelers in party'}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 3: BUDGET */}
+        {step === 3 && (
+          <div className="animate-fade-in">
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>What is your budget & spending tier?</h3>
+            <p style={{ color: '#748078', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+              We optimize allocation across flights, stays, dining, and activities with zero hidden fees.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.25rem', marginBottom: '1.75rem' }}>
+              <div>
+                <label className="form-label">Total Trip Budget</label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type="number"
+                    min="200"
+                    step="50"
+                    className="form-input"
+                    style={{ fontSize: '1.15rem', fontWeight: 700 }}
+                    value={formData.totalBudget}
+                    onChange={(e) => setFormData({ ...formData, totalBudget: parseFloat(e.target.value) || 1000 })}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="form-label">Currency</label>
+                <select
+                  className="form-input"
+                  value={formData.currency}
+                  onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
+                >
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="INR">INR (₹)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="CAD">CAD (C$)</option>
+                </select>
+              </div>
+            </div>
+
+            <label className="form-label" style={{ marginBottom: '0.75rem' }}>Travel Tier / Style</label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+              {[
+                { tier: 'BUDGET' as BudgetTier, label: 'Backpacker / Saver', desc: 'Hostels, street food, public transit', icon: '🪙' },
+                { tier: 'MODERATE' as BudgetTier, label: 'Balanced Comfort', desc: '3-4★ boutique hotels, quality bistros', icon: '⭐' },
+                { tier: 'LUXURY' as BudgetTier, label: 'Luxury & Fine Living', desc: '5★ resorts, private tours, fine dining', icon: '💎' },
+              ].map((b) => {
+                const isSelected = formData.budgetTier === b.tier;
+                return (
+                  <div
+                    key={b.tier}
+                    onClick={() => setFormData({ ...formData, budgetTier: b.tier })}
+                    className="glass-card"
+                    style={{
+                      padding: '1.25rem',
+                      cursor: 'pointer',
+                      border: `2px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
+                      backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                    }}
+                  >
+                    <div style={{ fontSize: '1.5rem', marginBottom: '0.4rem' }}>{b.icon}</div>
+                    <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#263A32', marginBottom: '0.2rem' }}>
+                      {b.label}
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: '#748078' }}>{b.desc}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* STEP 4: INTERESTS & PACE */}
+        {step === 4 && (
+          <div className="animate-fade-in">
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Interests & Travel Pacing</h3>
+            <p style={{ color: '#748078', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+              Select everything that excites you. We use this to curate day themes and recommendations.
+            </p>
+
+            <label className="form-label" style={{ marginBottom: '0.65rem' }}>Select Interests</label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', marginBottom: '1.75rem' }}>
+              {INTEREST_OPTIONS.map((opt) => {
+                const isSelected = formData.interests.includes(opt.id);
+                return (
+                  <div
+                    key={opt.id}
+                    onClick={() => toggleInterest(opt.id)}
+                    className="glass-card"
+                    style={{
+                      padding: '0.85rem 1rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                    border: `1.5px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
+                    backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                    }}
+                  >
+                    <span style={{ fontSize: '1.25rem' }}>{opt.icon}</span>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 600, color: isSelected ? 'var(--primary)' : 'var(--text-main)' }}>
+                      {opt.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <label className="form-label" style={{ marginBottom: '0.65rem' }}>Daily Travel Pace</label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+              {[
+                { pace: 'RELAXED' as TravelPace, label: 'Relaxed & Leisurely', desc: '1-2 major sights/day, lots of cafe breaks', icon: '☕' },
+                { pace: 'BALANCED' as TravelPace, label: 'Balanced & Steady', desc: '3-4 sights/day, optimal exploration', icon: '⚖️' },
+                { pace: 'PACKED' as TravelPace, label: 'High Energy & Packed', desc: '5+ sights/day, maximize every hour', icon: '⚡' },
+              ].map((p) => {
+                const isSelected = formData.pace === p.pace;
+                return (
+                  <div
+                    key={p.pace}
+                    onClick={() => setFormData({ ...formData, pace: p.pace })}
+                    className="glass-card"
+                    style={{
+                      padding: '1rem',
+                      cursor: 'pointer',
+                      border: `2px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
+                      backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                    }}
+                  >
+                    <div style={{ fontSize: '1.3rem', marginBottom: '0.3rem' }}>{p.icon}</div>
+                    <div style={{ fontWeight: 800, fontSize: '0.88rem', color: '#263A32', marginBottom: '0.2rem' }}>
+                      {p.label}
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: '#748078' }}>{p.desc}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* STEP 5: PREFERENCES & CONSTRAINTS */}
+        {step === 5 && (
+          <div className="animate-fade-in">
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Logistics, Stays & Constraints</h3>
+            <p style={{ color: '#748078', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+              Fine-tune lodging, transit preferences, and special accessibility requirements.
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+              <div>
+                <label className="form-label">Accommodation Style</label>
+                <select
+                  className="form-input"
+                  value={formData.preferences?.accommodationType || 'HOTEL'}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      preferences: { ...formData.preferences, accommodationType: e.target.value as any },
+                    })
+                  }
+                >
+                  <option value="HOTEL">Traditional Hotel (3-4 Star)</option>
+                  <option value="BOUTIQUE">Boutique & Heritage Hotel</option>
+                  <option value="RESORT">Scenic Resort & Spa</option>
+                  <option value="HOSTEL">Social Hostel / Pod Stay</option>
+                  <option value="APARTMENT">Furnished City Apartment</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="form-label">Transit Preference</label>
+                <select
+                  className="form-input"
+                  value={formData.preferences?.transitPreference || 'ANY'}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      preferences: { ...formData.preferences, transitPreference: e.target.value as any },
+                    })
+                  }
+                >
+                  <option value="ANY">Best Mix (Flights, Trains, Metro)</option>
+                  <option value="TRAIN">Scenic Trains & High-Speed Rail</option>
+                  <option value="FLIGHT">Direct Flight Priority</option>
+                  <option value="BUS">Budget Coach & Transit Passes</option>
+                </select>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '1.5rem' }}>
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.65rem',
+                  fontSize: '0.88rem',
+                  color: '#263A32',
+                  cursor: 'pointer',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={formData.preferences?.mobilityNeeds || false}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      preferences: { ...formData.preferences, mobilityNeeds: e.target.checked },
+                    })
+                  }
+                  style={{ width: '18px', height: '18px', accentColor: '#0B6B50' }}
+                />
+                <span>Accessibility Priority (Step-free access, elevator venues, minimal walking)</span>
+              </label>
+
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.65rem',
+                  fontSize: '0.88rem',
+                  color: '#263A32',
+                  cursor: 'pointer',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={formData.preferences?.indoorPreference || false}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      preferences: { ...formData.preferences, indoorPreference: e.target.checked },
+                    })
+                  }
+                  style={{ width: '18px', height: '18px', accentColor: '#0B6B50' }}
+                />
+                <span>Prioritize Weather-Protected & Indoor Venues</span>
+              </label>
+            </div>
+
+            <div>
+              <label className="form-label">Custom Notes or Special Requests</label>
+              <textarea
+                className="form-input"
+                rows={2}
+                value={formData.preferences?.notes || ''}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    preferences: { ...formData.preferences, notes: e.target.value },
+                  })
+                }
+              />
+            </div>
+          </div>
+        )}
+
+        {/* STEP 6: REVIEW & GENERATE */}
+        {step === 6 && (
+          <div className="animate-fade-in">
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Ready to generate your journey!</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+              Wayora will assemble flight options, lodging, day-by-day routes, and budget balance.
+            </p>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gap: '1rem',
+                backgroundColor: '#EDF4EF',
+                padding: '1.25rem',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border-light)',
+                marginBottom: '1.5rem',
+              }}
+            >
+              <div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Destination & Dates</div>
+                <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-main)' }}>
+                  {formData.destination} ({diffDays} Days)
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  From: {formData.origin}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Travelers & Pace</div>
+                <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-main)' }}>
+                  {formData.travelersCount} Travelers • {formData.travelerType}
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  Pace: {formData.pace}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Budget & Tier</div>
+                <div style={{ fontWeight: 800, fontSize: '1rem',                   color: '#0B6B50' }}>
+                  {formData.currency} {formData.totalBudget.toLocaleString()}
+                </div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  Tier: {formData.budgetTier}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+                Key Focus Areas:
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                {formData.interests.map((i) => (
+                  <span
+                    key={i}
+                    style={{
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      padding: '4px 12px',
+                      borderRadius: 'var(--radius-full)',
+                      backgroundColor: '#EDF4EF',
+                      color: '#0B6B50',
+                      border: '1px solid #DCE8DF',
+                    }}
+                  >
+                    {i}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div
+              style={{
+                padding: '0.85rem 1rem',
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: '#FAFAF5',
+                border: '1px solid var(--border-subtle)',
+                fontSize: '0.82rem',
+                color: '#748078',
+                marginBottom: '1rem',
+              }}
+            >
+              ℹ️ <b>Transparency Note:</b> Wayora queries available official APIs (Amadeus, Google Places, OpenWeather). When live credentials are unset, deterministic, verified demo data is provided with clear [DEMO DATA] labels.
+            </div>
+          </div>
+        )}
+
+        {/* Wizard Navigation Footer */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginTop: '2rem',
+            borderTop: '1px solid var(--border-subtle)',
+            paddingTop: '1.5rem',
+          }}
+        >
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => setStep(step - 1)}
+              className="btn-secondary"
+              disabled={isSubmitting}
+            >
+              <ArrowLeft size={16} /> Back
+            </button>
+          ) : (
+            <div />
+          )}
+
+              {step < 6 ? (
+            <button
+              type="button"
+              onClick={() => setStep(step + 1)}
+              className="btn-primary"
+            >
+              Continue <ArrowRight size={16} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleGenerateTrip}
+              className="btn-primary"
+              disabled={isSubmitting}
+              style={{
+                backgroundColor: '#0B6B50',
+                padding: '0.85rem 2rem',
+                fontSize: '1.02rem',
+              }}
+            >
+              {isSubmitting ? (
+                <>
+                  <Sparkles size={18} className="animate-spin" />
+                  Generating Itinerary...
+                </>
+              ) : (
+                <>
+                  <Sparkles size={18} />
+                  Generate Wayora Itinerary
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
