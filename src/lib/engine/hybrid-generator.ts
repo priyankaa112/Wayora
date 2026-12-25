@@ -183,7 +183,9 @@ export async function generateHybridTrip(form: TripWizardFormData): Promise<Trip
     const sequenced = scheduleDayChronologically(
       sequenceDayActivities(rawDayActivities).map((act) => ({
         ...act,
-        imageUrl: act.imageUrl || getAttractionImageUrl(act.category, destinationData.city),
+        imageUrl:
+          act.imageUrl ||
+          (act.providerSource === 'LIVE' ? undefined : getAttractionImageUrl(act.category, destinationData.city)),
       }))
     );
     const dayTotalCost = sequenced.reduce((sum, act) => sum + act.cost, 0);

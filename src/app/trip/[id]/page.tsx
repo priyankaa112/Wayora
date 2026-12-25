@@ -10,6 +10,7 @@ import {
   AccommodationOptionItem,
 } from '@/lib/types/trip';
 import { DayTimeline } from '@/components/Itinerary/DayTimeline';
+import { FloatingActionBar } from '@/components/Itinerary/FloatingActionBar';
 import { TripRouteMap } from '@/components/Map/TripRouteMap';
 import { BudgetOptimizer } from '@/components/Budget/BudgetOptimizer';
 import { MultiModalRouteNavigator } from '@/components/Transport/MultiModalRouteNavigator';
@@ -309,71 +310,6 @@ export default function TripDetailPage() {
                 </span>
               )}
             </div>
-
-            {/* Primary Itinerary Actions */}
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                onClick={() => setIsEditMode((v) => !v)}
-                className={isEditMode ? 'btn-sage' : 'btn-secondary'}
-                style={{ padding: '0.45rem 0.9rem', fontSize: '0.82rem' }}
-              >
-                <Pencil size={14} />
-                {isEditMode ? 'Editing On' : 'Edit Itinerary'}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  scrollToSection('section-daywise');
-                  setAddTrigger((n) => n + 1);
-                }}
-                className="btn-secondary"
-                style={{ padding: '0.45rem 0.9rem', fontSize: '0.82rem' }}
-              >
-                <Plus size={14} /> Add Activity
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleUpdateTrip(trip, 'Itinerary saved to database.')}
-                disabled={isSaving}
-                className="btn-secondary"
-                style={{ padding: '0.45rem 0.9rem', fontSize: '0.82rem' }}
-              >
-                <Save size={14} /> {isSaving ? 'Saving...' : 'Save Trip'}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDownloadPDF}
-                className="btn-primary"
-                style={{ padding: '0.45rem 1rem', fontSize: '0.82rem' }}
-                title="Download complete updated itinerary as PDF"
-              >
-                <FileDown size={14} /> Download as PDF
-              </button>
-
-              <button
-                type="button"
-                onClick={handleShareJSON}
-                className="btn-secondary"
-                style={{ padding: '0.45rem 0.85rem', fontSize: '0.82rem' }}
-                title="Copy shareable trip JSON"
-              >
-                <Share2 size={14} />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCloneTrip}
-                className="btn-secondary"
-                style={{ padding: '0.45rem 0.85rem', fontSize: '0.82rem' }}
-                title="Duplicate this trip"
-              >
-                <Copy size={14} />
-              </button>
-            </div>
           </div>
 
           {/* Section Quick-Jump Navigation */}
@@ -406,6 +342,21 @@ export default function TripDetailPage() {
           </div>
         </div>
       </div>
+
+      {/* Vertical Floating Action Toolbar (Desktop) / Expandable FAB (Mobile) */}
+      <FloatingActionBar
+        isEditMode={isEditMode}
+        isSaving={isSaving}
+        onToggleEdit={() => setIsEditMode((v) => !v)}
+        onAddActivity={() => {
+          scrollToSection('section-daywise');
+          setAddTrigger((n) => n + 1);
+        }}
+        onSaveTrip={() => handleUpdateTrip(trip, 'Itinerary saved to database.')}
+        onDownloadPDF={handleDownloadPDF}
+        onShare={handleShareJSON}
+        onCopy={handleCloneTrip}
+      />
 
       {/* Main Container: All 6 Organized Sections */}
       <div className="container" style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '2.75rem' }}>

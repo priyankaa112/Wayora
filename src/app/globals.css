@@ -368,6 +368,24 @@ select, input[type="checkbox"], input[type="radio"],
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Ensure Navbar desktop links & mobile menu toggle always apply reliably */
+.desktop-nav {
+  display: none;
+}
+
+.mobile-menu-btn {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: flex !important;
+  }
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
+
 /* Mobile responsiveness & touch-friendly polish */
 @media (max-width: 768px) {
   .container {
