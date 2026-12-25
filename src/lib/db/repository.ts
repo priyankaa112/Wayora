@@ -509,7 +509,7 @@ async function hydrateTripMetadata(
     const rawActivities = (cachedDp?.activities?.length ? cachedDp.activities : dp.activities).map((act) => ({
       ...act,
       destinationArea: act.destinationArea || area,
-      imageUrl: act.imageUrl || getAttractionImageUrl(act.category, destData.city),
+      imageUrl: act.imageUrl || undefined,
     }));
     const scheduledActivities = scheduleDayChronologically(rawActivities);
     const dailyCost = scheduledActivities.reduce((s, a) => s + a.cost, 0);

@@ -51,7 +51,7 @@ export function SafeImage({
       >
         {variant === 'stay' ? <Building size={24} color="#0B6B50" /> : <MapPin size={22} color="#0B6B50" />}
         <span style={{ fontSize: '0.72rem', fontWeight: 700, lineHeight: 1.25, maxWidth: '90%' }}>
-          {fallbackLabel || alt}
+          {variant === 'stay' ? (fallbackLabel || 'Photo unavailable') : 'Photo unavailable'}
         </span>
       </div>
     );

@@ -14,7 +14,6 @@ import { FloatingActionBar } from '@/components/Itinerary/FloatingActionBar';
 import { TripRouteMap } from '@/components/Map/TripRouteMap';
 import { BudgetOptimizer } from '@/components/Budget/BudgetOptimizer';
 import { MultiModalRouteNavigator } from '@/components/Transport/MultiModalRouteNavigator';
-import { TripAssistantChat } from '@/components/Chat/TripAssistantChat';
 import { BadgeLiveDemo } from '@/components/BadgeLiveDemo';
 import { DualPrice } from '@/components/DualPrice';
 import { SafeImage } from '@/components/SafeImage';
@@ -359,7 +358,7 @@ export default function TripDetailPage() {
       />
 
       {/* Main Container: All 6 Organized Sections */}
-      <div className="container" style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '2.75rem' }}>
+      <div className="container trip-detail-container" style={{ marginTop: '2rem', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', gap: '2.75rem' }}>
         {/* SECTION A: TRIP OVERVIEW */}
         <section id="section-overview" className="glass-panel" style={{ padding: '2rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
@@ -852,17 +851,6 @@ export default function TripDetailPage() {
           />
         </section>
       </div>
-
-      {/* Persistent Copilot Chatbot */}
-      <TripAssistantChat
-        trip={trip}
-        activeDay={activeDay}
-        onTripUpdated={(updatedTrip) => {
-          setTrip(updatedTrip);
-          setSaveSuccessMsg('Itinerary updated by Copilot.');
-          setTimeout(() => setSaveSuccessMsg(''), 3000);
-        }}
-      />
     </div>
   );
 }

@@ -410,6 +410,20 @@ select, input[type="checkbox"], input[type="radio"],
   }
 }
 
+html {
+  scroll-padding-top: 96px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 769px) {
+  .trip-detail-container {
+    padding-right: 4.5rem;
+  }
+}
+
 html, body {
   overflow-x: hidden;
 }

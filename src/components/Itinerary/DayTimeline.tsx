@@ -160,7 +160,7 @@ export function DayTimeline({
         lat: chosen.lat,
         lng: chosen.lng,
         address: chosen.address,
-        imageUrl: getAttractionImageUrl(chosen.category, destData.city),
+        imageUrl: undefined,
         destinationArea: chosen.destinationArea || dp.destinationArea,
         providerSource: 'DEMO',
         providerName: 'Curated Replacement',
@@ -199,7 +199,7 @@ export function DayTimeline({
       };
       replacement = {
         ...chosen,
-        imageUrl: getAttractionImageUrl(chosen.category, destData.city),
+        imageUrl: undefined,
         providerSource: 'DEMO',
         providerName: 'Curated Alternative',
       };
@@ -264,7 +264,7 @@ export function DayTimeline({
       lat: att.lat,
       lng: att.lng,
       address: att.address,
-      imageUrl: getAttractionImageUrl(att.category, destData.city),
+      imageUrl: undefined,
       destinationArea: att.destinationArea || newArea,
       providerSource: 'DEMO',
       providerName: 'Wayora Curated Knowledge',
@@ -303,7 +303,7 @@ export function DayTimeline({
       cost: newAct.cost || 0,
       durationMinutes: newAct.durationMinutes || 60,
       address: newAct.address || `${trip.destination} Central`,
-      imageUrl: getAttractionImageUrl(category, trip.destination),
+      imageUrl: undefined,
       destinationArea: dp.destinationArea,
       isCustom: true,
       providerSource: 'DEMO',

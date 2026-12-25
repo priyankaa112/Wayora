@@ -180,12 +180,11 @@ export async function generateHybridTrip(form: TripWizardFormData): Promise<Trip
     }
 
     // Sequence activities geographically and schedule chronological times/distances/transport
+    // Strictly preserve real Google Places photos only (never substitute unrelated stock images)
     const sequenced = scheduleDayChronologically(
       sequenceDayActivities(rawDayActivities).map((act) => ({
         ...act,
-        imageUrl:
-          act.imageUrl ||
-          (act.providerSource === 'LIVE' ? undefined : getAttractionImageUrl(act.category, destinationData.city)),
+        imageUrl: act.imageUrl || undefined,
       }))
     );
     const dayTotalCost = sequenced.reduce((sum, act) => sum + act.cost, 0);
