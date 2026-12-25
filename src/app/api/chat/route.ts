@@ -4,6 +4,8 @@ import { processChatRefinement } from '@/lib/engine/chat-engine';
 import { ChatRefinementRequest } from '@/lib/types/chat';
 import { ActivityItem, DayPlanItem } from '@/lib/types/trip';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(req: NextRequest) {
   try {
     const body: ChatRefinementRequest = await req.json();
