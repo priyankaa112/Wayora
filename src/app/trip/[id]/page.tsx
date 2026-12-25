@@ -20,6 +20,7 @@ import { SafeImage } from '@/components/SafeImage';
 import { inferDestinationCurrency } from '@/lib/engine/currency';
 import { formatDateWithWeekday, recalculateBudgetFromTrip } from '@/lib/engine/rules';
 import { getStayImageUrl } from '@/lib/data/media';
+import { getClientTrip, saveClientTrip } from '@/lib/storage/client-trips';
 import {
   Calendar,
   Share2,
@@ -59,25 +60,47 @@ export default function TripDetailPage() {
   useEffect(() => {
     if (!id) return;
 
-    fetch(`/api/trips/${id}`)
-      .then((res) => {
-        if (!res.ok) {
-          return res.text().then((text) => {
-            console.error('[TripDetail] Load error:', res.status, text);
-            throw new Error(`Server error: ${res.status}`);
-          });
+    fetch(`/api/trips/${id}`, { cache: 'no-store' })
+      .then(async (res) => {
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.trip) {
+            setTrip(data.trip);
+            saveClientTrip(data.trip);
+            if (data.trip.accommodations?.[0]?.id) {
+              setSelectedStayId(data.trip.accommodations[0].id);
+            }
+            return;
+          }
         }
-        return res.json();
+        // Fallback: check local saved trips (handles Vercel serverless cross-container cold starts)
+        const localTrip = getClientTrip(id);
+        if (localTrip) {
+          setTrip(localTrip);
+          if (localTrip.accommodations?.[0]?.id) {
+            setSelectedStayId(localTrip.accommodations[0].id);
+          }
+          // Re-sync to server storage in background
+          fetch('/api/trips', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(localTrip),
+          }).catch(() => {});
+          return;
+        }
+        const text = await res.text().catch(() => '');
+        console.error('[TripDetail] Load error:', res.status, text);
       })
-      .then((data) => {
-        if (data.success && data.trip) {
-          setTrip(data.trip);
-          if (data.trip.accommodations?.[0]?.id) {
-            setSelectedStayId(data.trip.accommodations[0].id);
+      .catch((err) => {
+        console.error('Failed to load trip:', err);
+        const localTrip = getClientTrip(id);
+        if (localTrip) {
+          setTrip(localTrip);
+          if (localTrip.accommodations?.[0]?.id) {
+            setSelectedStayId(localTrip.accommodations[0].id);
           }
         }
       })
-      .catch((err) => console.error('Failed to load trip:', err))
       .finally(() => setIsLoading(false));
   }, [id]);
 
@@ -88,6 +111,7 @@ export default function TripDetailPage() {
       updatedAt: new Date().toISOString(),
     };
     setTrip(syncedTrip);
+    saveClientTrip(syncedTrip);
     setIsSaving(true);
     try {
       const res = await fetch(`/api/trips/${syncedTrip.id}`, {

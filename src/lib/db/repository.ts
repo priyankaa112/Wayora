@@ -8,37 +8,70 @@ import { getAttractionImageUrl, getStayImageUrl } from '../data/media';
 import { scheduleDayChronologically, recalculateBudgetFromTrip } from '../engine/rules';
 import { inferDestinationCurrency, convertBetweenCurrencies } from '../engine/currency';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 
-// Fallback file storage in case Prisma database is unavailable
+// Fallback storage: in-memory Map (survives warm serverless instances) + writable file
 const FALLBACK_DIR = path.join(process.cwd(), 'prisma');
 const FALLBACK_FILE = path.join(FALLBACK_DIR, 'local-trips.json');
+const TMP_FALLBACK_FILE = path.join(os.tmpdir(), 'wayora-local-trips.json');
+
+const globalForTrips = globalThis as unknown as {
+  __wayoraTrips?: Map<string, TripFull>;
+};
+
+function getMemoryStore(): Map<string, TripFull> {
+  if (!globalForTrips.__wayoraTrips) {
+    globalForTrips.__wayoraTrips = new Map();
+  }
+  return globalForTrips.__wayoraTrips;
+}
+
+function readJsonFile(filePath: string): Record<string, TripFull> | null {
+  try {
+    if (fs.existsSync(filePath)) {
+      const data = fs.readFileSync(filePath, 'utf-8');
+      const parsed = JSON.parse(data);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    }
+  } catch {
+    // Ignore read errors
+  }
+  return null;
+}
 
 function ensureFallbackFile(): Map<string, TripFull> {
-  try {
-    if (!fs.existsSync(FALLBACK_DIR)) {
-      fs.mkdirSync(FALLBACK_DIR, { recursive: true });
+  const mem = getMemoryStore();
+  if (mem.size === 0) {
+    const primaryData = readJsonFile(FALLBACK_FILE);
+    const tmpData = readJsonFile(TMP_FALLBACK_FILE);
+    const merged = { ...(primaryData || {}), ...(tmpData || {}) };
+    for (const [k, v] of Object.entries(merged)) {
+      mem.set(k, v);
     }
-    if (fs.existsSync(FALLBACK_FILE)) {
-      const data = fs.readFileSync(FALLBACK_FILE, 'utf-8');
-      const parsed = JSON.parse(data);
-      return new Map(Object.entries(parsed));
-    }
-  } catch (err) {
-    console.warn('[Storage] Fallback read warning:', err);
   }
-  return new Map();
+  return mem;
 }
 
 function persistFallback(map: Map<string, TripFull>) {
+  const obj = Object.fromEntries(map);
+  const serialized = JSON.stringify(obj, null, 2);
+
+  // Try project prisma directory first (local dev)
   try {
     if (!fs.existsSync(FALLBACK_DIR)) {
       fs.mkdirSync(FALLBACK_DIR, { recursive: true });
     }
-    const obj = Object.fromEntries(map);
-    fs.writeFileSync(FALLBACK_FILE, JSON.stringify(obj, null, 2), 'utf-8');
+    fs.writeFileSync(FALLBACK_FILE, serialized, 'utf-8');
+    return;
+  } catch {
+    // Read-only filesystem (e.g. Vercel serverless /var/task) — fall back to /tmp
+  }
+
+  try {
+    fs.writeFileSync(TMP_FALLBACK_FILE, serialized, 'utf-8');
   } catch (err) {
-    console.error('[Storage] Fallback write error:', err);
+    console.warn('[Storage] Fallback file write unavailable (using in-memory store):', err);
   }
 }
 

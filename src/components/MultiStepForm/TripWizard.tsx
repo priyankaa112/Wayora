@@ -25,7 +25,16 @@ import {
   Compass,
   Globe,
 } from 'lucide-react';
-import { COUNTRIES_CITIES } from '@/lib/data/countries-cities';
+import { COUNTRIES_CITIES, findCountryData } from '@/lib/data/countries-cities';
+import { AutocompleteInput, AutocompleteOption } from './AutocompleteInput';
+import { saveClientTrip } from '@/lib/storage/client-trips';
+
+const DEFAULT_TRAVELERS_BY_TYPE: Record<TravelerType, number> = {
+  SOLO: 1,
+  COUPLE: 2,
+  FAMILY: 4,
+  FRIENDS: 3,
+};
 
 const INTEREST_OPTIONS = [
   { id: 'CULTURE', label: 'Historic & Cultural Heritage', icon: '🏛️' },
@@ -49,21 +58,22 @@ export function TripWizard() {
   const defaultStart = new Date(today.getTime() + 7 * 86400000).toISOString().split('T')[0];
   const defaultEnd = new Date(today.getTime() + 12 * 86400000).toISOString().split('T')[0];
 
-  // Location state
-  const [sourceCountry, setSourceCountry] = useState('United States');
-  const [sourceCity, setSourceCity] = useState('New York');
-  const [destCountry, setDestCountry] = useState('Japan');
-  const [destCity, setDestCity] = useState('Tokyo');
+  // Location state (no hardcoded sample values)
+  const [sourceCountry, setSourceCountry] = useState('');
+  const [sourceCity, setSourceCity] = useState('');
+  const [destCountry, setDestCountry] = useState('');
+  const [destCity, setDestCity] = useState('');
+  const [budgetInput, setBudgetInput] = useState('');
 
   const [formData, setFormData] = useState<TripWizardFormData>({
-    origin: 'New York (JFK)',
-    destination: 'Tokyo',
-    destinationCountry: 'Japan',
+    origin: '',
+    destination: '',
+    destinationCountry: '',
     startDate: defaultStart,
     endDate: defaultEnd,
-    travelersCount: 2,
-    travelerType: 'FAMILY',
-    totalBudget: 3200,
+    travelersCount: 1,
+    travelerType: 'SOLO',
+    totalBudget: 0,
     currency: 'USD',
     budgetTier: 'MODERATE',
     pace: 'BALANCED',
@@ -78,49 +88,78 @@ export function TripWizard() {
     },
   });
 
-  // Get cities for source and dest countries
-  const sourceCountryObj = COUNTRIES_CITIES.find((c) => c.country === sourceCountry);
+  // Country & city autocomplete options (all 195 countries sorted alphabetically)
+  const countryOptions: AutocompleteOption[] = COUNTRIES_CITIES.map((c) => ({
+    value: c.country,
+    label: c.country,
+    sublabel: c.currency,
+  }));
+
+  const sourceCountryObj = findCountryData(sourceCountry);
   const sourceCities = sourceCountryObj ? sourceCountryObj.cities : [];
+  const sourceCityOptions: AutocompleteOption[] = sourceCities.map((city) => ({
+    value: city.name,
+    label: city.name,
+    sublabel: city.airportCode,
+  }));
 
-  const destCountryObj = COUNTRIES_CITIES.find((c) => c.country === destCountry);
+  const destCountryObj = findCountryData(destCountry);
   const destCities = destCountryObj ? destCountryObj.cities : [];
+  const destCityOptions: AutocompleteOption[] = destCities.map((city) => ({
+    value: city.name,
+    label: city.name,
+    sublabel: city.airportCode,
+  }));
 
-  // Update origin/destination strings when selections change
+  // Update origin/destination strings when user types or selects
   const handleSourceCountryChange = (country: string) => {
+    const prevCountry = sourceCountry;
     setSourceCountry(country);
-    const match = COUNTRIES_CITIES.find((c) => c.country === country);
-    if (match && match.cities.length > 0) {
-      const firstCity = match.cities[0];
-      setSourceCity(firstCity.name);
+    const match = findCountryData(country);
+    if (match?.country.toLowerCase() !== prevCountry.trim().toLowerCase()) {
+      setSourceCity('');
       setFormData((prev) => ({
         ...prev,
-        origin: `${firstCity.name} (${firstCity.airportCode})`,
-        currency: match.currency || prev.currency,
+        origin: '',
+        currency: match?.currency || prev.currency,
+      }));
+    } else if (match?.currency) {
+      setFormData((prev) => ({
+        ...prev,
+        currency: match.currency,
       }));
     }
   };
 
-  const handleSourceCityChange = (cityName: string) => {
+  const handleSourceCityChange = (cityName: string, airportCode?: string) => {
     setSourceCity(cityName);
-    const cityObj = sourceCities.find((c) => c.name === cityName);
-    if (cityObj) {
-      setFormData((prev) => ({
-        ...prev,
-        origin: `${cityObj.name} (${cityObj.airportCode})`,
-      }));
-    }
+    const code = airportCode || sourceCities.find((c) => c.name.toLowerCase() === cityName.trim().toLowerCase())?.airportCode;
+    const formattedOrigin = cityName.trim()
+      ? code
+        ? `${cityName.trim()} (${code})`
+        : cityName.trim()
+      : '';
+    setFormData((prev) => ({
+      ...prev,
+      origin: formattedOrigin,
+    }));
   };
 
   const handleDestCountryChange = (country: string) => {
+    const prevCountry = destCountry;
     setDestCountry(country);
-    const match = COUNTRIES_CITIES.find((c) => c.country === country);
-    if (match && match.cities.length > 0) {
-      const firstCity = match.cities[0];
-      setDestCity(firstCity.name);
+    const match = findCountryData(country);
+    if (match?.country.toLowerCase() !== prevCountry.trim().toLowerCase()) {
+      setDestCity('');
       setFormData((prev) => ({
         ...prev,
-        destination: firstCity.name,
-        destinationCountry: country,
+        destination: '',
+        destinationCountry: country.trim(),
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        destinationCountry: country.trim(),
       }));
     }
   };
@@ -129,10 +168,79 @@ export function TripWizard() {
     setDestCity(cityName);
     setFormData((prev) => ({
       ...prev,
-      destination: cityName,
-      destinationCountry: destCountry,
+      destination: cityName.trim(),
+      destinationCountry: destCountry.trim(),
     }));
   };
+
+  const handleTravelerTypeSelect = (type: TravelerType) => {
+    setFormData((prev) => ({
+      ...prev,
+      travelerType: type,
+      travelersCount: DEFAULT_TRAVELERS_BY_TYPE[type],
+    }));
+  };
+
+  const handleTravelersCountChange = (rawValue: string) => {
+    const parsed = parseInt(rawValue, 10);
+    if (isNaN(parsed) || parsed < 1) {
+      setFormData((prev) => ({ ...prev, travelersCount: 1, travelerType: 'SOLO' }));
+      return;
+    }
+    const clamped = Math.min(16, parsed);
+    setFormData((prev) => {
+      let syncedType = prev.travelerType;
+      if (clamped === 1) {
+        syncedType = 'SOLO';
+      } else if (clamped === 2 && (prev.travelerType === 'SOLO' || prev.travelerType === 'COUPLE')) {
+        syncedType = 'COUPLE';
+      } else if (clamped > 2 && (prev.travelerType === 'SOLO' || prev.travelerType === 'COUPLE')) {
+        syncedType = 'FRIENDS';
+      }
+      return {
+        ...prev,
+        travelersCount: clamped,
+        travelerType: syncedType,
+      };
+    });
+  };
+
+  const handleBudgetInputChange = (rawValue: string) => {
+    setBudgetInput(rawValue);
+    const parsed = parseFloat(rawValue);
+    setFormData((prev) => ({
+      ...prev,
+      totalBudget: !isNaN(parsed) && parsed > 0 ? parsed : 0,
+    }));
+  };
+
+  function validateStep(currentStep: number): string | null {
+    if (currentStep === 1) {
+      if (!formData.origin.trim()) return 'Please enter a source city.';
+      if (!formData.destination.trim()) return 'Please enter a destination city.';
+      if (!formData.startDate || !formData.endDate) return 'Please select both start and end dates.';
+      if (Date.parse(formData.endDate) < Date.parse(formData.startDate)) {
+        return 'End date must be on or after the start date.';
+      }
+    }
+    if (currentStep === 3) {
+      const parsed = parseFloat(budgetInput);
+      if (budgetInput.trim() === '' || isNaN(parsed) || parsed <= 0) {
+        return 'Please enter a valid positive budget amount.';
+      }
+    }
+    return null;
+  }
+
+  function handleContinue() {
+    const validationError = validateStep(step);
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+    setErrorMsg('');
+    setStep(step + 1);
+  }
 
   // Calculate days accurately using UTC date boundaries
   const startMs = Date.parse(formData.startDate);
@@ -153,32 +261,51 @@ export function TripWizard() {
   }
 
   async function handleGenerateTrip() {
+    const locError = validateStep(1);
+    if (locError) {
+      setErrorMsg(locError);
+      setStep(1);
+      return;
+    }
+    const budgetError = validateStep(3);
+    if (budgetError) {
+      setErrorMsg(budgetError);
+      setStep(3);
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMsg('');
+
+    const payload: TripWizardFormData = {
+      ...formData,
+      totalBudget: parseFloat(budgetInput),
+    };
 
     try {
       const res = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
         const text = await res.text();
-        let errorMsg = 'Failed to generate itinerary';
+        let serverError = 'Failed to generate itinerary';
         try {
           const errorData = JSON.parse(text);
-          errorMsg = errorData.error || errorMsg;
+          serverError = errorData.error || serverError;
         } catch {
-          errorMsg = `Server error (${res.status})`;
+          serverError = `Server error (${res.status})`;
         }
-        setErrorMsg(errorMsg);
+        setErrorMsg(serverError);
         setIsSubmitting(false);
         return;
       }
 
       const data = await res.json();
       if (data.success && data.trip?.id) {
+        saveClientTrip(data.trip);
         router.push(`/trip/${data.trip.id}`);
       } else {
         setErrorMsg(data.error || 'Failed to generate itinerary. Please try again.');
@@ -289,12 +416,12 @@ export function TripWizard() {
 
       {/* Step Content Container */}
       <div className="glass-panel" style={{ padding: '2.5rem', minHeight: '440px' }}>
-        {/* STEP 1: DESTINATION & DATES WITH CASCADING DROPDOWNS */}
+        {/* STEP 1: DESTINATION & DATES WITH SEARCHABLE AUTOCOMPLETE */}
         {step === 1 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Where and when are you traveling?</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
-              Select your departure source and destination using our standardized country & city dropdowns.
+              Type or select your source and destination countries and cities.
             </p>
 
             {/* A. Source Location Section */}
@@ -303,36 +430,23 @@ export function TripWizard() {
                 <Globe size={16} /> From (Source Location)
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-                <div>
-                  <label className="form-label">Source Country</label>
-                  <select
-                    className="form-input"
-                    value={sourceCountry}
-                    onChange={(e) => handleSourceCountryChange(e.target.value)}
-                  >
-                    {COUNTRIES_CITIES.map((c) => (
-                      <option key={c.code} value={c.country}>
-                        {c.country}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <AutocompleteInput
+                  id="source-country"
+                  label="Source Country"
+                  value={sourceCountry}
+                  onChange={handleSourceCountryChange}
+                  onSelect={(opt) => handleSourceCountryChange(opt.value)}
+                  options={countryOptions}
+                />
 
-                <div>
-                  <label className="form-label">Source City / Airport</label>
-                  <select
-                    className="form-input"
-                    value={sourceCity}
-                    onChange={(e) => handleSourceCityChange(e.target.value)}
-                    disabled={!sourceCountry || sourceCities.length === 0}
-                  >
-                    {sourceCities.map((city) => (
-                      <option key={city.airportCode} value={city.name}>
-                        {city.name} ({city.airportCode})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <AutocompleteInput
+                  id="source-city"
+                  label="Source City / Airport"
+                  value={sourceCity}
+                  onChange={(val) => handleSourceCityChange(val)}
+                  onSelect={(opt) => handleSourceCityChange(opt.value, opt.sublabel)}
+                  options={sourceCityOptions}
+                />
               </div>
             </div>
 
@@ -342,36 +456,23 @@ export function TripWizard() {
                 <MapPin size={16} /> To (Destination Location)
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-                <div>
-                  <label className="form-label">Destination Country</label>
-                  <select
-                    className="form-input"
-                    value={destCountry}
-                    onChange={(e) => handleDestCountryChange(e.target.value)}
-                  >
-                    {COUNTRIES_CITIES.map((c) => (
-                      <option key={c.code} value={c.country}>
-                        {c.country}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <AutocompleteInput
+                  id="dest-country"
+                  label="Destination Country"
+                  value={destCountry}
+                  onChange={handleDestCountryChange}
+                  onSelect={(opt) => handleDestCountryChange(opt.value)}
+                  options={countryOptions}
+                />
 
-                <div>
-                  <label className="form-label">Destination City</label>
-                  <select
-                    className="form-input"
-                    value={destCity}
-                    onChange={(e) => handleDestCityChange(e.target.value)}
-                    disabled={!destCountry || destCities.length === 0}
-                  >
-                    {destCities.map((city) => (
-                      <option key={city.airportCode} value={city.name}>
-                        {city.name} ({city.airportCode})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <AutocompleteInput
+                  id="dest-city"
+                  label="Destination City / Airport"
+                  value={destCity}
+                  onChange={handleDestCityChange}
+                  onSelect={(opt) => handleDestCityChange(opt.value)}
+                  options={destCityOptions}
+                />
               </div>
             </div>
 
@@ -404,7 +505,7 @@ export function TripWizard() {
           </div>
         )}
 
-        {/* STEP 2: TRAVELERS (COUPLE REMOVED) */}
+        {/* STEP 2: TRAVELERS */}
         {step === 2 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Who is joining the adventure?</h3>
@@ -415,6 +516,7 @@ export function TripWizard() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem', marginBottom: '1.75rem' }}>
               {[
                 { type: 'SOLO' as TravelerType, title: 'Solo Explorer', desc: 'Social spots, flexible walks', icon: '🎒' },
+                { type: 'COUPLE' as TravelerType, title: 'Couple', desc: 'Intimate dining, scenic views', icon: '🥂' },
                 { type: 'FAMILY' as TravelerType, title: 'Family with Kids', desc: 'Child-friendly, relaxed pacing', icon: '🧸' },
                 { type: 'FRIENDS' as TravelerType, title: 'Group of Friends', desc: 'Nightlife, shared adventures', icon: '🎉' },
               ].map((t) => {
@@ -422,7 +524,7 @@ export function TripWizard() {
                 return (
                   <div
                     key={t.type}
-                    onClick={() => setFormData({ ...formData, travelerType: t.type })}
+                    onClick={() => handleTravelerTypeSelect(t.type)}
                     className="glass-card"
                     style={{
                       padding: '1.25rem',
@@ -443,16 +545,17 @@ export function TripWizard() {
             </div>
 
             <div>
-              <label className="form-label">Total Number of Travelers</label>
+              <label className="form-label" htmlFor="travelers-count">Total Number of Travelers</label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                 <input
+                  id="travelers-count"
                   type="number"
                   min="1"
                   max="16"
                   className="form-input"
                   style={{ maxWidth: '140px' }}
                   value={formData.travelersCount}
-                  onChange={(e) => setFormData({ ...formData, travelersCount: parseInt(e.target.value, 10) || 1 })}
+                  onChange={(e) => handleTravelersCountChange(e.target.value)}
                 />
                 <span style={{ color: '#748078', fontSize: '0.85rem' }}>
                   {formData.travelersCount === 1 ? 'traveler' : 'travelers in party'}
@@ -472,16 +575,17 @@ export function TripWizard() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.25rem', marginBottom: '1.75rem' }}>
               <div>
-                <label className="form-label">Total Trip Budget</label>
+                <label className="form-label" htmlFor="total-budget">Total Trip Budget</label>
                 <div style={{ position: 'relative' }}>
                   <input
+                    id="total-budget"
                     type="number"
-                    min="200"
-                    step="50"
+                    min="0.01"
+                    step="any"
                     className="form-input"
                     style={{ fontSize: '1.15rem', fontWeight: 700 }}
-                    value={formData.totalBudget}
-                    onChange={(e) => setFormData({ ...formData, totalBudget: parseFloat(e.target.value) || 1000 })}
+                    value={budgetInput}
+                    onChange={(e) => handleBudgetInputChange(e.target.value)}
                   />
                 </div>
               </div>
@@ -838,7 +942,7 @@ export function TripWizard() {
           {step < 6 ? (
             <button
               type="button"
-              onClick={() => setStep(step + 1)}
+              onClick={handleContinue}
               className="btn-primary"
             >
               Continue <ArrowRight size={16} />

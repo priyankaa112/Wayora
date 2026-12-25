@@ -3,6 +3,8 @@ import { generateHybridTrip } from '@/lib/engine/hybrid-generator';
 import { saveTrip } from '@/lib/db/repository';
 import { TripWizardFormData } from '@/lib/types/trip';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(req: NextRequest) {
   try {
     const body: TripWizardFormData = await req.json();

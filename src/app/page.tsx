@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BadgeLiveDemo } from '@/components/BadgeLiveDemo';
+import { saveClientTrip } from '@/lib/storage/client-trips';
 import {
   Compass,
   Sparkles,
@@ -103,6 +104,7 @@ export default function HomePage() {
       }
       const data = await res.json();
       if (data.success && data.trip?.id) {
+        saveClientTrip(data.trip);
         router.push(`/trip/${data.trip.id}`);
       }
     } catch (err) {

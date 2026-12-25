@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAllTrips, saveTrip } from '@/lib/db/repository';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const trips = await getAllTrips();

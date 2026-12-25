@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { TripFull } from '@/lib/types/trip';
 import { BadgeLiveDemo } from '@/components/BadgeLiveDemo';
+import { getAllClientTrips, saveClientTrip, deleteClientTrip } from '@/lib/storage/client-trips';
 import {
   Compass,
   Calendar,
@@ -36,23 +37,31 @@ export default function SavedTripsPage() {
 
   async function loadTrips() {
     setIsLoading(true);
+    const localTrips = getAllClientTrips();
+    const mergedMap = new Map<string, TripFull>();
+    for (const lt of localTrips) mergedMap.set(lt.id, lt);
+
     try {
-      const res = await fetch('/api/trips');
+      const res = await fetch('/api/trips', { cache: 'no-store' });
 
-      if (!res.ok) {
-        const text = await res.text();
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && Array.isArray(data.trips)) {
+          for (const st of data.trips as TripFull[]) {
+            mergedMap.set(st.id, st);
+          }
+        }
+      } else {
+        const text = await res.text().catch(() => '');
         console.error('[Trips] Load error:', res.status, text);
-        setIsLoading(false);
-        return;
-      }
-
-      const data = await res.json();
-      if (data.success && data.trips) {
-        setTrips(data.trips);
       }
     } catch (err) {
       console.error('Failed to load trips:', err);
     } finally {
+      const merged = Array.from(mergedMap.values()).sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+      setTrips(merged);
       setIsLoading(false);
     }
   }
@@ -63,6 +72,7 @@ export default function SavedTripsPage() {
 
     try {
       await fetch(`/api/trips/${id}`, { method: 'DELETE' });
+      deleteClientTrip(id);
       setTrips((prev) => prev.filter((t) => t.id !== id));
       setStatusMessage('Trip deleted successfully.');
       setTimeout(() => setStatusMessage(''), 3000);
@@ -97,6 +107,7 @@ export default function SavedTripsPage() {
 
       const data = await res.json();
       if (data.success && data.trip?.id) {
+        saveClientTrip(data.trip);
         router.push(`/trip/${data.trip.id}`);
       }
     } catch (err) {
