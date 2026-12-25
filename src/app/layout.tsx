@@ -1,8 +1,18 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { GlobalChatbot } from '@/components/Chat/GlobalChatbot';
+import { LanguageProvider } from '@/lib/i18n/LanguageContext';
+import { PwaRegister } from '@/components/PwaRegister';
+
+export const viewport: Viewport = {
+  themeColor: '#0B6B50',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 export const metadata: Metadata = {
   title: 'Wayora | Smart AI Travel Planner & Budget Optimizer',
@@ -18,14 +28,22 @@ export const metadata: Metadata = {
     'smart tourism',
   ],
   authors: [{ name: 'Wayora Team' }],
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Wayora',
+  },
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
     shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    apple: '/icons/apple-touch-icon.png',
   },
 };
-
-import { Suspense } from 'react';
 
 export default function RootLayout({
   children,
@@ -36,18 +54,21 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.json" />
       </head>
       <body>
-        <Suspense fallback={<div style={{ height: '64px' }} />}>
-          <Navbar />
-        </Suspense>
-        <Suspense fallback={<div style={{ padding: '4rem', textAlign: 'center' }}>Loading...</div>}>
-          <main style={{ minHeight: 'calc(100vh - 350px)' }}>{children}</main>
-        </Suspense>
-        <Footer />
-        <GlobalChatbot />
+        <LanguageProvider>
+          <PwaRegister />
+          <Suspense fallback={<div style={{ height: '64px' }} />}>
+            <Navbar />
+          </Suspense>
+          <Suspense fallback={<div style={{ padding: '4rem', textAlign: 'center' }}>Loading...</div>}>
+            <main style={{ minHeight: 'calc(100vh - 350px)' }}>{children}</main>
+          </Suspense>
+          <Footer />
+          <GlobalChatbot />
+        </LanguageProvider>
       </body>
     </html>
   );

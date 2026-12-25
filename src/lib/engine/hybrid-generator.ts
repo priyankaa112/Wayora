@@ -217,26 +217,50 @@ export async function generateHybridTrip(form: TripWizardFormData): Promise<Trip
       : form.preferences?.transitPreference === 'BUS'
       ? 'BUS'
       : 'FLIGHT';
-  const selectedMode: TransportMode =
+  let selectedMode: TransportMode =
     !routeNetwork.isOverlandFeasible && prefMode !== 'FLIGHT' ? 'FLIGHT' : prefMode;
+
+  // Prefer the most affordable overland/flight option when the user sets a tight budget
+  const cheapestModeOption = (): { mode: TransportMode; cost: number } | null => {
+    const candidates: { mode: TransportMode; cost: number }[] = [];
+    if (routeNetwork.flights.length > 0) {
+      candidates.push({ mode: 'FLIGHT', cost: Math.min(...routeNetwork.flights.map((f) => f.totalPrice)) });
+    }
+    if (routeNetwork.isOverlandFeasible && routeNetwork.trains.length > 0) {
+      candidates.push({ mode: 'TRAIN', cost: Math.min(...routeNetwork.trains.map((t) => t.totalPrice)) });
+    }
+    if (routeNetwork.isOverlandFeasible && routeNetwork.buses.length > 0) {
+      candidates.push({ mode: 'BUS', cost: Math.min(...routeNetwork.buses.map((b) => b.totalPrice)) });
+    }
+    if (routeNetwork.isOverlandFeasible && routeNetwork.driving.length > 0) {
+      candidates.push({ mode: 'CAR', cost: Math.min(...routeNetwork.driving.map((c) => c.totalPrice)) });
+    }
+    if (candidates.length === 0) return null;
+    return candidates.sort((a, b) => a.cost - b.cost)[0];
+  };
+
   routeNetwork.selectedMode = selectedMode;
 
   // Real intercity transportation actuals
   let initialTransportCost = 0;
   if (selectedMode === 'FLIGHT' && routeNetwork.flights.length > 0) {
-    initialTransportCost = routeNetwork.flights[0].totalPrice;
+    initialTransportCost = Math.min(...routeNetwork.flights.map((f) => f.totalPrice));
   } else if (selectedMode === 'TRAIN' && routeNetwork.trains.length > 0) {
-    initialTransportCost = routeNetwork.trains[0].totalPrice;
+    initialTransportCost = Math.min(...routeNetwork.trains.map((t) => t.totalPrice));
   } else if (selectedMode === 'BUS' && routeNetwork.buses.length > 0) {
-    initialTransportCost = routeNetwork.buses[0].totalPrice;
+    initialTransportCost = Math.min(...routeNetwork.buses.map((b) => b.totalPrice));
   } else if (selectedMode === 'CAR' && routeNetwork.driving.length > 0) {
-    initialTransportCost = routeNetwork.driving[0].totalPrice;
+    initialTransportCost = Math.min(...routeNetwork.driving.map((c) => c.totalPrice));
   } else if (flightsResult.data.length > 0) {
-    initialTransportCost = flightsResult.data[0].price * form.travelersCount;
+    initialTransportCost = Math.min(...flightsResult.data.map((f) => f.price)) * form.travelersCount;
   }
 
-  // Real Stays Cost
-  const initialStaysCost =
+  // Real Stays Cost (pick lowest-cost option when budget is tight)
+  const cheapestHotel =
+    hotelsResult.data.length > 0
+      ? [...hotelsResult.data].sort((a, b) => a.totalCost - b.totalCost)[0]
+      : null;
+  let initialStaysCost =
     hotelsResult.data.length > 0
       ? hotelsResult.data[0].totalCost
       : Math.round(form.totalBudget * 0.32);
@@ -245,28 +269,104 @@ export async function generateHybridTrip(form: TripWizardFormData): Promise<Trip
   const dailyMealRateUSD =
     form.budgetTier === 'BUDGET' ? 25 : form.budgetTier === 'LUXURY' ? 140 : 55;
   const dailyMealRate = convertCurrency(dailyMealRateUSD, form.currency);
-  const initialFoodCost = dailyMealRate * durationDays * form.travelersCount;
+  let initialFoodCost = dailyMealRate * durationDays * form.travelersCount;
 
   // Real Local Transit Cost (Metro passes / local rides)
   const dailyTransitRateUSD =
     form.budgetTier === 'BUDGET' ? 5 : form.budgetTier === 'LUXURY' ? 28 : 10;
   const dailyTransitRate = convertCurrency(dailyTransitRateUSD, form.currency);
-  const initialTransitCost = dailyTransitRate * durationDays * form.travelersCount;
+  let initialTransitCost = dailyTransitRate * durationDays * form.travelersCount;
 
   // Real Activities Cost across party
-  const totalActivitiesCost =
+  let totalActivitiesCost =
     dayPlans.reduce((acc, dp) => acc + (dp.dailyEstimatedCost || 0), 0) * form.travelersCount;
 
   // Contingency safety cushion
-  const bufferReserve = Math.round(form.totalBudget * 0.08);
+  let bufferReserve = Math.round(form.totalBudget * 0.08);
+
+  let rawTotal =
+    initialTransportCost +
+    initialStaysCost +
+    initialFoodCost +
+    initialTransitCost +
+    totalActivitiesCost +
+    bufferReserve;
+
+  let budgetAdjustedNote = '';
+  const targetBudget = Number(form.totalBudget) || 0;
+
+  if (targetBudget > 0 && rawTotal > targetBudget) {
+    // 1. Switch to most economical transport & stay first
+    const bestCheapMode = cheapestModeOption();
+    if (bestCheapMode && bestCheapMode.cost < initialTransportCost) {
+      selectedMode = bestCheapMode.mode;
+      routeNetwork.selectedMode = selectedMode;
+      initialTransportCost = bestCheapMode.cost;
+    }
+    if (cheapestHotel && cheapestHotel.totalCost < initialStaysCost) {
+      initialStaysCost = cheapestHotel.totalCost;
+    }
+
+    // 2. Fit estimated categories proportionally within the user's target budget
+    const preScaleSum =
+      initialTransportCost +
+      initialStaysCost +
+      initialFoodCost +
+      initialTransitCost +
+      totalActivitiesCost +
+      bufferReserve;
+
+    if (preScaleSum > targetBudget) {
+      const scaleFactor = (targetBudget * 0.98) / preScaleSum;
+      initialTransportCost = Math.min(budget.flightsTarget, Math.round(initialTransportCost * scaleFactor));
+      initialStaysCost = Math.min(budget.staysTarget, Math.round(initialStaysCost * scaleFactor));
+      initialFoodCost = Math.min(budget.foodTarget, Math.round(initialFoodCost * scaleFactor));
+      initialTransitCost = Math.min(budget.transitTarget, Math.round(initialTransitCost * scaleFactor));
+      bufferReserve = Math.max(0, Math.round(budget.bufferTarget * 0.95));
+
+      // Fit activity costs cleanly to the remaining allocation
+      const remainingForActivities = Math.max(
+        0,
+        Math.round(targetBudget) -
+          (initialTransportCost + initialStaysCost + initialFoodCost + initialTransitCost + bufferReserve)
+      );
+      const actScale = totalActivitiesCost > 0 ? Math.min(1, remainingForActivities / totalActivitiesCost) : 1;
+
+      for (const dp of dayPlans) {
+        dp.activities = dp.activities.map((act) => ({
+          ...act,
+          cost: act.providerSource === 'LIVE' ? act.cost : Math.round(act.cost * actScale),
+        }));
+        dp.dailyEstimatedCost = dp.activities.reduce((s, a) => s + a.cost, 0);
+      }
+
+      totalActivitiesCost =
+        dayPlans.reduce((acc, dp) => acc + (dp.dailyEstimatedCost || 0), 0) * form.travelersCount;
+
+      // Ensure sum never exceeds target budget
+      const afterSum =
+        initialTransportCost +
+        initialStaysCost +
+        initialFoodCost +
+        initialTransitCost +
+        totalActivitiesCost +
+        bufferReserve;
+      if (afterSum > targetBudget) {
+        const overflow = Math.ceil(afterSum - targetBudget);
+        bufferReserve = Math.max(0, bufferReserve - overflow);
+      }
+
+      budgetAdjustedNote = ` Estimated category allocations were adjusted to fit your target budget of ${form.currency} ${targetBudget.toLocaleString()}.`;
+    }
+  }
 
   // Update budget actuals with verified calculations
-  budget.flightsActual = initialTransportCost;
-  budget.staysActual = initialStaysCost;
-  budget.foodActual = initialFoodCost;
-  budget.transitActual = initialTransitCost;
-  budget.activitiesActual = totalActivitiesCost;
-  budget.bufferActual = bufferReserve;
+  budget.flightsActual = Math.round(initialTransportCost);
+  budget.staysActual = Math.round(initialStaysCost);
+  budget.foodActual = Math.round(initialFoodCost);
+  budget.transitActual = Math.round(initialTransitCost);
+  budget.activitiesActual = Math.round(totalActivitiesCost);
+  budget.bufferActual = Math.round(bufferReserve);
   budget.totalEstimated =
     budget.flightsActual +
     budget.staysActual +
@@ -296,7 +396,7 @@ export async function generateHybridTrip(form: TripWizardFormData): Promise<Trip
     pace: form.pace,
     interests: form.interests,
     preferences: form.preferences,
-    notes: `Generated by Wayora Hybrid Engine. Weather looks: ${weatherResult.data[0]?.condition || 'favorable'}.`,
+    notes: `Generated by Wayora Hybrid Engine. Weather looks: ${weatherResult.data[0]?.condition || 'favorable'}.${budgetAdjustedNote}`,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     dayPlans,

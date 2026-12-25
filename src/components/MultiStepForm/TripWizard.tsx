@@ -28,6 +28,7 @@ import {
 import { COUNTRIES_CITIES, findCountryData } from '@/lib/data/countries-cities';
 import { AutocompleteInput, AutocompleteOption } from './AutocompleteInput';
 import { saveClientTrip } from '@/lib/storage/client-trips';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 
 const DEFAULT_TRAVELERS_BY_TYPE: Record<TravelerType, number> = {
   SOLO: 1,
@@ -49,6 +50,7 @@ const INTEREST_OPTIONS = [
 
 export function TripWizard() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -332,12 +334,12 @@ export function TripWizard() {
         }}
       >
         {[
-          { num: 1, title: 'Destination', icon: MapPin },
-          { num: 2, title: 'Travelers', icon: Users },
-          { num: 3, title: 'Budget', icon: DollarSign },
-          { num: 4, title: 'Interests', icon: Heart },
-          { num: 5, title: 'Preferences', icon: Settings2 },
-          { num: 6, title: 'Review', icon: Sparkles },
+          { num: 1, title: t('wizard.step1'), icon: MapPin },
+          { num: 2, title: t('wizard.step2'), icon: Users },
+          { num: 3, title: t('wizard.step3'), icon: DollarSign },
+          { num: 4, title: t('wizard.step4'), icon: Heart },
+          { num: 5, title: t('wizard.step5'), icon: Settings2 },
+          { num: 6, title: t('wizard.step6'), icon: Sparkles },
         ].map((s) => {
           const Icon = s.icon;
           const isDone = s.num < step;
@@ -419,20 +421,20 @@ export function TripWizard() {
         {/* STEP 1: DESTINATION & DATES WITH SEARCHABLE AUTOCOMPLETE */}
         {step === 1 && (
           <div className="animate-fade-in">
-            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Where and when are you traveling?</h3>
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>{t('wizard.whereTitle')}</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
-              Type or select your source and destination countries and cities.
+              {t('wizard.whereDesc')}
             </p>
 
             {/* A. Source Location Section */}
             <div style={{ marginBottom: '1.5rem', padding: '1.25rem', backgroundColor: '#EDF4EF', borderRadius: 'var(--radius-md)', border: '1px solid #DCE8DF' }}>
               <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0B6B50', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Globe size={16} /> From (Source Location)
+                <Globe size={16} /> {t('wizard.fromLabel')}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
                 <AutocompleteInput
                   id="source-country"
-                  label="Source Country"
+                  label={t('wizard.sourceCountry')}
                   value={sourceCountry}
                   onChange={handleSourceCountryChange}
                   onSelect={(opt) => handleSourceCountryChange(opt.value)}
@@ -441,7 +443,7 @@ export function TripWizard() {
 
                 <AutocompleteInput
                   id="source-city"
-                  label="Source City / Airport"
+                  label={t('wizard.sourceCity')}
                   value={sourceCity}
                   onChange={(val) => handleSourceCityChange(val)}
                   onSelect={(opt) => handleSourceCityChange(opt.value, opt.sublabel)}
@@ -453,12 +455,12 @@ export function TripWizard() {
             {/* B. Destination Location Section */}
             <div style={{ marginBottom: '1.75rem', padding: '1.25rem', backgroundColor: '#EDF4EF', borderRadius: 'var(--radius-md)', border: '1px solid #DCE8DF' }}>
               <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0B6B50', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <MapPin size={16} /> To (Destination Location)
+                <MapPin size={16} /> {t('wizard.toLabel')}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
                 <AutocompleteInput
                   id="dest-country"
-                  label="Destination Country"
+                  label={t('wizard.destCountry')}
                   value={destCountry}
                   onChange={handleDestCountryChange}
                   onSelect={(opt) => handleDestCountryChange(opt.value)}
@@ -467,7 +469,7 @@ export function TripWizard() {
 
                 <AutocompleteInput
                   id="dest-city"
-                  label="Destination City / Airport"
+                  label={t('wizard.destCity')}
                   value={destCity}
                   onChange={handleDestCityChange}
                   onSelect={(opt) => handleDestCityChange(opt.value)}
@@ -933,7 +935,7 @@ export function TripWizard() {
               className="btn-secondary"
               disabled={isSubmitting}
             >
-              <ArrowLeft size={16} /> Back
+              <ArrowLeft size={16} /> {t('wizard.back')}
             </button>
           ) : (
             <div />
@@ -945,7 +947,7 @@ export function TripWizard() {
               onClick={handleContinue}
               className="btn-primary"
             >
-              Continue <ArrowRight size={16} />
+              {t('wizard.continue')} <ArrowRight size={16} />
             </button>
           ) : (
             <button
@@ -962,12 +964,12 @@ export function TripWizard() {
               {isSubmitting ? (
                 <>
                   <Sparkles size={18} className="animate-spin" />
-                  Generating Itinerary...
+                  {t('wizard.generating')}
                 </>
               ) : (
                 <>
                   <Sparkles size={18} />
-                  Generate Wayora Itinerary
+                  {t('wizard.generate')}
                 </>
               )}
             </button>

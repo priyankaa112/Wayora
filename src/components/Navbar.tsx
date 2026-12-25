@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  Home,
+  Globe,
   MapPin,
   Plane,
   BookmarkCheck,
@@ -14,8 +16,12 @@ import {
   Sparkles,
   Compass,
 } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { LANGUAGES, LanguageCode } from '@/lib/i18n/translations';
+
 export function Navbar() {
   const pathname = usePathname();
+  const { language, setLanguage, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [statusModalOpen, setStatusModalOpen] = useState(false);
   const [providerStatuses, setProviderStatuses] = useState<any[]>([]);
@@ -93,12 +99,30 @@ export function Navbar() {
                 marginTop: '-3px',
               }}
             >
-              Calm Travel Planner
+              {t('nav.tagline')}
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav style={{ display: 'none', alignItems: 'center', gap: '1.75rem' }} className="desktop-nav">
+          <nav style={{ display: 'none', alignItems: 'center', gap: '1.35rem' }} className="desktop-nav">
+            <Link
+              href="/"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                fontSize: '0.92rem',
+                fontWeight: 600,
+                color: pathname === '/' ? '#0B6B50' : '#263A32',
+                transition: 'color var(--transition-fast)',
+                fontFamily: 'var(--font-display)',
+              }}
+              aria-label={t('nav.home')}
+            >
+              <Home size={16} />
+              {t('nav.home')}
+            </Link>
+
             <Link
               href="/plan"
               style={{
@@ -113,7 +137,7 @@ export function Navbar() {
               }}
             >
               <Sparkles size={16} />
-              Plan a Trip
+              {t('nav.plan')}
             </Link>
 
             <Link
@@ -130,7 +154,7 @@ export function Navbar() {
               }}
             >
               <BookmarkCheck size={16} />
-              Saved Trips
+              {t('nav.saved')}
             </Link>
 
             {/* Provider Transparency Pill */}
@@ -155,16 +179,41 @@ export function Navbar() {
             >
               <Radio size={12} color="#0B6B50" />
               <span>
-                APIs: <b style={{ color: '#0B6B50' }}>{liveCount} Live</b> /{' '}
-                <b style={{ color: '#064B3C' }}>{demoCount} Demo</b>
+                {t('nav.apis')}: <b style={{ color: '#0B6B50' }}>{liveCount} {t('nav.live')}</b> /{' '}
+                <b style={{ color: '#064B3C' }}>{demoCount} {t('nav.demo')}</b>
               </span>
             </button>
           </nav>
 
           {/* Right Action */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Link href="/plan" className="btn-primary" style={{ padding: '0.55rem 1.15rem', fontSize: '0.88rem' }}>
-              Create Trip
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', border: '1px solid #DCE8DF', borderRadius: 'var(--radius-full)', padding: '0.28rem 0.55rem', backgroundColor: '#FFFFFF' }}>
+              <Globe size={14} color="#0B6B50" />
+              <select
+                aria-label={t('nav.language')}
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as LanguageCode)}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#263A32',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  outline: 'none',
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-display)',
+                }}
+              >
+                {LANGUAGES.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.nativeName}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <Link href="/plan" className="btn-primary navbar-cta" style={{ padding: '0.55rem 1.05rem', fontSize: '0.86rem' }}>
+              {t('nav.create')}
             </Link>
 
             {/* Mobile menu button */}
@@ -198,12 +247,20 @@ export function Navbar() {
             }}
           >
             <Link
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
+            >
+              <Home size={18} color="#0B6B50" />
+              {t('nav.home')}
+            </Link>
+            <Link
               href="/plan"
               onClick={() => setMobileMenuOpen(false)}
               style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
             >
               <Sparkles size={18} stroke="#0B6B50" />
-              Plan a Trip
+              {t('nav.plan')}
             </Link>
             <Link
               href="/trips"
@@ -211,7 +268,7 @@ export function Navbar() {
               style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
             >
               <BookmarkCheck size={18} color="#0B6B50" />
-              Saved Trips
+              {t('nav.saved')}
             </Link>
             <button
               onClick={() => {
@@ -230,7 +287,7 @@ export function Navbar() {
               }}
             >
               <ShieldCheck size={18} color="#0B6B50" />
-              API Transparency & Status ({liveCount} Live / {demoCount} Demo)
+              {t('nav.apis')} ({liveCount} {t('nav.live')} / {demoCount} {t('nav.demo')})
             </button>
           </div>
         )}

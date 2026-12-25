@@ -368,6 +368,34 @@ select, input[type="checkbox"], input[type="radio"],
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Mobile responsiveness & touch-friendly polish */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar-cta {
+    display: none !important;
+  }
+
+  .glass-panel {
+    padding: 1.25rem !important;
+  }
+
+  input, select, textarea, button, a {
+    min-height: 40px;
+  }
+
+  .form-input {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
 .animate-fade-in {
   animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

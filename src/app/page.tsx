@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BadgeLiveDemo } from '@/components/BadgeLiveDemo';
 import { saveClientTrip } from '@/lib/storage/client-trips';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 import {
   Compass,
   Sparkles,
@@ -67,6 +68,7 @@ const FEATURED_DESTINATIONS = [
 
 export default function HomePage() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   async function handleQuickLaunch(dest: typeof FEATURED_DESTINATIONS[0]) {
     const today = new Date();
@@ -135,7 +137,7 @@ export default function HomePage() {
               }}
             >
               <Sparkles size={15} />
-              <span>Wayora 2.0 • Hybrid AI & Rule-Based Travel Intelligence</span>
+              <span>{t('hero.badge')}</span>
             </div>
 
             {/* Main Title */}
@@ -152,9 +154,9 @@ export default function HomePage() {
                 fontFamily: 'var(--font-heading)',
               }}
             >
-              Plan smarter, travel calmly. <br />
+              {t('hero.title1')} <br />
               <span style={{ color: '#0B6B50', fontWeight: 800 }}>
-                Organized itineraries with zero guesswork.
+                {t('hero.title2')}
               </span>
             </h1>
 
@@ -167,7 +169,7 @@ export default function HomePage() {
               lineHeight: 1.6,
             }}
           >
-            End-to-end trip creation combining official travel APIs, rule-based budget optimization, day-by-day interactive route maps, and a persistent AI Copilot that adapts to you in real-time.
+            {t('hero.subtitle')}
           </p>
 
           {/* CTA Buttons */}
@@ -177,7 +179,7 @@ export default function HomePage() {
               className="btn-primary"
               style={{ padding: '0.9rem 2.2rem', fontSize: '1.05rem', borderRadius: 'var(--radius-full)' }}
             >
-              <Sparkles size={18} /> Start Planning Your Trip
+              <Sparkles size={18} /> {t('hero.ctaPlan')}
             </Link>
           </div>
 
