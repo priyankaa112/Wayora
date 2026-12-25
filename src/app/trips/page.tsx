@@ -38,6 +38,14 @@ export default function SavedTripsPage() {
     setIsLoading(true);
     try {
       const res = await fetch('/api/trips');
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error('[Trips] Load error:', res.status, text);
+        setIsLoading(false);
+        return;
+      }
+
       const data = await res.json();
       if (data.success && data.trips) {
         setTrips(data.trips);
@@ -79,6 +87,14 @@ export default function SavedTripsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cloned),
       });
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error('[Trips] Clone error:', res.status, text);
+        alert('Failed to clone trip. Please try again.');
+        return;
+      }
+
       const data = await res.json();
       if (data.success && data.trip?.id) {
         router.push(`/trip/${data.trip.id}`);
@@ -99,6 +115,14 @@ export default function SavedTripsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsed),
       });
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error('[Trips] Import error:', res.status, text);
+        alert('Failed to import trip. Please try again.');
+        return;
+      }
+
       const data = await res.json();
       if (data.success && data.trip?.id) {
         setShowImportModal(false);

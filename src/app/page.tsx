@@ -79,7 +79,7 @@ export default function HomePage() {
       startDate: start,
       endDate: end,
       travelersCount: 2,
-      travelerType: 'COUPLE',
+      travelerType: 'FAMILY',
       totalBudget: parseInt(dest.budget.replace(/[^0-9]/g, ''), 10) || 2500,
       currency: 'USD',
       budgetTier: 'MODERATE',
@@ -97,6 +97,10 @@ export default function HomePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (!res.ok) {
+        router.push('/plan');
+        return;
+      }
       const data = await res.json();
       if (data.success && data.trip?.id) {
         router.push(`/trip/${data.trip.id}`);

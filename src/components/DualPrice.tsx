@@ -56,9 +56,10 @@ export function DualPrice({
   // - If source is INR or destination is in India: show only source currency (which is INR)
   // - If source is not INR and destination is outside India: show source currency + local currency + INR
   const isSourceINR = sourceCurrency === 'INR';
-  const showOnlySource = isSourceINR || dual.isInIndia;
+  const isDestinationInIndia = !dual.isOutsideIndia;
+  const showOnlySource = isSourceINR || isDestinationInIndia;
   const showAllThree = !isSourceINR && dual.isOutsideIndia;
-  const showSourceAndLocal = !isSourceINR && dual.isInIndia; // destination in India but source not INR
+  const showSourceAndLocal = !isSourceINR && isDestinationInIndia; // destination in India but source not INR
 
   const fontSizeMap = {
     sm: '0.85rem',

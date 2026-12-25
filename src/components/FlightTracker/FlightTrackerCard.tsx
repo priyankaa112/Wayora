@@ -32,6 +32,15 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
     setErrorMsg('');
     try {
       const res = await fetch(`/api/flight-tracker?flightNumber=${encodeURIComponent(targetNum)}`);
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error('[FlightTracker] Server error:', res.status, text);
+        setErrorMsg(`Flight tracking unavailable (${res.status})`);
+        setIsLoading(false);
+        return;
+      }
+
       const data = await res.json();
       if (data.success && data.tracking) {
         setTrackingData(data.tracking.data);

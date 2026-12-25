@@ -11,8 +11,9 @@ import {
   Menu,
   X,
   Radio,
+  Sparkles,
+  Compass,
 } from 'lucide-react';
-
 export function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,7 +22,15 @@ export function Navbar() {
 
   useEffect(() => {
     fetch('/api/providers/status')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          return res.text().then((text) => {
+            console.warn('[Navbar] Provider status error:', res.status, text);
+            throw new Error(`Server error: ${res.status}`);
+          });
+        }
+        return res.json();
+      })
       .then((data) => {
         if (data.providers) setProviderStatuses(data.providers);
       })
@@ -33,46 +42,60 @@ export function Navbar() {
 
   return (
     <>
-        <header
-          style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 1000,
-            backgroundColor: 'rgba(250, 250, 245, 0.96)',
-            borderBottom: '1px solid #DCE8DF',
-            padding: '0.85rem 0',
-          }}
-        >
-          <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            {/* Logo */}
-            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <div>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '1.45rem',
-                    fontWeight: 800,
-                    letterSpacing: '-0.02em',
-                    color: '#123C32',
-                  }}
-                >
-                  Wayora
-                </span>
-                <span
-                  style={{
-                    display: 'block',
-                    fontSize: '0.65rem',
-                    color: '#748078',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.12em',
-                    fontWeight: 600,
-                    marginTop: '-3px',
-                  }}
-                >
-                  Calm Travel Planner
-                </span>
+      <header
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 1000,
+          backgroundColor: 'rgba(250, 250, 245, 0.96)',
+          borderBottom: '1px solid #DCE8DF',
+          padding: '0.85rem 0',
+        }}
+      >
+        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          {/* Logo */}
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  backgroundColor: '#0B6B50',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#FFFFFF',
+                }}
+              >
+                <Compass size={22} />
               </div>
-            </Link>
+              <span
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '1.45rem',
+                  fontWeight: 800,
+                  letterSpacing: '-0.02em',
+                  color: '#123C32',
+                }}
+              >
+                Wayora
+              </span>
+            </div>
+            <span
+              style={{
+                display: 'block',
+                fontSize: '0.65rem',
+                color: '#748078',
+                textTransform: 'uppercase',
+                letterSpacing: '0.12em',
+                fontWeight: 600,
+                marginTop: '-3px',
+              }}
+            >
+              Calm Travel Planner
+            </span>
+          </Link>
 
           {/* Desktop Nav */}
           <nav style={{ display: 'none', alignItems: 'center', gap: '1.75rem' }} className="desktop-nav">
@@ -179,7 +202,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
             >
-              <Sparkles size={18} color="#0B6B50" />
+              <Sparkles size={18} stroke="#0B6B50" />
               Plan a Trip
             </Link>
             <Link

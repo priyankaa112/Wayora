@@ -60,7 +60,15 @@ export default function TripDetailPage() {
     if (!id) return;
 
     fetch(`/api/trips/${id}`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          return res.text().then((text) => {
+            console.error('[TripDetail] Load error:', res.status, text);
+            throw new Error(`Server error: ${res.status}`);
+          });
+        }
+        return res.json();
+      })
       .then((data) => {
         if (data.success && data.trip) {
           setTrip(data.trip);
@@ -82,11 +90,20 @@ export default function TripDetailPage() {
     setTrip(syncedTrip);
     setIsSaving(true);
     try {
-      await fetch(`/api/trips/${syncedTrip.id}`, {
+      const res = await fetch(`/api/trips/${syncedTrip.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(syncedTrip),
       });
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error('[TripDetail] Save error:', res.status, text);
+        setSaveSuccessMsg('Failed to save trip');
+        setTimeout(() => setSaveSuccessMsg(''), 3000);
+        return;
+      }
+
       setSaveSuccessMsg(customToast || 'Trip changes saved.');
       setTimeout(() => setSaveSuccessMsg(''), 3000);
     } catch (err) {

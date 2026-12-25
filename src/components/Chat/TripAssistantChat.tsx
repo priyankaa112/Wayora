@@ -86,6 +86,20 @@ export function TripAssistantChat({
         }),
       });
 
+      if (!res.ok) {
+        const errText = await res.text();
+        console.error('[Chat] Server error:', res.status, errText);
+        setMessages((prev) => [
+          ...prev.slice(0, -1),
+          {
+            ...tempUserMsg,
+            content: text + '\n\n⚠️ Chat service unavailable. Please try again.',
+          },
+        ]);
+        setIsLoading(false);
+        return;
+      }
+
       const data = await res.json();
       if (data.success) {
         const assistantMsg: ChatMessageItem = {

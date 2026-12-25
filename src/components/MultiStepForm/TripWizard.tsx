@@ -14,6 +14,7 @@ import {
   Users,
   DollarSign,
   Heart,
+  Settings2,
   Sparkles,
   ArrowRight,
   ArrowLeft,
@@ -22,16 +23,9 @@ import {
   Building,
   Utensils,
   Compass,
+  Globe,
 } from 'lucide-react';
-
-const POPULAR_DESTINATIONS = [
-  { city: 'Tokyo', country: 'Japan', code: 'HND', tag: 'Neon & Heritage' },
-  { city: 'Paris', country: 'France', code: 'CDG', tag: 'Art & Romance' },
-  { city: 'Rome', country: 'Italy', code: 'FCO', tag: 'Ancient History' },
-  { city: 'New York', country: 'United States', code: 'JFK', tag: 'Urban Energy' },
-  { city: 'Bali', country: 'Indonesia', code: 'DPS', tag: 'Tropical Serenity' },
-  { city: 'London', country: 'United Kingdom', code: 'LHR', tag: 'Royalty & Culture' },
-];
+import { COUNTRIES_CITIES } from '@/lib/data/countries-cities';
 
 const INTEREST_OPTIONS = [
   { id: 'CULTURE', label: 'Historic & Cultural Heritage', icon: '🏛️' },
@@ -55,6 +49,12 @@ export function TripWizard() {
   const defaultStart = new Date(today.getTime() + 7 * 86400000).toISOString().split('T')[0];
   const defaultEnd = new Date(today.getTime() + 12 * 86400000).toISOString().split('T')[0];
 
+  // Location state
+  const [sourceCountry, setSourceCountry] = useState('United States');
+  const [sourceCity, setSourceCity] = useState('New York');
+  const [destCountry, setDestCountry] = useState('Japan');
+  const [destCity, setDestCity] = useState('Tokyo');
+
   const [formData, setFormData] = useState<TripWizardFormData>({
     origin: 'New York (JFK)',
     destination: 'Tokyo',
@@ -62,7 +62,7 @@ export function TripWizard() {
     startDate: defaultStart,
     endDate: defaultEnd,
     travelersCount: 2,
-    travelerType: 'COUPLE',
+    travelerType: 'FAMILY',
     totalBudget: 3200,
     currency: 'USD',
     budgetTier: 'MODERATE',
@@ -77,6 +77,62 @@ export function TripWizard() {
       notes: '',
     },
   });
+
+  // Get cities for source and dest countries
+  const sourceCountryObj = COUNTRIES_CITIES.find((c) => c.country === sourceCountry);
+  const sourceCities = sourceCountryObj ? sourceCountryObj.cities : [];
+
+  const destCountryObj = COUNTRIES_CITIES.find((c) => c.country === destCountry);
+  const destCities = destCountryObj ? destCountryObj.cities : [];
+
+  // Update origin/destination strings when selections change
+  const handleSourceCountryChange = (country: string) => {
+    setSourceCountry(country);
+    const match = COUNTRIES_CITIES.find((c) => c.country === country);
+    if (match && match.cities.length > 0) {
+      const firstCity = match.cities[0];
+      setSourceCity(firstCity.name);
+      setFormData((prev) => ({
+        ...prev,
+        origin: `${firstCity.name} (${firstCity.airportCode})`,
+        currency: match.currency || prev.currency,
+      }));
+    }
+  };
+
+  const handleSourceCityChange = (cityName: string) => {
+    setSourceCity(cityName);
+    const cityObj = sourceCities.find((c) => c.name === cityName);
+    if (cityObj) {
+      setFormData((prev) => ({
+        ...prev,
+        origin: `${cityObj.name} (${cityObj.airportCode})`,
+      }));
+    }
+  };
+
+  const handleDestCountryChange = (country: string) => {
+    setDestCountry(country);
+    const match = COUNTRIES_CITIES.find((c) => c.country === country);
+    if (match && match.cities.length > 0) {
+      const firstCity = match.cities[0];
+      setDestCity(firstCity.name);
+      setFormData((prev) => ({
+        ...prev,
+        destination: firstCity.name,
+        destinationCountry: country,
+      }));
+    }
+  };
+
+  const handleDestCityChange = (cityName: string) => {
+    setDestCity(cityName);
+    setFormData((prev) => ({
+      ...prev,
+      destination: cityName,
+      destinationCountry: destCountry,
+    }));
+  };
 
   // Calculate days accurately using UTC date boundaries
   const startMs = Date.parse(formData.startDate);
@@ -106,6 +162,20 @@ export function TripWizard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
+
+      if (!res.ok) {
+        const text = await res.text();
+        let errorMsg = 'Failed to generate itinerary';
+        try {
+          const errorData = JSON.parse(text);
+          errorMsg = errorData.error || errorMsg;
+        } catch {
+          errorMsg = `Server error (${res.status})`;
+        }
+        setErrorMsg(errorMsg);
+        setIsSubmitting(false);
+        return;
+      }
 
       const data = await res.json();
       if (data.success && data.trip?.id) {
@@ -139,10 +209,7 @@ export function TripWizard() {
           { num: 2, title: 'Travelers', icon: Users },
           { num: 3, title: 'Budget', icon: DollarSign },
           { num: 4, title: 'Interests', icon: Heart },
-          {/*
           { num: 5, title: 'Preferences', icon: Settings2 },
-        */}
-        { num: 5, title: 'Preferences' },
           { num: 6, title: 'Review', icon: Sparkles },
         ].map((s) => {
           const Icon = s.icon;
@@ -222,77 +289,93 @@ export function TripWizard() {
 
       {/* Step Content Container */}
       <div className="glass-panel" style={{ padding: '2.5rem', minHeight: '440px' }}>
-        {/* STEP 1: DESTINATION & DATES */}
+        {/* STEP 1: DESTINATION & DATES WITH CASCADING DROPDOWNS */}
         {step === 1 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Where and when are you traveling?</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
-              Choose your departure point, destination, and travel timeline.
+              Select your departure source and destination using our standardized country & city dropdowns.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
-              <div>
-                <label className="form-label">Departure Origin (Airport / City)</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  value={formData.origin}
-                  onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
-                />
+            {/* A. Source Location Section */}
+            <div style={{ marginBottom: '1.5rem', padding: '1.25rem', backgroundColor: '#EDF4EF', borderRadius: 'var(--radius-md)', border: '1px solid #DCE8DF' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0B6B50', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Globe size={16} /> From (Source Location)
               </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                <div>
+                  <label className="form-label">Source Country</label>
+                  <select
+                    className="form-input"
+                    value={sourceCountry}
+                    onChange={(e) => handleSourceCountryChange(e.target.value)}
+                  >
+                    {COUNTRIES_CITIES.map((c) => (
+                      <option key={c.code} value={c.country}>
+                        {c.country}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              <div>
-                <label className="form-label">Destination City</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  value={formData.destination}
-                  onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                />
+                <div>
+                  <label className="form-label">Source City / Airport</label>
+                  <select
+                    className="form-input"
+                    value={sourceCity}
+                    onChange={(e) => handleSourceCityChange(e.target.value)}
+                    disabled={!sourceCountry || sourceCities.length === 0}
+                  >
+                    {sourceCities.map((city) => (
+                      <option key={city.airportCode} value={city.name}>
+                        {city.name} ({city.airportCode})
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
 
-            {/* Quick Popular Destination Chips */}
-            <div style={{ marginBottom: '1.75rem' }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Quick Popular Destinations:
+            {/* B. Destination Location Section */}
+            <div style={{ marginBottom: '1.75rem', padding: '1.25rem', backgroundColor: '#EDF4EF', borderRadius: 'var(--radius-md)', border: '1px solid #DCE8DF' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0B6B50', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <MapPin size={16} /> To (Destination Location)
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-                {POPULAR_DESTINATIONS.map((d) => {
-                  const isSelected = formData.destination.toLowerCase() === d.city.toLowerCase();
-                  return (
-                    <button
-                      key={d.city}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, destination: d.city, destinationCountry: d.country })}
-                      style={{
-                        padding: '0.5rem 1rem',
-                        borderRadius: 'var(--radius-full)',
-                        fontSize: '0.82rem',
-                        fontWeight: 600,
-                      backgroundColor: isSelected ? '#0B6B50' : '#FFFFFF',
-                      color: isSelected ? '#FFFFFF' : '#263A32',
-                      border: isSelected ? '1.5px solid #0B6B50' : '1px solid #DCE8DF',
-                        transition: 'all 0.15s ease',
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                      }}
-                    >
-                      <span style={{ color: isSelected ? '#FFFFFF' : '#263A32', fontWeight: 700 }}>
-                        {d.city} ({d.country})
-                      </span>
-                      <span style={{ color: isSelected ? 'rgba(255, 255, 255, 0.7)' : '#C6B58A' }}>•</span>
-                      <span style={{                         color: isSelected ? '#EDF4EF' : '#0B6B50', fontWeight: 600, fontSize: '0.78rem' }}>
-            {d.tag}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                <div>
+                  <label className="form-label">Destination Country</label>
+                  <select
+                    className="form-input"
+                    value={destCountry}
+                    onChange={(e) => handleDestCountryChange(e.target.value)}
+                  >
+                    {COUNTRIES_CITIES.map((c) => (
+                      <option key={c.code} value={c.country}>
+                        {c.country}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="form-label">Destination City</label>
+                  <select
+                    className="form-input"
+                    value={destCity}
+                    onChange={(e) => handleDestCityChange(e.target.value)}
+                    disabled={!destCountry || destCities.length === 0}
+                  >
+                    {destCities.map((city) => (
+                      <option key={city.airportCode} value={city.name}>
+                        {city.name} ({city.airportCode})
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
 
+            {/* Dates Selection */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
               <div>
                 <label className="form-label">Start Date</label>
@@ -321,7 +404,7 @@ export function TripWizard() {
           </div>
         )}
 
-        {/* STEP 2: TRAVELERS */}
+        {/* STEP 2: TRAVELERS (COUPLE REMOVED) */}
         {step === 2 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Who is joining the adventure?</h3>
@@ -332,7 +415,6 @@ export function TripWizard() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem', marginBottom: '1.75rem' }}>
               {[
                 { type: 'SOLO' as TravelerType, title: 'Solo Explorer', desc: 'Social spots, flexible walks', icon: '🎒' },
-                { type: 'COUPLE' as TravelerType, title: 'Couple / Romance', desc: 'Intimate dining, scenic sunsets', icon: '🥂' },
                 { type: 'FAMILY' as TravelerType, title: 'Family with Kids', desc: 'Child-friendly, relaxed pacing', icon: '🧸' },
                 { type: 'FRIENDS' as TravelerType, title: 'Group of Friends', desc: 'Nightlife, shared adventures', icon: '🎉' },
               ].map((t) => {
@@ -680,7 +762,7 @@ export function TripWizard() {
 
               <div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Budget & Tier</div>
-                <div style={{ fontWeight: 800, fontSize: '1rem',                   color: '#0B6B50' }}>
+                <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0B6B50' }}>
                   {formData.currency} {formData.totalBudget.toLocaleString()}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -753,7 +835,7 @@ export function TripWizard() {
             <div />
           )}
 
-              {step < 6 ? (
+          {step < 6 ? (
             <button
               type="button"
               onClick={() => setStep(step + 1)}

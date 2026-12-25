@@ -1,4 +1,4 @@
-export type TravelerType = 'SOLO' | 'COUPLE' | 'FAMILY' | 'FRIENDS';
+export type TravelerType = 'SOLO' | 'FAMILY' | 'FRIENDS';
 export type BudgetTier = 'BUDGET' | 'MODERATE' | 'LUXURY';
 export type TravelPace = 'RELAXED' | 'BALANCED' | 'PACKED';
 export type DataSource = 'LIVE' | 'DEMO';
