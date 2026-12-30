@@ -48,6 +48,7 @@ export default function TripDetailPage() {
 
   const [trip, setTrip] = useState<TripFull | null>(null);
   const [activeDay, setActiveDay] = useState<number>(1);
+  const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
   const [stayFilter, setStayFilter] = useState<'ALL' | 'GOIBIBO' | 'AIRBNB'>('ALL');
   const [selectedStayId, setSelectedStayId] = useState<string>('');
   const [isEditMode, setIsEditMode] = useState<boolean>(true);
@@ -510,6 +511,13 @@ export default function TripDetailPage() {
             activeDay={activeDay}
             isEditMode={isEditMode}
             externalAddTrigger={addTrigger}
+            selectedActivityId={selectedActivityId}
+            onSelectActivity={(actId) => {
+              setSelectedActivityId(actId);
+              const parentDay = trip.dayPlans.find((dp) => dp.activities.some((a) => a.id === actId));
+              if (parentDay) setActiveDay(parentDay.dayNumber);
+              scrollToSection('section-map');
+            }}
             onSelectDay={(dayNum) => setActiveDay(dayNum)}
             onUpdateTrip={(updated) => handleUpdateTrip(updated)}
           />
@@ -529,6 +537,12 @@ export default function TripDetailPage() {
           <TripRouteMap
             trip={trip}
             activeDay={activeDay}
+            selectedActivityId={selectedActivityId}
+            onSelectActivity={(actId) => {
+              setSelectedActivityId(actId);
+              const el = document.getElementById(`activity-card-${actId}`);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }}
             onSelectDay={(dayNum) => setActiveDay(dayNum)}
           />
         </section>

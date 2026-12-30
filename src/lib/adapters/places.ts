@@ -40,10 +40,34 @@ function mapPriceLevelToUSD(priceLevel?: string | number): number {
   }
 }
 
+interface CachedPlacesEntry {
+  result: ProviderResult<ActivityItem[]>;
+  expiresAt: number;
+}
+
+const PLACES_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const globalForPlaces = globalThis as unknown as {
+  __wayoraPlacesCache?: Map<string, CachedPlacesEntry>;
+};
+
+function getPlacesCache(): Map<string, CachedPlacesEntry> {
+  if (!globalForPlaces.__wayoraPlacesCache) {
+    globalForPlaces.__wayoraPlacesCache = new Map();
+  }
+  return globalForPlaces.__wayoraPlacesCache;
+}
+
 export async function searchPlaces(params: PlacesSearchParams): Promise<ProviderResult<ActivityItem[]>> {
   const googleApiKey = process.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_MAPS_API_KEY;
   const isCredentialsConfigured = Boolean(googleApiKey);
   const maxResults = Math.min(20, Math.max(6, params.limit || 12));
+
+  const cacheKey = `${params.city.trim().toLowerCase()}|${maxResults}`;
+  const cache = getPlacesCache();
+  const cached = cache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.result;
+  }
 
   if (isCredentialsConfigured && googleApiKey) {
     // 1. Primary: Google Places API (New) — Text Search
@@ -104,7 +128,7 @@ export async function searchPlaces(params: PlacesSearchParams): Promise<Provider
             };
           });
 
-          return {
+          const liveResult: ProviderResult<ActivityItem[]> = {
             data: items,
             source: 'LIVE',
             providerName: 'Google Places API (New)',
@@ -113,6 +137,8 @@ export async function searchPlaces(params: PlacesSearchParams): Promise<Provider
             timestamp: new Date().toISOString(),
             credentialsConfigured: true,
           };
+          cache.set(cacheKey, { result: liveResult, expiresAt: Date.now() + PLACES_CACHE_TTL_MS });
+          return liveResult;
         }
       } else {
         console.warn('[Places Adapter] Places API (New) status:', res.status);

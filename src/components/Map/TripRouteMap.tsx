@@ -11,10 +11,18 @@ import { googleMapsConfigured } from '@/lib/services/google-maps';
 interface TripRouteMapProps {
   trip: TripFull;
   activeDay?: number;
+  selectedActivityId?: string | null;
+  onSelectActivity?: (activityId: string) => void;
   onSelectDay?: (day: number) => void;
 }
 
-export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapProps) {
+export function TripRouteMap({
+  trip,
+  activeDay = 1,
+  selectedActivityId = null,
+  onSelectActivity,
+  onSelectDay,
+}: TripRouteMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const layerGroupRef = useRef<any>(null);
@@ -90,7 +98,7 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
       const L = module.default;
       renderMarkers(L, mapInstanceRef.current, selectedDay);
     });
-  }, [selectedDay, trip, isMapLoaded]);
+  }, [selectedDay, trip, isMapLoaded, selectedActivityId]);
 
   function renderMarkers(L: any, map: any, dayNum: number) {
     if (!layerGroupRef.current) return;
@@ -123,21 +131,31 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
       if (act.lat && act.lng) {
         coordinates.push([act.lat, act.lng]);
 
-        const markerBg =
-          act.timeSlot === 'MORNING' ? '#0B6B50' : act.timeSlot === 'AFTERNOON' ? '#064B3C' : '#263A32';
+        const isHighlighted = selectedActivityId === act.id;
+        const markerBg = isHighlighted
+          ? '#F4A340'
+          : act.timeSlot === 'MORNING'
+          ? '#0B6B50'
+          : act.timeSlot === 'AFTERNOON'
+          ? '#064B3C'
+          : '#263A32';
 
         const customIcon = L.divIcon({
           className: 'custom-map-pin',
           html: `
-            <div style="background: ${markerBg}; color: #FFFFFF; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(64, 91, 72, 0.4); border: 2px solid #FFFFFF; font-weight: 700; font-size: 12px;">
+            <div style="background: ${markerBg}; color: ${isHighlighted ? '#102B46' : '#FFFFFF'}; width: ${isHighlighted ? 36 : 30}px; height: ${isHighlighted ? 36 : 30}px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: ${isHighlighted ? '0 0 0 4px rgba(244,163,64,0.35), 0 4px 12px rgba(16,43,70,0.4)' : '0 3px 10px rgba(64, 91, 72, 0.4)'}; border: 2px solid #FFFFFF; font-weight: 800; font-size: 12px;">
               ${idx + 1}
             </div>
           `,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
+          iconSize: [isHighlighted ? 36 : 30, isHighlighted ? 36 : 30],
+          iconAnchor: [isHighlighted ? 18 : 15, isHighlighted ? 18 : 15],
         });
 
         const marker = L.marker([act.lat, act.lng], { icon: customIcon }).addTo(layerGroupRef.current);
+
+        marker.on('click', () => {
+          if (onSelectActivity) onSelectActivity(act.id);
+        });
 
         const imgHtml = act.imageUrl
           ? `<img src="${act.imageUrl}" alt="${act.title}" style="width:100%;height:96px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`

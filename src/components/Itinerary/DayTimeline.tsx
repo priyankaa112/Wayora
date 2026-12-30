@@ -32,6 +32,8 @@ interface DayTimelineProps {
   activeDay: number;
   isEditMode?: boolean;
   externalAddTrigger?: number;
+  selectedActivityId?: string | null;
+  onSelectActivity?: (activityId: string) => void;
   onSelectDay: (dayNum: number) => void;
   onUpdateTrip: (updatedTrip: TripFull) => void;
 }
@@ -41,6 +43,8 @@ export function DayTimeline({
   activeDay,
   isEditMode = true,
   externalAddTrigger = 0,
+  selectedActivityId = null,
+  onSelectActivity,
   onSelectDay,
   onUpdateTrip,
 }: DayTimelineProps) {
@@ -427,25 +431,40 @@ export function DayTimeline({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
                   {slotActs.map((act) => {
                     const indexInDay = dp.activities.findIndex((x) => x.id === act.id);
+                    const isSelected = selectedActivityId === act.id;
                     return (
-                      <ActivityCard
+                      <div
                         key={act.id}
-                        activity={act}
-                        indexInDay={indexInDay}
-                        totalInDay={dp.activities.length}
-                        currency={trip.currency}
-                        destination={trip.destination}
-                        destinationCountry={trip.destinationCountry}
-                        localCurrency={trip.localCurrency}
-                        isInIndia={trip.isInIndia}
-                        isEditMode={isEditMode}
-                        onRemove={(id) => handleRemoveActivity(dp.dayNumber, id)}
-                        onSwap={(id) => handleSwapActivity(dp.dayNumber, id)}
-                        onEdit={(a) => setEditingActivity({ dayNumber: dp.dayNumber, activity: a })}
-                        onMoveUp={(id) => handleMoveActivity(dp.dayNumber, id, 'UP')}
-                        onMoveDown={(id) => handleMoveActivity(dp.dayNumber, id, 'DOWN')}
-                        onToggleComplete={(id) => handleToggleComplete(dp.dayNumber, id)}
-                      />
+                        id={`activity-card-${act.id}`}
+                        onClick={() => {
+                          if (onSelectActivity) onSelectActivity(act.id);
+                        }}
+                        style={{
+                          borderRadius: 'var(--radius-md)',
+                          outline: isSelected ? '2.5px solid #0B6B50' : 'none',
+                          boxShadow: isSelected ? '0 0 0 4px rgba(11, 107, 80, 0.14)' : 'none',
+                          transition: 'outline 0.18s ease, box-shadow 0.18s ease',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <ActivityCard
+                          activity={act}
+                          indexInDay={indexInDay}
+                          totalInDay={dp.activities.length}
+                          currency={trip.currency}
+                          destination={trip.destination}
+                          destinationCountry={trip.destinationCountry}
+                          localCurrency={trip.localCurrency}
+                          isInIndia={trip.isInIndia}
+                          isEditMode={isEditMode}
+                          onRemove={(id) => handleRemoveActivity(dp.dayNumber, id)}
+                          onSwap={(id) => handleSwapActivity(dp.dayNumber, id)}
+                          onEdit={(a) => setEditingActivity({ dayNumber: dp.dayNumber, activity: a })}
+                          onMoveUp={(id) => handleMoveActivity(dp.dayNumber, id, 'UP')}
+                          onMoveDown={(id) => handleMoveActivity(dp.dayNumber, id, 'DOWN')}
+                          onToggleComplete={(id) => handleToggleComplete(dp.dayNumber, id)}
+                        />
+                      </div>
                     );
                   })}
                 </div>
