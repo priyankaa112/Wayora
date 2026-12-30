@@ -8,7 +8,7 @@ import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import { PwaRegister } from '@/components/PwaRegister';
 
 export const viewport: Viewport = {
-  themeColor: '#0B6B50',
+  themeColor: '#123653',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,

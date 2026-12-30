@@ -372,17 +372,17 @@ export function TripWizard() {
                   height: '36px',
                   borderRadius: '50%',
                   backgroundColor: isCurrent
-                    ? '#0B6B50'
+                    ? '#258BC5'
                     : isDone
-                    ? '#EDF4EF'
-                    : '#EFF5EC',
-                  color: isCurrent ? '#FFFFFF' : isDone ? '#0B6B50' : '#526356',
+                    ? '#DCEFFA'
+                    : '#F3F7FA',
+                  color: isCurrent ? '#FFFFFF' : isDone ? '#258BC5' : '#3C5A73',
                   border: `2px solid ${
                     isCurrent
-                      ? '#0B6B50'
+                      ? '#258BC5'
                       : isDone
-                      ? '#C6B58A'
-                      : '#DCE8DF'
+                      ? '#E8B83D'
+                      : '#C6DCEB'
                   }`,
                   display: 'flex',
                   alignItems: 'center',
@@ -398,7 +398,7 @@ export function TripWizard() {
                 style={{
                   fontSize: '0.72rem',
                   fontWeight: 600,
-                  color: isCurrent ? '#0B6B50' : 'var(--text-muted)',
+                  color: isCurrent ? '#258BC5' : 'var(--text-muted)',
                 }}
               >
                 {s.title}
@@ -435,8 +435,8 @@ export function TripWizard() {
             </p>
 
             {/* A. Source Location Section */}
-            <div style={{ marginBottom: '1.5rem', padding: '1.25rem', backgroundColor: '#EDF4EF', borderRadius: 'var(--radius-md)', border: '1px solid #DCE8DF' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0B6B50', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ marginBottom: '1.5rem', padding: '1.25rem', backgroundColor: '#DCEFFA', borderRadius: 'var(--radius-md)', border: '1px solid #C6DCEB' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#258BC5', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Globe size={16} /> {t('wizard.fromLabel')}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
@@ -461,8 +461,8 @@ export function TripWizard() {
             </div>
 
             {/* B. Destination Location Section */}
-            <div style={{ marginBottom: '1.75rem', padding: '1.25rem', backgroundColor: '#EDF4EF', borderRadius: 'var(--radius-md)', border: '1px solid #DCE8DF' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#0B6B50', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ marginBottom: '1.75rem', padding: '1.25rem', backgroundColor: '#DCEFFA', borderRadius: 'var(--radius-md)', border: '1px solid #C6DCEB' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#258BC5', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <MapPin size={16} /> {t('wizard.toLabel')}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
@@ -509,7 +509,7 @@ export function TripWizard() {
               </div>
             </div>
 
-            <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#0B6B50', fontWeight: 600 }}>
+            <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#258BC5', fontWeight: 600 }}>
               🗓️ Calculated trip length: {diffDays} Days
             </div>
           </div>
@@ -539,16 +539,16 @@ export function TripWizard() {
                     style={{
                       padding: '1.25rem',
                       cursor: 'pointer',
-                      border: `2px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
-                      backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                      border: `2px solid ${isSelected ? '#258BC5' : 'var(--border-subtle)'}`,
+                      backgroundColor: isSelected ? '#DCEFFA' : '#FFFFFF',
                       boxShadow: isSelected ? 'var(--shadow-sm)' : 'none',
                     }}
                   >
                     <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>{t.icon}</div>
-                    <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#263A32', marginBottom: '0.25rem' }}>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#123653', marginBottom: '0.25rem' }}>
                       {t.title}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#748078' }}>{t.desc}</div>
+                    <div style={{ fontSize: '0.75rem', color: '#4D687F' }}>{t.desc}</div>
                   </div>
                 );
               })}
@@ -567,7 +567,7 @@ export function TripWizard() {
                   value={travelersInput}
                   onChange={(e) => handleTravelersCountChange(e.target.value)}
                 />
-                <span style={{ color: '#748078', fontSize: '0.85rem' }}>
+                <span style={{ color: '#4D687F', fontSize: '0.85rem' }}>
                   {formData.travelersCount === 1 ? 'traveler' : 'travelers in party'}
                   {formData.travelerType === 'FRIENDS' ? ' (enter your own group size)' : ''}
                 </span>
@@ -580,7 +580,7 @@ export function TripWizard() {
         {step === 3 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>What is your budget & spending tier?</h3>
-            <p style={{ color: '#748078', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+            <p style={{ color: '#4D687F', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
               We optimize allocation across flights, stays, dining, and activities with zero hidden fees.
             </p>
 
@@ -635,15 +635,15 @@ export function TripWizard() {
                     style={{
                       padding: '1.25rem',
                       cursor: 'pointer',
-                      border: `2px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
-                      backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                      border: `2px solid ${isSelected ? '#258BC5' : 'var(--border-subtle)'}`,
+                      backgroundColor: isSelected ? '#DCEFFA' : '#FFFFFF',
                     }}
                   >
                     <div style={{ fontSize: '1.5rem', marginBottom: '0.4rem' }}>{b.icon}</div>
-                    <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#263A32', marginBottom: '0.2rem' }}>
+                    <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#123653', marginBottom: '0.2rem' }}>
                       {b.label}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#748078' }}>{b.desc}</div>
+                    <div style={{ fontSize: '0.72rem', color: '#4D687F' }}>{b.desc}</div>
                   </div>
                 );
               })}
@@ -655,7 +655,7 @@ export function TripWizard() {
         {step === 4 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Interests & Travel Pacing</h3>
-            <p style={{ color: '#748078', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+            <p style={{ color: '#4D687F', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
               Select everything that excites you. We use this to curate day themes and recommendations.
             </p>
 
@@ -674,8 +674,8 @@ export function TripWizard() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.65rem',
-                    border: `1.5px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
-                    backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                    border: `1.5px solid ${isSelected ? '#258BC5' : 'var(--border-subtle)'}`,
+                    backgroundColor: isSelected ? '#DCEFFA' : '#FFFFFF',
                     }}
                   >
                     <span style={{ fontSize: '1.25rem' }}>{opt.icon}</span>
@@ -703,15 +703,15 @@ export function TripWizard() {
                     style={{
                       padding: '1rem',
                       cursor: 'pointer',
-                      border: `2px solid ${isSelected ? '#0B6B50' : 'var(--border-subtle)'}`,
-                      backgroundColor: isSelected ? '#EDF4EF' : '#FFFFFF',
+                      border: `2px solid ${isSelected ? '#258BC5' : 'var(--border-subtle)'}`,
+                      backgroundColor: isSelected ? '#DCEFFA' : '#FFFFFF',
                     }}
                   >
                     <div style={{ fontSize: '1.3rem', marginBottom: '0.3rem' }}>{p.icon}</div>
-                    <div style={{ fontWeight: 800, fontSize: '0.88rem', color: '#263A32', marginBottom: '0.2rem' }}>
+                    <div style={{ fontWeight: 800, fontSize: '0.88rem', color: '#123653', marginBottom: '0.2rem' }}>
                       {p.label}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#748078' }}>{p.desc}</div>
+                    <div style={{ fontSize: '0.72rem', color: '#4D687F' }}>{p.desc}</div>
                   </div>
                 );
               })}
@@ -723,7 +723,7 @@ export function TripWizard() {
         {step === 5 && (
           <div className="animate-fade-in">
             <h3 style={{ fontSize: '1.45rem', marginBottom: '0.4rem' }}>Logistics, Stays & Constraints</h3>
-            <p style={{ color: '#748078', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
+            <p style={{ color: '#4D687F', fontSize: '0.9rem', marginBottom: '1.75rem' }}>
               Fine-tune lodging, transit preferences, and special accessibility requirements.
             </p>
 
@@ -775,7 +775,7 @@ export function TripWizard() {
                   alignItems: 'center',
                   gap: '0.65rem',
                   fontSize: '0.88rem',
-                  color: '#263A32',
+                  color: '#123653',
                   cursor: 'pointer',
                 }}
               >
@@ -788,7 +788,7 @@ export function TripWizard() {
                       preferences: { ...formData.preferences, mobilityNeeds: e.target.checked },
                     })
                   }
-                  style={{ width: '18px', height: '18px', accentColor: '#0B6B50' }}
+                  style={{ width: '18px', height: '18px', accentColor: '#258BC5' }}
                 />
                 <span>Accessibility Priority (Step-free access, elevator venues, minimal walking)</span>
               </label>
@@ -799,7 +799,7 @@ export function TripWizard() {
                   alignItems: 'center',
                   gap: '0.65rem',
                   fontSize: '0.88rem',
-                  color: '#263A32',
+                  color: '#123653',
                   cursor: 'pointer',
                 }}
               >
@@ -812,7 +812,7 @@ export function TripWizard() {
                       preferences: { ...formData.preferences, indoorPreference: e.target.checked },
                     })
                   }
-                  style={{ width: '18px', height: '18px', accentColor: '#0B6B50' }}
+                  style={{ width: '18px', height: '18px', accentColor: '#258BC5' }}
                 />
                 <span>Prioritize Weather-Protected & Indoor Venues</span>
               </label>
@@ -848,7 +848,7 @@ export function TripWizard() {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                 gap: '1rem',
-                backgroundColor: '#EDF4EF',
+                backgroundColor: '#DCEFFA',
                 padding: '1.25rem',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--border-light)',
@@ -877,7 +877,7 @@ export function TripWizard() {
 
               <div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Budget & Tier</div>
-                <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0B6B50' }}>
+                <div style={{ fontWeight: 800, fontSize: '1rem', color: '#258BC5' }}>
                   {formData.currency} {formData.totalBudget.toLocaleString()}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -899,9 +899,9 @@ export function TripWizard() {
                       fontWeight: 600,
                       padding: '4px 12px',
                       borderRadius: 'var(--radius-full)',
-                      backgroundColor: '#EDF4EF',
-                      color: '#0B6B50',
-                      border: '1px solid #DCE8DF',
+                      backgroundColor: '#DCEFFA',
+                      color: '#258BC5',
+                      border: '1px solid #C6DCEB',
                     }}
                   >
                     {i}
@@ -914,10 +914,10 @@ export function TripWizard() {
               style={{
                 padding: '0.85rem 1rem',
                 borderRadius: 'var(--radius-md)',
-                backgroundColor: '#FAFAF5',
+                backgroundColor: '#F3F7FA',
                 border: '1px solid var(--border-subtle)',
                 fontSize: '0.82rem',
-                color: '#748078',
+                color: '#4D687F',
                 marginBottom: '1rem',
               }}
             >
@@ -965,7 +965,7 @@ export function TripWizard() {
               className="btn-primary"
               disabled={isSubmitting}
               style={{
-                backgroundColor: '#0B6B50',
+                backgroundColor: '#258BC5',
                 padding: '0.85rem 2rem',
                 fontSize: '1.02rem',
               }}

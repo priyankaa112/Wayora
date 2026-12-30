@@ -144,9 +144,9 @@ export function FloatingActionBar({
           padding: 0.55rem;
           background: rgba(255, 255, 255, 0.96);
           backdrop-filter: blur(10px);
-          border: 1px solid #dce8df;
+          border: 1px solid #C6DCEB;
           border-radius: 20px;
-          box-shadow: 0 10px 30px rgba(18, 60, 50, 0.14);
+          box-shadow: 0 10px 30px rgba(18, 54, 83, 0.14);
         }
 
         .wayora-fab-item {
@@ -161,8 +161,8 @@ export function FloatingActionBar({
           height: 42px;
           border-radius: 13px;
           border: 1px solid transparent;
-          background: #f5f9f6;
-          color: #123c32;
+          background: #F3F7FA;
+          color: #123653;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -172,26 +172,26 @@ export function FloatingActionBar({
 
         .wayora-fab-btn:hover:not(:disabled) {
           transform: translateY(-1px) scale(1.06);
-          background: #edf4ef;
-          border-color: #c8d8c0;
-          color: #0b6b50;
-          box-shadow: 0 4px 12px rgba(11, 107, 80, 0.16);
+          background: #DCEFFA;
+          border-color: #C6DCEB;
+          color: #258BC5;
+          box-shadow: 0 4px 12px rgba(37, 139, 197, 0.16);
         }
 
         .wayora-fab-btn.active {
-          background: #0b6b50;
+          background: #258BC5;
           color: #ffffff;
-          border-color: #0b6b50;
-          box-shadow: 0 4px 12px rgba(11, 107, 80, 0.28);
+          border-color: #258BC5;
+          box-shadow: 0 4px 12px rgba(37, 139, 197, 0.28);
         }
 
         .wayora-fab-btn.primary {
-          background: #064b3c;
+          background: #1B6FA0;
           color: #ffffff;
         }
 
         .wayora-fab-btn.primary:hover:not(:disabled) {
-          background: #0b6b50;
+          background: #258BC5;
           color: #ffffff;
         }
 
@@ -203,7 +203,7 @@ export function FloatingActionBar({
         .wayora-fab-tooltip {
           position: absolute;
           right: calc(100% + 10px);
-          background: #123c32;
+          background: #123653;
           color: #ffffff;
           font-size: 0.76rem;
           font-weight: 600;
@@ -214,7 +214,7 @@ export function FloatingActionBar({
           opacity: 0;
           transform: translateX(6px);
           transition: opacity 0.16s ease, transform 0.16s ease;
-          box-shadow: 0 4px 12px rgba(18, 60, 50, 0.2);
+          box-shadow: 0 4px 12px rgba(18, 54, 83, 0.2);
         }
 
         .wayora-fab-item:hover .wayora-fab-tooltip,
@@ -239,12 +239,12 @@ export function FloatingActionBar({
           height: 50px;
           border-radius: 50%;
           border: 2px solid #ffffff;
-          background: #0b6b50;
+          background: #258BC5;
           color: #ffffff;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 6px 20px rgba(11, 107, 80, 0.32);
+          box-shadow: 0 6px 20px rgba(37, 139, 197, 0.32);
           cursor: pointer;
         }
 
@@ -253,10 +253,10 @@ export function FloatingActionBar({
           flex-direction: column;
           gap: 0.4rem;
           background: #ffffff;
-          border: 1px solid #dce8df;
+          border: 1px solid #C6DCEB;
           border-radius: 16px;
           padding: 0.5rem;
-          box-shadow: 0 12px 32px rgba(18, 60, 50, 0.2);
+          box-shadow: 0 12px 32px rgba(18, 54, 83, 0.2);
           min-width: 190px;
         }
 
@@ -268,7 +268,7 @@ export function FloatingActionBar({
           border-radius: 10px;
           border: none;
           background: transparent;
-          color: #123c32;
+          color: #123653;
           font-size: 0.85rem;
           font-weight: 600;
           cursor: pointer;
@@ -276,12 +276,12 @@ export function FloatingActionBar({
         }
 
         .wayora-fab-mobile-item.active {
-          background: #edf4ef;
-          color: #0b6b50;
+          background: #DCEFFA;
+          color: #258BC5;
         }
 
         .wayora-fab-mobile-item.primary {
-          background: #0b6b50;
+          background: #258BC5;
           color: #ffffff;
         }
 

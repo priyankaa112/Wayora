@@ -238,12 +238,12 @@ export default function SavedTripsPage() {
               height: '64px',
               borderRadius: '16px',
               backgroundColor: '#E5EFE5',
-              border: '1px solid #C8D8C0',
+              border: '1px solid #C6DCEB',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 1.25rem',
-              color: '#405B48',
+              color: '#123653',
             }}
           >
             <Compass size={32} />
@@ -287,8 +287,8 @@ export default function SavedTripsPage() {
                       padding: '3px 10px',
                       borderRadius: 'var(--radius-full)',
                       backgroundColor: '#E5EFE5',
-                      color: '#405B48',
-                      border: '1px solid #C8D8C0',
+                      color: '#123653',
+                      border: '1px solid #C6DCEB',
                       fontSize: '0.72rem',
                       fontWeight: 700,
                       textTransform: 'uppercase',
@@ -302,7 +302,7 @@ export default function SavedTripsPage() {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#405B48', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123653', marginBottom: '0.5rem' }}>
                   {t.title}
                 </h3>
 
@@ -315,16 +315,16 @@ export default function SavedTripsPage() {
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr',
                     gap: '0.75rem',
-                    backgroundColor: '#EFF5EC',
+                    backgroundColor: '#F3F7FA',
                     padding: '0.85rem',
                     borderRadius: 'var(--radius-md)',
-                    border: '1px solid #C8D8C0',
+                    border: '1px solid #C6DCEB',
                     marginBottom: '1.25rem',
                   }}
                 >
                   <div>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Budget</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#2E6F40' }}>
+                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#16866B' }}>
                       {t.currency} {t.totalBudget.toLocaleString()}
                     </div>
                   </div>

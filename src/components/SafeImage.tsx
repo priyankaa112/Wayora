@@ -36,20 +36,20 @@ export function SafeImage({
           width,
           height,
           borderRadius,
-          backgroundColor: '#EDF4EF',
-          border: '1px solid #DCE8DF',
+          backgroundColor: '#DCEFFA',
+          border: '1px solid #C6DCEB',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           gap: '0.35rem',
           padding: '0.75rem',
-          color: '#0B6B50',
+          color: '#258BC5',
           textAlign: 'center',
           flexShrink: 0,
         }}
       >
-        {variant === 'stay' ? <Building size={24} color="#0B6B50" /> : <MapPin size={22} color="#0B6B50" />}
+        {variant === 'stay' ? <Building size={24} color="#258BC5" /> : <MapPin size={22} color="#258BC5" />}
         <span style={{ fontSize: '0.72rem', fontWeight: 700, lineHeight: 1.25, maxWidth: '90%' }}>
           {variant === 'stay' ? (fallbackLabel || 'Photo unavailable') : 'Photo unavailable'}
         </span>
@@ -64,8 +64,8 @@ export function SafeImage({
         height,
         borderRadius,
         overflow: 'hidden',
-        backgroundColor: '#EFF5EC',
-        border: '1px solid #DCE8DF',
+        backgroundColor: '#F3F7FA',
+        border: '1px solid #C6DCEB',
         flexShrink: 0,
       }}
     >

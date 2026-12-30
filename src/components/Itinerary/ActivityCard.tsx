@@ -90,15 +90,15 @@ export function ActivityCard({
             flexWrap: 'wrap',
             padding: '0.45rem 0.9rem',
             marginLeft: '1rem',
-            backgroundColor: '#EFF5EC',
-            borderLeft: '3px solid #C6B58A',
+            backgroundColor: '#F3F7FA',
+            borderLeft: '3px solid #E8B83D',
             borderRadius: '0 8px 8px 0',
             fontSize: '0.78rem',
-            color: '#0B6B50',
+            color: '#258BC5',
             fontWeight: 600,
           }}
         >
-          <Navigation size={13} color="#0B6B50" />
+          <Navigation size={13} color="#258BC5" />
           <span>
             Distance from previous stop:{' '}
             <b>
@@ -130,7 +130,7 @@ export function ActivityCard({
         style={{
           padding: '1.25rem',
           opacity: isDone ? 0.65 : 1,
-          borderLeft: '4px solid #0B6B50',
+          borderLeft: '4px solid #258BC5',
           transition: 'all var(--transition-normal)',
         }}
       >
@@ -175,7 +175,7 @@ export function ActivityCard({
                         fontWeight: 700,
                         padding: '2px 8px',
                         borderRadius: '6px',
-                        backgroundColor: '#0B6B50',
+                        backgroundColor: '#258BC5',
                         color: '#FFFFFF',
                       }}
                     >
@@ -189,9 +189,9 @@ export function ActivityCard({
                       fontWeight: 700,
                       padding: '2px 8px',
                       borderRadius: '6px',
-                      backgroundColor: '#EDF4EF',
-                      color: '#0B6B50',
-                      border: '1px solid #DCE8DF',
+                      backgroundColor: '#DCEFFA',
+                      color: '#258BC5',
+                      border: '1px solid #C6DCEB',
                     }}
                   >
                     {getCategoryLabel(activity.category)}
@@ -202,7 +202,7 @@ export function ActivityCard({
                   style={{
                     fontSize: '1.08rem',
                     fontWeight: 800,
-                    color: '#0B6B50',
+                    color: '#258BC5',
                     textDecoration: isDone ? 'line-through' : 'none',
                     lineHeight: 1.3,
                   }}
@@ -215,15 +215,15 @@ export function ActivityCard({
               <div
                 style={{
                   textAlign: 'right',
-                  backgroundColor: '#EFF5EC',
+                  backgroundColor: '#F3F7FA',
                   padding: '0.45rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid #DCE8DF',
+                  border: '1px solid #C6DCEB',
                   flexShrink: 0,
                 }}
               >
                 {activity.cost === 0 ? (
-                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0B6B50' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#258BC5' }}>
                     Free Entry
                   </div>
                 ) : (
@@ -262,12 +262,12 @@ export function ActivityCard({
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Clock size={13} color="#0B6B50" />
+                <Clock size={13} color="#258BC5" />
                 {activity.durationMinutes} mins visit
               </span>
 
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <MapPin size={13} color="#0B6B50" />
+                <MapPin size={13} color="#258BC5" />
                 {activity.address || 'Location details currently unavailable'}
               </span>
 
@@ -278,7 +278,7 @@ export function ActivityCard({
               )}
 
               {indexInDay === 0 && (
-                <span style={{ color: '#0B6B50', fontWeight: 600 }}>
+                <span style={{ color: '#258BC5', fontWeight: 600 }}>
                   • {activity.recommendedTransport || 'Start of Day'}
                 </span>
               )}
@@ -309,9 +309,9 @@ export function ActivityCard({
                   fontWeight: 700,
                   padding: '4px 10px',
                   borderRadius: '6px',
-                  backgroundColor: isDone ? '#EDF4EF' : '#EFF5EC',
-                  color: isDone ? '#0B6B50' : '#0B6B50',
-                  border: '1px solid #DCE8DF',
+                  backgroundColor: isDone ? '#DCEFFA' : '#F3F7FA',
+                  color: isDone ? '#258BC5' : '#258BC5',
+                  border: '1px solid #C6DCEB',
                 }}
               >
                 <CheckCircle size={13} />
@@ -335,8 +335,8 @@ export function ActivityCard({
                         padding: '4px 8px',
                         borderRadius: '6px',
                         backgroundColor: '#FFFFFF',
-                        color: '#0B6B50',
-                        border: '1px solid #DCE8DF',
+                        color: '#258BC5',
+                        border: '1px solid #C6DCEB',
                         opacity: indexInDay === 0 ? 0.4 : 1,
                         cursor: indexInDay === 0 ? 'not-allowed' : 'pointer',
                       }}
@@ -360,8 +360,8 @@ export function ActivityCard({
                         padding: '4px 8px',
                         borderRadius: '6px',
                         backgroundColor: '#FFFFFF',
-                        color: '#0B6B50',
-                        border: '1px solid #DCE8DF',
+                        color: '#258BC5',
+                        border: '1px solid #C6DCEB',
                         opacity: indexInDay >= totalInDay - 1 ? 0.4 : 1,
                         cursor: indexInDay >= totalInDay - 1 ? 'not-allowed' : 'pointer',
                       }}
@@ -382,9 +382,9 @@ export function ActivityCard({
                         fontWeight: 600,
                         padding: '4px 9px',
                         borderRadius: '6px',
-                        backgroundColor: '#EFF5EC',
-                        color: '#0B6B50',
-                        border: '1px solid #DCE8DF',
+                        backgroundColor: '#F3F7FA',
+                        color: '#258BC5',
+                        border: '1px solid #C6DCEB',
                       }}
                     >
                       <Pencil size={12} /> Edit
@@ -403,9 +403,9 @@ export function ActivityCard({
                         fontWeight: 600,
                         padding: '4px 9px',
                         borderRadius: '6px',
-                        backgroundColor: '#EFF5EC',
-                        color: '#0B6B50',
-                        border: '1px solid #DCE8DF',
+                        backgroundColor: '#F3F7FA',
+                        color: '#258BC5',
+                        border: '1px solid #C6DCEB',
                       }}
                     >
                       <RefreshCw size={12} /> Replace
@@ -425,7 +425,7 @@ export function ActivityCard({
                         padding: '4px 9px',
                         borderRadius: '6px',
                         backgroundColor: '#FDF2F2',
-                        color: '#B4434A',
+                        color: '#E94B4B',
                         border: '1px solid #ECCACA',
                       }}
                     >

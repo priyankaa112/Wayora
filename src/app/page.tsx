@@ -190,8 +190,8 @@ export default function HomePage() {
                       padding: '4px 10px',
                       borderRadius: 'var(--radius-full)',
                       backgroundColor: '#E5EFE5',
-                      color: '#405B48',
-                      border: '1px solid #C8D8C0',
+                      color: '#123653',
+                      border: '1px solid #C6DCEB',
                       fontSize: '0.72rem',
                       fontWeight: 700,
                     }}
@@ -235,13 +235,13 @@ export default function HomePage() {
       </section>
 
       {/* Core Architectural Pillars */}
-      <section style={{ padding: '4rem 0', backgroundColor: '#EFF5EC', borderTop: '1px solid #C8D8C0', borderBottom: '1px solid #C8D8C0' }}>
+      <section style={{ padding: '4rem 0', backgroundColor: '#F3F7FA', borderTop: '1px solid #C6DCEB', borderBottom: '1px solid #C6DCEB' }}>
         <div className="container">
             <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0B6B50', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--font-display)' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#258BC5', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--font-display)' }}>
                 Built for Modern Travelers
               </span>
-              <h2 style={{ fontSize: '2.3rem', fontWeight: 800, color: '#123C32', marginTop: '0.35rem', fontFamily: 'var(--font-heading)' }}>
+              <h2 style={{ fontSize: '2.3rem', fontWeight: 800, color: '#123653', marginTop: '0.35rem', fontFamily: 'var(--font-heading)' }}>
                 Why Wayora is Built Different
               </h2>
             </div>
@@ -260,17 +260,17 @@ export default function HomePage() {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  backgroundColor: '#EDF4EF',
+                  backgroundColor: '#DCEFFA',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#0B6B50',
+                  color: '#258BC5',
                   marginBottom: '1.15rem',
                 }}
               >
                 <PieChart size={22} />
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123C32', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123653', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
                 Algorithmic Budget Optimizer
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>
@@ -285,17 +285,17 @@ export default function HomePage() {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  backgroundColor: '#EDF4EF',
+                  backgroundColor: '#DCEFFA',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#0B6B50',
+                  color: '#258BC5',
                   marginBottom: '1.15rem',
                 }}
               >
                 <Navigation size={22} />
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123C32', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123653', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
                 Haversine Geographic Clustering
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>
@@ -310,17 +310,17 @@ export default function HomePage() {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  backgroundColor: '#EDF4EF',
+                  backgroundColor: '#DCEFFA',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#0B6B50',
+                  color: '#258BC5',
                   marginBottom: '1.15rem',
                 }}
               >
                 <Bot size={22} />
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123C32', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#123653', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
                 Persistent Conversational Copilot
               </h3>
               <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>

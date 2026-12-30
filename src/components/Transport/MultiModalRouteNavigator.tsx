@@ -57,16 +57,16 @@ export function MultiModalRouteNavigator({
           style={{
             padding: '1.15rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: '#EFF5EC',
-            border: '1px solid #DCE8DF',
-            color: '#526356',
+            backgroundColor: '#F3F7FA',
+            border: '1px solid #C6DCEB',
+            color: '#3C5A73',
             fontSize: '0.86rem',
             display: 'flex',
             alignItems: 'center',
             gap: '0.65rem',
           }}
         >
-          <Info size={18} color="#0B6B50" style={{ flexShrink: 0 }} />
+          <Info size={18} color="#258BC5" style={{ flexShrink: 0 }} />
           <span>{emptyText}</span>
         </div>
       );
@@ -83,7 +83,7 @@ export function MultiModalRouteNavigator({
               className="glass-card"
               style={{
                 padding: '1.35rem',
-                border: isSelected ? '2px solid #0B6B50' : '1px solid #DCE8DF',
+                border: isSelected ? '2px solid #258BC5' : '1px solid #C6DCEB',
                 backgroundColor: '#FFFFFF',
               }}
             >
@@ -97,7 +97,7 @@ export function MultiModalRouteNavigator({
                   gap: '0.85rem',
                   paddingBottom: '0.85rem',
                   marginBottom: '0.95rem',
-                  borderBottom: '1px solid #EDF4EF',
+                  borderBottom: '1px solid #DCEFFA',
                 }}
               >
                 <div>
@@ -108,14 +108,14 @@ export function MultiModalRouteNavigator({
                         borderRadius: '9999px',
                         fontSize: '0.7rem',
                         fontWeight: 800,
-                        backgroundColor: '#EDF4EF',
-                        color: '#0B6B50',
-                        border: '1px solid #DCE8DF',
+                        backgroundColor: '#DCEFFA',
+                        color: '#258BC5',
+                        border: '1px solid #C6DCEB',
                       }}
                     >
                       {opt.mode}
                     </span>
-                    <h4 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#263A32' }}>{opt.title}</h4>
+                    <h4 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#123653' }}>{opt.title}</h4>
                   </div>
                   <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                     Provider: <b>{opt.operator}</b> • {opt.routeNumber || opt.ticketClass} • {opt.frequency || 'Scheduled'}
@@ -141,26 +141,26 @@ export function MultiModalRouteNavigator({
               >
                 <div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Departure</div>
-                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#263A32' }}>{opt.from}</div>
-                  <div style={{ fontSize: '0.78rem', color: '#0B6B50', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#123653' }}>{opt.from}</div>
+                  <div style={{ fontSize: '0.78rem', color: '#258BC5', fontWeight: 700 }}>
                     {opt.departureTime ? opt.departureTime.replace('T', ' ').substring(11, 16) : 'Time unavailable'}
                   </div>
                 </div>
 
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0B6B50', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#258BC5', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <Clock size={13} /> {opt.durationFormatted} ({opt.stops === 0 ? 'Nonstop' : `${opt.stops} stops`})
                   </div>
-                  <div style={{ height: '2px', backgroundColor: '#DCE8DF', margin: '6px auto', maxWidth: '160px' }} />
-                  <div style={{ fontSize: '0.7rem', color: '#526356' }}>
+                  <div style={{ height: '2px', backgroundColor: '#C6DCEB', margin: '6px auto', maxWidth: '160px' }} />
+                  <div style={{ fontSize: '0.7rem', color: '#3C5A73' }}>
                     Est. {opt.carbonKg} kg CO₂ / traveler
                   </div>
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Arrival</div>
-                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#263A32' }}>{opt.to}</div>
-                  <div style={{ fontSize: '0.78rem', color: '#0B6B50', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#123653' }}>{opt.to}</div>
+                  <div style={{ fontSize: '0.78rem', color: '#258BC5', fontWeight: 700 }}>
                     {opt.arrivalTime ? opt.arrivalTime.replace('T', ' ').substring(11, 16) : 'Time unavailable'}
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export function MultiModalRouteNavigator({
                   flexWrap: 'wrap',
                   gap: '1rem',
                   paddingTop: '0.85rem',
-                  borderTop: '1px solid #EDF4EF',
+                  borderTop: '1px solid #DCEFFA',
                 }}
               >
                 <div>
@@ -188,7 +188,7 @@ export function MultiModalRouteNavigator({
                       localCurrency={localCurrency}
                       isInIndia={isInIndia}
                       size="lg"
-                      color="#0B6B50"
+                      color="#258BC5"
                     />
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                       Total ({travelersCount} traveler{travelersCount > 1 ? 's' : ''})
@@ -256,10 +256,10 @@ export function MultiModalRouteNavigator({
           }}
         >
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#0B6B50', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#258BC5', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
               <Compass size={15} /> Corridor Overview
             </div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0B6B50' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#258BC5' }}>
               {network.origin} ➔ {network.destination}
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.86rem' }}>
@@ -269,15 +269,15 @@ export function MultiModalRouteNavigator({
 
           <div
             style={{
-              backgroundColor: '#EFF5EC',
+              backgroundColor: '#F3F7FA',
               padding: '0.7rem 1.15rem',
               borderRadius: '10px',
-              border: '1px solid #DCE8DF',
+              border: '1px solid #C6DCEB',
               fontSize: '0.82rem',
             }}
           >
             <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Selected Mode</div>
-            <div style={{ fontWeight: 800, color: '#0B6B50', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <div style={{ fontWeight: 800, color: '#258BC5', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <CheckCircle2 size={15} /> {selectedMode}
             </div>
           </div>
@@ -288,9 +288,9 @@ export function MultiModalRouteNavigator({
             style={{
               padding: '0.8rem 1rem',
               borderRadius: '10px',
-              backgroundColor: '#EFF5EC',
-              border: '1px solid #DCE8DF',
-              color: '#0B6B50',
+              backgroundColor: '#F3F7FA',
+              border: '1px solid #C6DCEB',
+              color: '#258BC5',
               fontSize: '0.82rem',
               display: 'flex',
               alignItems: 'center',
@@ -328,7 +328,7 @@ export function MultiModalRouteNavigator({
       {/* 1. Flights */}
       {(viewFilter === 'ALL' || viewFilter === 'FLIGHT') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B6B50', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#258BC5', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Plane size={18} /> Flights
           </h4>
           {renderRouteCards(
@@ -342,7 +342,7 @@ export function MultiModalRouteNavigator({
       {/* 2. Trains */}
       {(viewFilter === 'ALL' || viewFilter === 'TRAIN') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B6B50', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#258BC5', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Train size={18} /> Trains
           </h4>
           {renderRouteCards(
@@ -356,7 +356,7 @@ export function MultiModalRouteNavigator({
       {/* 3. Buses */}
       {(viewFilter === 'ALL' || viewFilter === 'BUS') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B6B50', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#258BC5', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Bus size={18} /> Buses
           </h4>
           {renderRouteCards(
@@ -370,7 +370,7 @@ export function MultiModalRouteNavigator({
       {/* 4. Local Transportation & Driving */}
       {(viewFilter === 'ALL' || viewFilter === 'CAR') && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B6B50', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#258BC5', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Navigation size={18} /> Local Transportation in {destLabel}
           </h4>
 
@@ -389,19 +389,19 @@ export function MultiModalRouteNavigator({
                         fontWeight: 800,
                         padding: '2px 8px',
                         borderRadius: '9999px',
-                        backgroundColor: '#EDF4EF',
-                        color: '#0B6B50',
+                        backgroundColor: '#DCEFFA',
+                        color: '#258BC5',
                       }}
                     >
                       {tr.type}
                     </span>
                     <BadgeLiveDemo source={tr.providerSource} providerName={tr.providerName} />
                   </div>
-                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#263A32' }}>{tr.operator}</div>
+                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#123653' }}>{tr.operator}</div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                     {tr.fromStation} ➔ {tr.toStation}
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '0.6rem', borderTop: '1px solid #EDF4EF' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: '0.6rem', borderTop: '1px solid #DCEFFA' }}>
                     <span style={{ fontSize: '0.76rem', color: 'var(--text-dim)' }}>~{tr.durationMinutes} mins avg</span>
                     <DualPrice
                       amount={tr.price}
@@ -412,7 +412,7 @@ export function MultiModalRouteNavigator({
                       isInIndia={isInIndia}
                       size="sm"
                       layout="inline"
-                      color="#0B6B50"
+                      color="#258BC5"
                     />
                   </div>
                 </div>
@@ -423,10 +423,10 @@ export function MultiModalRouteNavigator({
               style={{
                 padding: '1rem 1.25rem',
                 borderRadius: '10px',
-                backgroundColor: '#EFF5EC',
-                border: '1px solid #DCE8DF',
+                backgroundColor: '#F3F7FA',
+                border: '1px solid #C6DCEB',
                 fontSize: '0.85rem',
-                color: '#526356',
+                color: '#3C5A73',
               }}
             >
               Local public transit pass information is currently unavailable for {destLabel}.
@@ -435,7 +435,7 @@ export function MultiModalRouteNavigator({
 
           {network.driving.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
-              <h5 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0B6B50', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <h5 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#258BC5', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                 <Car size={16} /> Road Trip & Self-Drive Options
               </h5>
               {renderRouteCards(network.driving, 'CAR', 'Overland road route information currently unavailable.')}

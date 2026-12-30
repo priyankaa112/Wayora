@@ -49,23 +49,23 @@ export function BadgeLiveDemo({ source, providerName, tooltipText }: BadgeLiveDe
             transform: 'translateX(-50%)',
             width: '260px',
             backgroundColor: '#FFFFFF',
-            border: `1px solid ${isLive ? '#C6B58A' : '#DCE8DF'}`,
+            border: `1px solid ${isLive ? '#E8B83D' : '#C6DCEB'}`,
             borderRadius: '10px',
             padding: '10px 12px',
             fontSize: '0.78rem',
             lineHeight: 1.45,
-            color: '#263A32',
-            boxShadow: '0 8px 24px rgba(64, 91, 72, 0.15)',
+            color: '#123653',
+            boxShadow: '0 8px 24px rgba(18, 54, 83, 0.15)',
             zIndex: 9999,
             pointerEvents: 'none',
             animation: 'fadeIn 0.15s ease-out',
           }}
         >
-          <div style={{ fontWeight: 700, marginBottom: '4px', color: isLive ? '#0B6B50' : '#748078' }}>
+          <div style={{ fontWeight: 700, marginBottom: '4px', color: isLive ? '#258BC5' : '#4D687F' }}>
             {isLive ? 'Verified Live Connection' : 'Estimated / Demo Information'}
           </div>
           <div style={{ marginBottom: '6px' }}>{tooltipText || defaultExplanation}</div>
-          <div style={{ fontSize: '0.7rem', color: '#748070', borderTop: '1px solid #DCE8DF', paddingTop: '4px' }}>
+          <div style={{ fontSize: '0.7rem', color: '#748070', borderTop: '1px solid #C6DCEB', paddingTop: '4px' }}>
             Wayora Transparency: Live prices are always distinguished from estimates.
           </div>
         </div>

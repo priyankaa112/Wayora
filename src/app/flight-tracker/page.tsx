@@ -20,14 +20,14 @@ export default function FlightTrackerPage() {
             padding: '0.35rem 0.95rem',
             borderRadius: 'var(--radius-full)',
             backgroundColor: '#E5EFE5',
-            border: '1px solid #C8D8C0',
+            border: '1px solid #C6DCEB',
             fontSize: '0.8rem',
             fontWeight: 700,
-            color: '#405B48',
+            color: '#123653',
             marginBottom: '1rem',
           }}
         >
-          <Radio size={14} color="#2E6F40" />
+          <Radio size={14} color="#16866B" />
           <span>Global ADS-B Flight Radar</span>
         </div>
 
@@ -37,7 +37,7 @@ export default function FlightTrackerPage() {
             fontWeight: 800,
             letterSpacing: '-0.03em',
             marginBottom: '0.85rem',
-            color: '#405B48',
+            color: '#123653',
           }}
         >
           Live & Verified Flight Status Tracker
@@ -71,11 +71,11 @@ export default function FlightTrackerPage() {
             style={{
               padding: '0.4rem 0.85rem',
               borderRadius: 'var(--radius-full)',
-              backgroundColor: selectedFlight === f.code ? '#405B48' : '#EFF5EC',
-              color: selectedFlight === f.code ? '#FFFFFF' : '#405B48',
+              backgroundColor: selectedFlight === f.code ? '#123653' : '#F3F7FA',
+              color: selectedFlight === f.code ? '#FFFFFF' : '#123653',
               fontSize: '0.78rem',
               fontWeight: 600,
-              border: selectedFlight === f.code ? '1px solid #405B48' : '1px solid #C8D8C0',
+              border: selectedFlight === f.code ? '1px solid #123653' : '1px solid #C6DCEB',
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}

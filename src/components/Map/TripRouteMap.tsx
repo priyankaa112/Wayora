@@ -114,7 +114,7 @@ export function TripRouteMap({
       const hotelIcon = L.divIcon({
         className: 'custom-hotel-pin',
         html: `
-          <div style="background: #263A32; color: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(48, 60, 50, 0.35); border: 2px solid #FFFFFF; font-size: 14px;">
+          <div style="background: #123653; color: #FFFFFF; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(48, 60, 50, 0.35); border: 2px solid #FFFFFF; font-size: 14px;">
             🏨
           </div>
         `,
@@ -123,7 +123,7 @@ export function TripRouteMap({
       });
 
       L.marker([hotel.lat, hotel.lng], { icon: hotelIcon })
-        .bindPopup(`<b>${hotel.name}</b><br/><span style="color:#0B6B50">Base Accommodation</span><br/>${hotel.address || ''}`)
+        .bindPopup(`<b>${hotel.name}</b><br/><span style="color:#258BC5">Base Accommodation</span><br/>${hotel.address || ''}`)
         .addTo(layerGroupRef.current);
     }
 
@@ -135,15 +135,15 @@ export function TripRouteMap({
         const markerBg = isHighlighted
           ? '#F4A340'
           : act.timeSlot === 'MORNING'
-          ? '#0B6B50'
+          ? '#258BC5'
           : act.timeSlot === 'AFTERNOON'
-          ? '#064B3C'
-          : '#263A32';
+          ? '#1B6FA0'
+          : '#123653';
 
         const customIcon = L.divIcon({
           className: 'custom-map-pin',
           html: `
-            <div style="background: ${markerBg}; color: ${isHighlighted ? '#102B46' : '#FFFFFF'}; width: ${isHighlighted ? 36 : 30}px; height: ${isHighlighted ? 36 : 30}px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: ${isHighlighted ? '0 0 0 4px rgba(244,163,64,0.35), 0 4px 12px rgba(16,43,70,0.4)' : '0 3px 10px rgba(64, 91, 72, 0.4)'}; border: 2px solid #FFFFFF; font-weight: 800; font-size: 12px;">
+            <div style="background: ${markerBg}; color: ${isHighlighted ? '#102B46' : '#FFFFFF'}; width: ${isHighlighted ? 36 : 30}px; height: ${isHighlighted ? 36 : 30}px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: ${isHighlighted ? '0 0 0 4px rgba(244,163,64,0.35), 0 4px 12px rgba(16,43,70,0.4)' : '0 3px 10px rgba(18, 54, 83, 0.4)'}; border: 2px solid #FFFFFF; font-weight: 800; font-size: 12px;">
               ${idx + 1}
             </div>
           `,
@@ -161,11 +161,11 @@ export function TripRouteMap({
           ? `<img src="${act.imageUrl}" alt="${act.title}" style="width:100%;height:96px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
           : '';
         marker.bindPopup(`
-          <div style="font-family: sans-serif; font-size: 13px; max-width: 230px; color: #263A32;">
+          <div style="font-family: sans-serif; font-size: 13px; max-width: 230px; color: #123653;">
             ${imgHtml}
-            <div style="font-weight: bold; color: #0B6B50; margin-bottom: 3px;">Stop ${idx + 1}: ${act.title}</div>
-            ${act.address ? `<div style="font-size: 10px; color: #748078; margin-bottom: 3px;">📍 ${act.address}</div>` : ''}
-            <div style="font-size: 11px; color: #526356; margin-bottom: 4px;">${act.suggestedArrivalTime || act.timeSlot} • ${act.durationMinutes} mins</div>
+            <div style="font-weight: bold; color: #258BC5; margin-bottom: 3px;">Stop ${idx + 1}: ${act.title}</div>
+            ${act.address ? `<div style="font-size: 10px; color: #4D687F; margin-bottom: 3px;">📍 ${act.address}</div>` : ''}
+            <div style="font-size: 11px; color: #3C5A73; margin-bottom: 4px;">${act.suggestedArrivalTime || act.timeSlot} • ${act.durationMinutes} mins</div>
             <div style="font-size: 11px;">${act.description.substring(0, 90)}${act.description.length > 90 ? '...' : ''}</div>
           </div>
         `);
@@ -174,7 +174,7 @@ export function TripRouteMap({
 
     if (coordinates.length >= 2) {
       const polyline = L.polyline(coordinates, {
-        color: '#0B6B50',
+        color: '#258BC5',
         weight: 4,
         opacity: 0.85,
         dashArray: '7, 7',
@@ -234,8 +234,8 @@ export function TripRouteMap({
       <div
         style={{
           padding: '1.1rem 1.35rem',
-          borderBottom: '1px solid #DCE8DF',
-          backgroundColor: '#EFF5EC',
+          borderBottom: '1px solid #C6DCEB',
+          backgroundColor: '#F3F7FA',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -244,8 +244,8 @@ export function TripRouteMap({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <Navigation size={18} color="#0B6B50" />
-          <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0B6B50' }}>
+          <Navigation size={18} color="#258BC5" />
+          <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: '#258BC5' }}>
             Interactive Attraction Map & Consecutive Routes
           </h3>
           <BadgeLiveDemo
@@ -271,9 +271,9 @@ export function TripRouteMap({
                   borderRadius: 'var(--radius-full)',
                   fontSize: '0.76rem',
                   fontWeight: 700,
-                  backgroundColor: mapProvider === 'LEAFLET' ? '#0B6B50' : '#FFFFFF',
-                  color: mapProvider === 'LEAFLET' ? '#FFFFFF' : '#0B6B50',
-                  border: `1px solid ${mapProvider === 'LEAFLET' ? '#0B6B50' : '#DCE8DF'}`,
+                  backgroundColor: mapProvider === 'LEAFLET' ? '#258BC5' : '#FFFFFF',
+                  color: mapProvider === 'LEAFLET' ? '#FFFFFF' : '#258BC5',
+                  border: `1px solid ${mapProvider === 'LEAFLET' ? '#258BC5' : '#C6DCEB'}`,
                   transition: 'all var(--transition-fast)',
                 }}
               >
@@ -288,9 +288,9 @@ export function TripRouteMap({
                   borderRadius: 'var(--radius-full)',
                   fontSize: '0.76rem',
                   fontWeight: 700,
-                  backgroundColor: mapProvider === 'GOOGLE' ? '#0B6B50' : '#FFFFFF',
-                  color: mapProvider === 'GOOGLE' ? '#FFFFFF' : '#0B6B50',
-                  border: `1px solid ${mapProvider === 'GOOGLE' ? '#0B6B50' : '#DCE8DF'}`,
+                  backgroundColor: mapProvider === 'GOOGLE' ? '#258BC5' : '#FFFFFF',
+                  color: mapProvider === 'GOOGLE' ? '#FFFFFF' : '#258BC5',
+                  border: `1px solid ${mapProvider === 'GOOGLE' ? '#258BC5' : '#C6DCEB'}`,
                   transition: 'all var(--transition-fast)',
                 }}
               >
@@ -315,9 +315,9 @@ export function TripRouteMap({
                     borderRadius: 'var(--radius-full)',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    backgroundColor: isActive ? '#0B6B50' : '#FFFFFF',
-                    color: isActive ? '#FFFFFF' : '#0B6B50',
-                    border: `1px solid ${isActive ? '#0B6B50' : '#DCE8DF'}`,
+                    backgroundColor: isActive ? '#258BC5' : '#FFFFFF',
+                    color: isActive ? '#FFFFFF' : '#258BC5',
+                    border: `1px solid ${isActive ? '#258BC5' : '#C6DCEB'}`,
                     transition: 'all var(--transition-fast)',
                   }}
                 >
@@ -347,7 +347,7 @@ export function TripRouteMap({
                   fontWeight: 700,
                   backgroundColor: travelMode === m.id ? '#254D35' : '#FFFFFF',
                   color: travelMode === m.id ? '#FFFFFF' : '#526747',
-                  border: `1px solid ${travelMode === m.id ? '#254D35' : '#DCE8DF'}`,
+                  border: `1px solid ${travelMode === m.id ? '#254D35' : '#C6DCEB'}`,
                 }}
               >
                 {m.label}
@@ -411,25 +411,25 @@ export function TripRouteMap({
                 left: '12px',
                 zIndex: 100,
                 backgroundColor: 'rgba(255, 255, 255, 0.94)',
-                border: '1px solid #DCE8DF',
+                border: '1px solid #C6DCEB',
                 borderRadius: '8px',
                 padding: '6px 12px',
                 fontSize: '0.72rem',
                 display: 'flex',
                 gap: '10px',
                 alignItems: 'center',
-                color: '#263A32',
+                color: '#123653',
                 flexWrap: 'wrap',
               }}
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#0B6B50' }} /> Morning
+                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#258BC5' }} /> Morning
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#064B3C' }} /> Afternoon
+                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#1B6FA0' }} /> Afternoon
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#263A32' }} /> Evening
+                <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#123653' }} /> Evening
               </span>
               <span>🏨 Stay Base</span>
             </div>
@@ -440,26 +440,26 @@ export function TripRouteMap({
         <div
           style={{
             padding: '1.25rem',
-            backgroundColor: '#FAFAF5',
-            borderLeft: '1px solid #DCE8DF',
+            backgroundColor: '#F3F7FA',
+            borderLeft: '1px solid #C6DCEB',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.9rem',
           }}
         >
           <div>
-            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0B6B50', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#258BC5', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Day {selectedDay} Route Sequence
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#263A32', marginTop: '2px' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#123653', marginTop: '2px' }}>
               {currentDayPlan?.destinationArea || trip.destination}
             </div>
             <div style={{ display: 'flex', gap: '0.85rem', marginTop: '0.45rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Route size={13} color="#0B6B50" /> <b>{totalDayKm} km</b> total
+                <Route size={13} color="#258BC5" /> <b>{totalDayKm} km</b> total
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                <Clock size={13} color="#0B6B50" /> <b>~{totalDayTravelMins} mins</b> transit
+                <Clock size={13} color="#258BC5" /> <b>~{totalDayTravelMins} mins</b> transit
               </span>
             </div>
           </div>
@@ -477,11 +477,11 @@ export function TripRouteMap({
                     padding: '0.75rem',
                     backgroundColor: '#FFFFFF',
                     borderRadius: '10px',
-                    border: '1px solid #DCE8DF',
+                    border: '1px solid #C6DCEB',
                     fontSize: '0.8rem',
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: '#0B6B50', marginBottom: '2px' }}>
+                  <div style={{ fontWeight: 700, color: '#258BC5', marginBottom: '2px' }}>
                     Stop {i + 1}: {leg.to}
                   </div>
                   {i === 0 ? (

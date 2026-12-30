@@ -17,10 +17,10 @@ export default function PlanTripPage() {
             padding: '0.35rem 0.95rem',
             borderRadius: 'var(--radius-full)',
             backgroundColor: '#E5EFE5',
-            border: '1px solid #C8D8C0',
+            border: '1px solid #C6DCEB',
             fontSize: '0.82rem',
             fontWeight: 700,
-            color: '#405B48',
+            color: '#123653',
             marginBottom: '1rem',
           }}
         >
@@ -34,7 +34,7 @@ export default function PlanTripPage() {
             fontWeight: 800,
             letterSpacing: '-0.03em',
             marginBottom: '0.85rem',
-            color: '#405B48',
+            color: '#123653',
           }}
         >
           Design Your Perfect Journey with Wayora

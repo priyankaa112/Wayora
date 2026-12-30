@@ -1,14 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
 
 :root {
-  /* Emerald Green Color Palette */
-  --emerald-primary: #0B6B50;
-  --emerald-deep: #064B3C;
-  --forest-dark: #123C32;
-  --sage-soft: #DCE8DF;
-  --mint-pale: #EDF4EF;
-  --ivory-bg: #FAFAF5;
-  --champagne: #C6B58A;
+  /* Himalayan Mountain & Tibetan Prayer Flag Palette */
+  --mountain-navy: #123653;
+  --sky-blue: #258BC5;
+  --sky-blue-hover: #1B6FA0;
+  --glacier-blue: #DCEFFA;
+  --snow-white: #FFFFFF;
+  --cloud-grey: #F3F7FA;
+  --flag-red: #E94B4B;
+  --flag-green: #16866B;
+  --flag-gold: #E8B83D;
+
+  /* Legacy alias tokens mapped to Himalayan palette */
+  --emerald-primary: #258BC5;
+  --emerald-deep: #1B6FA0;
+  --forest-dark: #123653;
+  --sage-soft: #C6DCEB;
+  --mint-pale: #DCEFFA;
+  --ivory-bg: #F3F7FA;
+  --champagne: #E8B83D;
   --white: #FFFFFF;
 
   /* Typography */
@@ -17,33 +28,33 @@
   --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Semantic Tokens */
-  --bg-primary: #FAFAF5;
-  --bg-secondary: #EDF4EF;
-  --bg-tertiary: #DCE8DF;
+  --bg-primary: #F3F7FA;
+  --bg-secondary: #DCEFFA;
+  --bg-tertiary: #C6DCEB;
   --bg-surface: #FFFFFF;
-  --bg-surface-hover: #F2F8F4;
+  --bg-surface-hover: #F3F7FA;
 
-  --border-subtle: rgba(11, 107, 80, 0.15);
-  --border-light: #DCE8DF;
-  --border-strong: #0B6B50;
+  --border-subtle: rgba(37, 139, 197, 0.16);
+  --border-light: #C6DCEB;
+  --border-strong: #258BC5;
 
-  --text-main: #263A32;
-  --text-heading: #123C32;
-  --text-muted: #748078;
-  --text-dim: #9AA9A2;
+  --text-main: #123653;
+  --text-heading: #123653;
+  --text-muted: #4D687F;
+  --text-dim: #6B8398;
 
   /* Brand & Status Accents */
-  --primary: #0B6B50;
-  --primary-hover: #064B3C;
-  --accent-sage: #DCE8DF;
-  --accent-emerald: #0B6B50;
-  --accent-champagne: #C6B58A;
-  --accent-rose: #B4434A;
+  --primary: #258BC5;
+  --primary-hover: #1B6FA0;
+  --accent-sage: #C6DCEB;
+  --accent-emerald: #16866B;
+  --accent-champagne: #E8B83D;
+  --accent-rose: #E94B4B;
 
   /* Soft Elevation Shadows */
-  --shadow-sm: 0 2px 8px rgba(11, 107, 80, 0.06);
-  --shadow-md: 0 4px 16px rgba(11, 107, 80, 0.08);
-  --shadow-lg: 0 10px 32px rgba(11, 107, 80, 0.10);
+  --shadow-sm: 0 2px 8px rgba(37, 139, 197, 0.06);
+  --shadow-md: 0 4px 16px rgba(37, 139, 197, 0.08);
+  --shadow-lg: 0 10px 32px rgba(37, 139, 197, 0.10);
 
   /* Moderate Rounded Corners */
   --radius-sm: 8px;
@@ -288,7 +299,7 @@ input, textarea, select {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #0B6B50;
+  background-color: #258BC5;
 }
 
 .badge-demo {
@@ -296,9 +307,9 @@ input, textarea, select {
   align-items: center;
   gap: 0.35rem;
   padding: 0.22rem 0.65rem;
-  background: #F2F8F4;
-  color: #064B3C;
-  border: 1px solid #DCE8DF;
+  background: #F3F7FA;
+  color: #1B6FA0;
+  border: 1px solid #C6DCEB;
   border-radius: var(--radius-full);
   font-size: 0.72rem;
   font-weight: 700;
@@ -313,7 +324,7 @@ input, textarea, select {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #0B6B50;
+  background-color: #258BC5;
 }
 
 /* Form Styles */
@@ -331,7 +342,7 @@ input, textarea, select {
 .form-input:focus {
   outline: none;
   border-color: var(--emerald-primary);
-  box-shadow: 0 0 0 3px rgba(11, 107, 80, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 139, 197, 0.15);
   background: var(--white);
 }
 
@@ -627,7 +638,7 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0B6B50;
+  background: #258BC5;
 }
 
 /* Responsive adjustments */
@@ -725,8 +736,8 @@ html, body {
   }
 
   body {
-    background-color: #FAFAF5 !important;
-    color: #263A32 !important;
+    background-color: #F3F7FA !important;
+    color: #123653 !important;
   }
 
   header,

@@ -223,7 +223,7 @@ export default function TripDetailPage() {
   if (isLoading) {
     return (
       <div className="container" style={{ padding: '6rem 1.5rem', textAlign: 'center' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', fontSize: '1.15rem', color: '#405B48', fontWeight: 700 }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', fontSize: '1.15rem', color: '#123653', fontWeight: 700 }}>
           <Sparkles size={22} className="animate-spin" />
           <span>Loading your Wayora Itinerary...</span>
         </div>
@@ -267,23 +267,23 @@ export default function TripDetailPage() {
         style={{
           display: 'none',
           padding: '1.25rem 1.5rem',
-          backgroundColor: '#EFF5EC',
-          borderBottom: '2px solid #405B48',
+          backgroundColor: '#F3F7FA',
+          borderBottom: '2px solid #123653',
           marginBottom: '1.5rem',
         }}
       >
-        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
           Wayora Travel Itinerary • Generated {new Date().toLocaleDateString()}
         </div>
-        <h1 style={{ fontSize: '1.85rem', color: '#405B48', marginTop: '0.25rem' }}>{trip.title}</h1>
+        <h1 style={{ fontSize: '1.85rem', color: '#123653', marginTop: '0.25rem' }}>{trip.title}</h1>
       </div>
 
       {/* Sticky Actions & Quick-Jump Toolbar */}
       <div
         className="no-print"
         style={{
-          backgroundColor: '#EFF5EC',
-          borderBottom: '1px solid #C8D8C0',
+          backgroundColor: '#F3F7FA',
+          borderBottom: '1px solid #C6DCEB',
           padding: '0.9rem 0',
         }}
       >
@@ -300,12 +300,12 @@ export default function TripDetailPage() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
               {saveSuccessMsg && (
-                <span style={{ fontSize: '0.8rem', color: '#2E6F40', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.8rem', color: '#16866B', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <Check size={14} /> {saveSuccessMsg}
                 </span>
               )}
               {copyShareMsg && (
-                <span style={{ fontSize: '0.8rem', color: '#405B48', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.8rem', color: '#123653', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <Check size={14} /> {copyShareMsg}
                 </span>
               )}
@@ -313,7 +313,7 @@ export default function TripDetailPage() {
           </div>
 
           {/* Section Quick-Jump Navigation */}
-          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', paddingTop: '0.5rem', borderTop: '1px solid #C8D8C0' }}>
+          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', paddingTop: '0.5rem', borderTop: '1px solid #C6DCEB' }}>
             {[
               { id: 'section-overview', label: 'A. Trip Overview' },
               { id: 'section-daywise', label: 'B. Day-Wise Itinerary' },
@@ -332,8 +332,8 @@ export default function TripDetailPage() {
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   backgroundColor: '#FFFFFF',
-                  color: '#405B48',
-                  border: '1px solid #C8D8C0',
+                  color: '#123653',
+                  border: '1px solid #C6DCEB',
                 }}
               >
                 {nav.label}
@@ -364,10 +364,10 @@ export default function TripDetailPage() {
         <section id="section-overview" className="glass-panel" style={{ padding: '2rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
             <div>
-              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>
                 Section A • Trip Overview
               </div>
-              <h1 style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.25rem)', fontWeight: 800, color: '#405B48', lineHeight: 1.2 }}>
+              <h1 style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.25rem)', fontWeight: 800, color: '#123653', lineHeight: 1.2 }}>
                 {trip.title}
               </h1>
             </div>
@@ -387,21 +387,21 @@ export default function TripDetailPage() {
               marginBottom: '1.5rem',
             }}
           >
-            <div style={{ padding: '1rem', backgroundColor: '#EFF5EC', borderRadius: '10px', border: '1px solid #C8D8C0' }}>
+            <div style={{ padding: '1rem', backgroundColor: '#F3F7FA', borderRadius: '10px', border: '1px solid #C6DCEB' }}>
               <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>Destination</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#303C32', marginTop: '3px' }}>
                 {trip.destination}{trip.destinationCountry ? `, ${trip.destinationCountry}` : ''}
               </div>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#EFF5EC', borderRadius: '10px', border: '1px solid #C8D8C0' }}>
+            <div style={{ padding: '1rem', backgroundColor: '#F3F7FA', borderRadius: '10px', border: '1px solid #C6DCEB' }}>
               <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>Starting Location</div>
               <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#303C32', marginTop: '3px' }}>
                 {trip.origin || 'Not specified'}
               </div>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#EFF5EC', borderRadius: '10px', border: '1px solid #C8D8C0' }}>
+            <div style={{ padding: '1rem', backgroundColor: '#F3F7FA', borderRadius: '10px', border: '1px solid #C6DCEB' }}>
               <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>Travel Dates</div>
               <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#303C32', marginTop: '3px', lineHeight: 1.35 }}>
                 {formatDateWithWeekday(trip.startDate)} <br />
@@ -409,7 +409,7 @@ export default function TripDetailPage() {
               </div>
             </div>
 
-            <div style={{ padding: '1rem', backgroundColor: '#EFF5EC', borderRadius: '10px', border: '1px solid #C8D8C0' }}>
+            <div style={{ padding: '1rem', backgroundColor: '#F3F7FA', borderRadius: '10px', border: '1px solid #C6DCEB' }}>
               <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>Duration & Travellers</div>
               <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#303C32', marginTop: '3px' }}>
                 {trip.durationDays} {trip.durationDays === 1 ? 'Day' : 'Days'} • {trip.travelersCount}{' '}
@@ -426,9 +426,9 @@ export default function TripDetailPage() {
               gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
               gap: '1rem',
               padding: '1.15rem',
-              backgroundColor: '#FAFAF5',
+              backgroundColor: '#F3F7FA',
               borderRadius: '12px',
-              border: '1px solid #C8D8C0',
+              border: '1px solid #C6DCEB',
               alignItems: 'center',
             }}
           >
@@ -444,7 +444,7 @@ export default function TripDetailPage() {
                 localCurrency={localCurrency}
                 isInIndia={isInIndia}
                 size="xl"
-                color="#405B48"
+                color="#123653"
               />
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                 Target Limit: <b>{trip.currency} {trip.totalBudget.toLocaleString()}</b>
@@ -456,19 +456,19 @@ export default function TripDetailPage() {
                 Travel Preferences
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#405B48' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#123653' }}>
                   Tier: {trip.budgetTier}
                 </span>
-                <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#405B48' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#123653' }}>
                   Pace: {trip.pace}
                 </span>
                 {trip.preferences?.accommodationType && (
-                  <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#405B48' }}>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#123653' }}>
                     Stay: {trip.preferences.accommodationType}
                   </span>
                 )}
                 {trip.selectedTransportMode && (
-                  <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#405B48' }}>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', backgroundColor: '#E5EFE5', color: '#123653' }}>
                     Transport: {trip.selectedTransportMode}
                   </span>
                 )}
@@ -481,8 +481,8 @@ export default function TripDetailPage() {
                       padding: '3px 9px',
                       borderRadius: '9999px',
                       backgroundColor: '#FFFFFF',
-                      border: '1px solid #C8D8C0',
-                      color: '#526356',
+                      border: '1px solid #C6DCEB',
+                      color: '#3C5A73',
                     }}
                   >
                     {interest}
@@ -497,10 +497,10 @@ export default function TripDetailPage() {
         <section id="section-daywise" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
-              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Section B • Chronological Schedule
               </div>
-              <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#405B48' }}>
+              <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#123653' }}>
                 Day-Wise Itinerary
               </h2>
             </div>
@@ -526,10 +526,10 @@ export default function TripDetailPage() {
         {/* SECTION C: INTERACTIVE MAP & ROUTES */}
         <section id="section-map" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Section C • Spatial Route & Travel Legs
             </div>
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#405B48' }}>
+            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#123653' }}>
               Interactive Map and Routes
             </h2>
           </div>
@@ -550,10 +550,10 @@ export default function TripDetailPage() {
         {/* SECTION D: TRANSPORTATION DETAILS */}
         <section id="section-transport" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Section D • Intercity & Local Travel
             </div>
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#405B48' }}>
+            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#123653' }}>
               Transportation Details
             </h2>
           </div>
@@ -582,10 +582,10 @@ export default function TripDetailPage() {
         <section id="section-stays" className="glass-panel" style={{ padding: '1.85rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
-              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
+              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>
                 Section E • Verified & Curated Lodging
               </div>
-              <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#405B48' }}>
+              <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#123653' }}>
                 Accommodation Suggestions
               </h2>
             </div>
@@ -602,9 +602,9 @@ export default function TripDetailPage() {
               style={{
                 padding: '0.7rem 1rem',
                 borderRadius: '10px',
-                backgroundColor: '#EFF5EC',
-                border: '1px solid #C8D8C0',
-                color: '#405B48',
+                backgroundColor: '#F3F7FA',
+                border: '1px solid #C6DCEB',
+                color: '#123653',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 marginBottom: '1.25rem',
@@ -649,7 +649,7 @@ export default function TripDetailPage() {
           </div>
 
           {displayStays.length === 0 ? (
-            <div style={{ padding: '1.5rem', backgroundColor: '#EFF5EC', borderRadius: '10px', color: 'var(--text-muted)' }}>
+            <div style={{ padding: '1.5rem', backgroundColor: '#F3F7FA', borderRadius: '10px', color: 'var(--text-muted)' }}>
               Accommodation information currently unavailable for this filter.
             </div>
           ) : (
@@ -675,7 +675,7 @@ export default function TripDetailPage() {
                       display: 'flex',
                       flexDirection: 'column',
                       overflow: 'hidden',
-                      border: isChosen ? '2px solid #405B48' : '1px solid #C8D8C0',
+                      border: isChosen ? '2px solid #123653' : '1px solid #C6DCEB',
                       height: '100%',
                     }}
                   >
@@ -699,9 +699,9 @@ export default function TripDetailPage() {
                             fontWeight: 800,
                             padding: '2px 9px',
                             borderRadius: '9999px',
-                            backgroundColor: isAirbnb ? '#E5EFE5' : '#EFF5EC',
-                            color: '#405B48',
-                            border: '1px solid #C8D8C0',
+                            backgroundColor: isAirbnb ? '#E5EFE5' : '#F3F7FA',
+                            color: '#123653',
+                            border: '1px solid #C6DCEB',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -712,8 +712,8 @@ export default function TripDetailPage() {
                         </span>
 
                         {hotel.rating ? (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.82rem', fontWeight: 700, color: '#405B48' }}>
-                            <Star size={13} fill="#405B48" color="#405B48" />
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.82rem', fontWeight: 700, color: '#123653' }}>
+                            <Star size={13} fill="#123653" color="#123653" />
                             {hotel.rating}
                             {hotel.ratingCount ? (
                               <span style={{ fontSize: '0.72rem', color: 'var(--text-dim)', fontWeight: 500 }}>
@@ -732,11 +732,11 @@ export default function TripDetailPage() {
                           {hotel.name}
                         </h4>
                         <div style={{ fontSize: '0.78rem', color: 'var(--text-dim)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <MapPin size={12} color="#405B48" />
+                          <MapPin size={12} color="#123653" />
                           <span>{hotel.address || `${trip.destination} Central`}</span>
                         </div>
                         {hotel.hostName && (
-                          <div style={{ fontSize: '0.74rem', color: '#405B48', fontWeight: 600, marginTop: '3px' }}>
+                          <div style={{ fontSize: '0.74rem', color: '#123653', fontWeight: 600, marginTop: '3px' }}>
                             Hosted by {hotel.hostName}
                           </div>
                         )}
@@ -752,9 +752,9 @@ export default function TripDetailPage() {
                                 fontSize: '0.7rem',
                                 padding: '2px 8px',
                                 borderRadius: '6px',
-                                backgroundColor: '#EFF5EC',
-                                color: '#405B48',
-                                border: '1px solid #C8D8C0',
+                                backgroundColor: '#F3F7FA',
+                                color: '#123653',
+                                border: '1px solid #C6DCEB',
                               }}
                             >
                               {am}
@@ -790,7 +790,7 @@ export default function TripDetailPage() {
                               localOverride={hotel.pricePerNightLocal}
                               size="md"
                               suffix=" / night"
-                              color="#405B48"
+                              color="#123653"
                             />
                           </div>
 
@@ -847,10 +847,10 @@ export default function TripDetailPage() {
         {/* SECTION F: BUDGET BREAKDOWN */}
         <section id="section-budget" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#405B48', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#123653', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Section F • Expense Summary & Optimizer
             </div>
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#405B48' }}>
+            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#123653' }}>
               Budget Breakdown
             </h2>
           </div>

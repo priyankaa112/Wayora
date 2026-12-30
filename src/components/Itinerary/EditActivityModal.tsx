@@ -93,7 +93,7 @@ export function EditActivityModal({
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
           <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0B6B50' }}>Edit Activity Details</h3>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#258BC5' }}>Edit Activity Details</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>
               Updates timeline schedule and recalculates budget totals automatically.
             </p>

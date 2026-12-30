@@ -120,9 +120,9 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
   }
 
   const markerColors: Record<string, string> = {
-    MORNING: '#0B6B50',
-    AFTERNOON: '#064B3C',
-    EVENING: '#263A32',
+    MORNING: '#258BC5',
+    AFTERNOON: '#1B6FA0',
+    EVENING: '#123653',
   };
 
   async function renderDay(map: any, dayNum: number) {
@@ -149,7 +149,7 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
       });
 
       const hotelInfo = new (window as any).google.maps.InfoWindow({
-        content: `<div style="font-family:sans-serif;font-size:13px;max-width:240px;color:#263A32;"><b style="color:#0B6B50">${hotel.name}</b><br/><span style="color:#526356">Base Accommodation</span><br/>${hotel.address || ''}</div>`,
+        content: `<div style="font-family:sans-serif;font-size:13px;max-width:240px;color:#123653;"><b style="color:#258BC5">${hotel.name}</b><br/><span style="color:#3C5A73">Base Accommodation</span><br/>${hotel.address || ''}</div>`,
       });
 
       hotelMarker.addListener('click', () => {
@@ -168,7 +168,7 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
         coordinates.push(pos);
         bounds.extend(pos);
 
-        const color = markerColors[act.timeSlot] || '#0B6B50';
+        const color = markerColors[act.timeSlot] || '#258BC5';
 
         const marker = new (window as any).google.maps.Marker({
           position: pos,
@@ -193,11 +193,11 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
 
         const timeLabel = act.suggestedArrivalTime || act.timeSlot;
         const infoContent = `
-          <div style="font-family:sans-serif;font-size:13px;max-width:260px;color:#263A32;">
-            <div style="font-weight:bold;color:#0B6B50;margin-bottom:4px;">Stop ${idx + 1}: ${act.title}</div>
-            <div style="font-size:11px;color:#526356;margin-bottom:4px;">${timeLabel} • ${act.durationMinutes} mins</div>
+          <div style="font-family:sans-serif;font-size:13px;max-width:260px;color:#123653;">
+            <div style="font-weight:bold;color:#258BC5;margin-bottom:4px;">Stop ${idx + 1}: ${act.title}</div>
+            <div style="font-size:11px;color:#3C5A73;margin-bottom:4px;">${timeLabel} • ${act.durationMinutes} mins</div>
             <div style="font-size:11px;">${act.description.substring(0, 100)}...</div>
-            ${act.address ? `<div style="font-size:10px;color:#526356;margin-top:4px;">${act.address}</div>` : ''}
+            ${act.address ? `<div style="font-size:10px;color:#3C5A73;margin-top:4px;">${act.address}</div>` : ''}
           </div>
         `;
 
@@ -233,7 +233,7 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
       const polyline = new (window as any).google.maps.Polyline({
         path: polyPath,
         geodesic: true,
-        strokeColor: '#0B6B50',
+        strokeColor: '#258BC5',
         strokeOpacity: 0.85,
         strokeWeight: 4,
         icons: [{ icon: { path: (window as any).google.maps.SymbolPath.FORWARD_CLOSED_ARROW }, offset: '50%' }],
@@ -308,7 +308,7 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
     return (
       <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
         <Navigation size={24} style={{ marginBottom: '1rem', opacity: 0.5 }} />
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B6B50', marginBottom: '0.5rem' }}>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#258BC5', marginBottom: '0.5rem' }}>
           Google Maps Integration
         </h3>
         <p style={{ fontSize: '0.88rem' }}>
@@ -325,7 +325,7 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
     return (
       <div className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '420px', gap: '1rem', color: 'var(--text-muted)' }}>
         <RefreshCw size={24} className="animate-spin" style={{ opacity: 0.5 }} />
-        <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#0B6B50' }}>
+        <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#258BC5' }}>
           Loading Google Maps…
         </span>
       </div>
@@ -336,7 +336,7 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
     return (
       <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
         <MapPin size={24} style={{ marginBottom: '1rem', opacity: 0.5 }} />
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B6B50', marginBottom: '0.5rem' }}>Map Error</h3>
+        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#258BC5', marginBottom: '0.5rem' }}>Map Error</h3>
         <p style={{ fontSize: '0.88rem' }}>{mapError}</p>
       </div>
     );
@@ -351,8 +351,8 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
       <div
         style={{
           padding: '1.1rem 1.35rem',
-          borderBottom: '1px solid #DCE8DF',
-          backgroundColor: '#EFF5EC',
+          borderBottom: '1px solid #C6DCEB',
+          backgroundColor: '#F3F7FA',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -361,8 +361,8 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <Navigation size={18} color="#0B6B50" />
-          <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: '#0B6B50' }}>
+          <Navigation size={18} color="#258BC5" />
+          <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: '#258BC5' }}>
             Google Maps • Real-Time Routes & Places
           </h3>
           <BadgeLiveDemo
@@ -389,9 +389,9 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
                   borderRadius: 'var(--radius-full)',
                   fontSize: '0.78rem',
                   fontWeight: 700,
-                  backgroundColor: isActive ? '#0B6B50' : '#FFFFFF',
-                  color: isActive ? '#FFFFFF' : '#0B6B50',
-                  border: `1px solid ${isActive ? '#0B6B50' : '#DCE8DF'}`,
+                  backgroundColor: isActive ? '#258BC5' : '#FFFFFF',
+                  color: isActive ? '#FFFFFF' : '#258BC5',
+                  border: `1px solid ${isActive ? '#258BC5' : '#C6DCEB'}`,
                   transition: 'all var(--transition-fast)',
                 }}
               >
@@ -425,25 +425,25 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
               left: '12px',
               zIndex: 100,
               backgroundColor: 'rgba(255, 255, 255, 0.94)',
-              border: '1px solid #DCE8DF',
+              border: '1px solid #C6DCEB',
               borderRadius: '8px',
               padding: '6px 12px',
               fontSize: '0.72rem',
               display: 'flex',
               gap: '10px',
               alignItems: 'center',
-              color: '#263A32',
+              color: '#123653',
               flexWrap: 'wrap',
             }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#0B6B50' }} /> Morning
+              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#258BC5' }} /> Morning
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#064B3C' }} /> Afternoon
+              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#1B6FA0' }} /> Afternoon
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#263A32' }} /> Evening
+              <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#123653' }} /> Evening
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: '#1A73E8' }} /> Live Route
@@ -473,27 +473,27 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
         <div
           style={{
             padding: '1.25rem',
-            backgroundColor: '#FAFAF5',
-            borderLeft: '1px solid #DCE8DF',
+            backgroundColor: '#F3F7FA',
+            borderLeft: '1px solid #C6DCEB',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.9rem',
           }}
         >
           <div>
-            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0B6B50', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#258BC5', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Day {selectedDay} Route Sequence
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#263A32', marginTop: '2px' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#123653', marginTop: '2px' }}>
               {currentDayPlan?.destinationArea || trip.destination}
             </div>
             {routeSummary && (
               <div style={{ display: 'flex', gap: '0.85rem', marginTop: '0.45rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <Route size={13} color="#0B6B50" /> <b>{routeSummary.distanceKm} km</b> total
+                  <Route size={13} color="#258BC5" /> <b>{routeSummary.distanceKm} km</b> total
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <Clock size={13} color="#0B6B50" /> <b>~{routeSummary.durationMins} mins</b> standard
+                  <Clock size={13} color="#258BC5" /> <b>~{routeSummary.durationMins} mins</b> standard
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#1A73E8' }}>
                   <Clock size={13} color="#1A73E8" /> <b>~{routeSummary.trafficMins} mins</b> in traffic
@@ -515,11 +515,11 @@ export function GoogleMapsRouteMap({ trip, activeDay = 1, onSelectDay }: GoogleM
                     padding: '0.75rem',
                     backgroundColor: '#FFFFFF',
                     borderRadius: '10px',
-                    border: '1px solid #DCE8DF',
+                    border: '1px solid #C6DCEB',
                     fontSize: '0.8rem',
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: '#0B6B50', marginBottom: '2px' }}>
+                  <div style={{ fontWeight: 700, color: '#258BC5', marginBottom: '2px' }}>
                     Stop {i + 1}: {act.title}
                   </div>
                   {i === 0 ? (

@@ -124,12 +124,12 @@ export function GlobalChatbot() {
             width: '60px',
             height: '60px',
             borderRadius: '50%',
-            backgroundColor: '#0B6B50',
+            backgroundColor: '#258BC5',
             color: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 8px 32px rgba(11, 107, 80, 0.3)',
+            boxShadow: '0 8px 32px rgba(37, 139, 197, 0.3)',
             border: '2px solid #FFFFFF',
             cursor: 'pointer',
             transition: 'transform 0.2s ease',
@@ -159,7 +159,7 @@ export function GlobalChatbot() {
             display: 'flex',
             flexDirection: 'column',
             boxShadow: '0 12px 48px rgba(0, 0, 0, 0.15)',
-            border: '1px solid #DCE8DF',
+            border: '1px solid #C6DCEB',
             overflow: 'hidden',
             animation: 'slideUp 0.3s ease-out',
           }}
@@ -168,7 +168,7 @@ export function GlobalChatbot() {
           <div
             style={{
               padding: '1.25rem',
-              backgroundColor: '#0B6B50',
+              backgroundColor: '#123653',
               color: '#FFFFFF',
               display: 'flex',
               justifyContent: 'space-between',
@@ -217,7 +217,7 @@ export function GlobalChatbot() {
               display: 'flex',
               flexDirection: 'column',
               gap: '1rem',
-              backgroundColor: '#F9FBF9',
+              backgroundColor: '#FFFFFF',
             }}
           >
             {messages.map((m) => (
@@ -232,14 +232,14 @@ export function GlobalChatbot() {
                   style={{
                     padding: '0.85rem 1.1rem',
                     borderRadius: m.role === 'user' ? '18px 18px 2px 18px' : '18px 18px 18px 2px',
-                    backgroundColor: m.role === 'user' ? '#0B6B50' : '#FFFFFF',
-                    color: m.role === 'user' ? '#FFFFFF' : '#263A32',
+                    backgroundColor: m.role === 'user' ? '#258BC5' : '#DCEFFA',
+                    color: m.role === 'user' ? '#FFFFFF' : '#123653',
                     fontSize: '0.9rem',
                     lineHeight: 1.55,
                     whiteSpace: 'pre-wrap',
                     wordBreak: 'break-word',
-                    boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
-                    border: m.role === 'user' ? 'none' : '1px solid #DCE8DF',
+                    boxShadow: '0 2px 8px rgba(18, 54, 83, 0.06)',
+                    border: m.role === 'user' ? 'none' : '1px solid #C6DCEB',
                   }}
                 >
                   {m.content}
@@ -247,7 +247,7 @@ export function GlobalChatbot() {
               </div>
             ))}
             {isLoading && (
-              <div style={{ alignSelf: 'flex-start', padding: '0.5rem 1rem', fontSize: '0.8rem', color: '#0B6B50', fontStyle: 'italic' }}>
+              <div style={{ alignSelf: 'flex-start', padding: '0.5rem 1rem', fontSize: '0.8rem', color: '#258BC5', fontStyle: 'italic' }}>
                 Wayora is thinking...
               </div>
             )}
@@ -263,7 +263,7 @@ export function GlobalChatbot() {
             style={{
               padding: '1rem',
               backgroundColor: '#FFFFFF',
-              borderTop: '1px solid #DCE8DF',
+              borderTop: '1px solid #C6DCEB',
               display: 'flex',
               gap: '0.5rem',
             }}
@@ -277,7 +277,7 @@ export function GlobalChatbot() {
                 flex: 1,
                 padding: '0.75rem 1.1rem',
                 borderRadius: 'var(--radius-full)',
-                border: '1px solid #DCE8DF',
+                border: '1px solid #C6DCEB',
                 fontSize: '0.9rem',
                 outline: 'none',
               }}
@@ -290,7 +290,7 @@ export function GlobalChatbot() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '50%',
-                backgroundColor: '#0B6B50',
+                backgroundColor: '#258BC5',
                 color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',

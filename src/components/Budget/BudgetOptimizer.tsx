@@ -61,7 +61,7 @@ export function BudgetOptimizer({
       detail: trip?.selectedTransportMode
         ? `${trip.selectedTransportMode} (${trip.origin} ➔ ${trip.destination})`
         : 'Intercity flights & transit',
-      barColor: '#0B6B50',
+      barColor: '#258BC5',
       target: budget.flightsTarget,
       actual: budget.flightsActual,
       targetKey: 'flightsTarget' as const,
@@ -72,7 +72,7 @@ export function BudgetOptimizer({
       detail: trip?.accommodations?.[0]
         ? `${trip.accommodations[0].name} (${durationDays} nights)`
         : `${durationDays} nights stay`,
-      barColor: '#123C32',
+      barColor: '#123653',
       target: budget.staysTarget,
       actual: budget.staysActual,
       targetKey: 'staysTarget' as const,
@@ -81,7 +81,7 @@ export function BudgetOptimizer({
     {
       name: 'Food & Dining',
       detail: `${travelersCount} traveler${travelersCount > 1 ? 's' : ''} × ${durationDays} days`,
-      barColor: '#064B3C',
+      barColor: '#1B6FA0',
       target: budget.foodTarget,
       actual: budget.foodActual,
       targetKey: 'foodTarget' as const,
@@ -90,7 +90,7 @@ export function BudgetOptimizer({
     {
       name: 'Attractions & Activities',
       detail: 'Entry tickets & scheduled tours across itinerary',
-      barColor: '#DCE8DF',
+      barColor: '#C6DCEB',
       target: budget.activitiesTarget,
       actual: budget.activitiesActual,
       targetKey: 'activitiesTarget' as const,
@@ -99,7 +99,7 @@ export function BudgetOptimizer({
     {
       name: 'Local Travel',
       detail: 'City metro, buses & short hops',
-      barColor: '#EDF4EF',
+      barColor: '#DCEFFA',
       target: budget.transitTarget,
       actual: budget.transitActual,
       targetKey: 'transitTarget' as const,
@@ -108,7 +108,7 @@ export function BudgetOptimizer({
     {
       name: 'Other Expenses',
       detail: 'Contingency & incidental reserve',
-      barColor: '#C6B58A',
+      barColor: '#E8B83D',
       target: budget.bufferTarget,
       actual: budget.bufferActual,
       targetKey: 'bufferTarget' as const,
@@ -159,17 +159,17 @@ export function BudgetOptimizer({
           }}
         >
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#0B6B50', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#258BC5', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
               <PieChart size={15} /> Expense Breakdown & Budget Plan
             </div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#123C32' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#123653' }}>
               Financial Summary & Allocation
             </h3>
           </div>
 
           <div className="no-print" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
             {isSaved && (
-              <span style={{ fontSize: '0.8rem', color: '#0B6B50', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontSize: '0.8rem', color: '#258BC5', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <CheckCircle2 size={15} /> Synced
               </span>
             )}
@@ -187,7 +187,7 @@ export function BudgetOptimizer({
 
         {/* Visual Stacked Allocation Bar */}
         <div style={{ marginBottom: '1.5rem' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0B6B50', marginBottom: '0.5rem' }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#258BC5', marginBottom: '0.5rem' }}>
             Visual Budget Distribution ({totalEstimated.toLocaleString()} {currency} Total)
           </div>
           <div
@@ -197,8 +197,8 @@ export function BudgetOptimizer({
               width: '100%',
               borderRadius: '9999px',
               overflow: 'hidden',
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
             }}
           >
             {categories.map((cat) => {
@@ -217,7 +217,7 @@ export function BudgetOptimizer({
               );
             })}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', marginTop: '0.6rem', fontSize: '0.74rem', color: '#748078' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', marginTop: '0.6rem', fontSize: '0.74rem', color: '#4D687F' }}>
             {categories.map((cat) => {
               const pct = totalEstimated > 0 ? Math.round((cat.actual / totalEstimated) * 100) : 0;
               return (
@@ -234,7 +234,7 @@ export function BudgetOptimizer({
         <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
             <thead>
-                <tr style={{ borderBottom: '2px solid #DCE8DF', backgroundColor: '#EDF4EF', textAlign: 'left', color: '#0B6B50' }}>
+                <tr style={{ borderBottom: '2px solid #C6DCEB', backgroundColor: '#DCEFFA', textAlign: 'left', color: '#258BC5' }}>
                 <th style={{ padding: '0.75rem 1rem' }}>Expense Category</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Details</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Price Type</th>
@@ -244,14 +244,14 @@ export function BudgetOptimizer({
             </thead>
             <tbody>
               {categories.map((cat) => (
-                <tr key={cat.name} style={{ borderBottom: '1px solid #EDF4EF' }}>
-                  <td style={{ padding: '0.8rem 1rem', fontWeight: 700, color: '#263A32' }}>
+                <tr key={cat.name} style={{ borderBottom: '1px solid #DCEFFA' }}>
+                  <td style={{ padding: '0.8rem 1rem', fontWeight: 700, color: '#123653' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                       <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: cat.barColor }} />
                       {cat.name}
                     </span>
                   </td>
-                  <td style={{ padding: '0.8rem 1rem', color: '#748078', fontSize: '0.82rem' }}>{cat.detail}</td>
+                  <td style={{ padding: '0.8rem 1rem', color: '#4D687F', fontSize: '0.82rem' }}>{cat.detail}</td>
                   <td style={{ padding: '0.8rem 1rem' }}>
                     <span
                       style={{
@@ -259,17 +259,17 @@ export function BudgetOptimizer({
                         fontWeight: 700,
                         padding: '2px 8px',
                         borderRadius: '9999px',
-                        backgroundColor: cat.priceType === 'Verified Live' ? '#EDF4EF' : '#FAFAF5',
-                        color: cat.priceType === 'Verified Live' ? '#0B6B50' : '#064B3C',
+                        backgroundColor: cat.priceType === 'Verified Live' ? '#DCEFFA' : '#F3F7FA',
+                        color: cat.priceType === 'Verified Live' ? '#258BC5' : '#1B6FA0',
                       }}
                     >
                       {cat.priceType}
                     </span>
                   </td>
-                  <td style={{ padding: '0.8rem 1rem', textAlign: 'right', color: '#748078' }}>
+                  <td style={{ padding: '0.8rem 1rem', textAlign: 'right', color: '#4D687F' }}>
                     {currency} {cat.target.toLocaleString()}
                   </td>
-                  <td style={{ padding: '0.8rem 1rem', textAlign: 'right', fontWeight: 700, color: '#263A32' }}>
+                  <td style={{ padding: '0.8rem 1rem', textAlign: 'right', fontWeight: 700, color: '#123653' }}>
                     <DualPrice
                       amount={cat.actual}
                       currency={currency}
@@ -285,8 +285,8 @@ export function BudgetOptimizer({
               ))}
             </tbody>
             <tfoot>
-              <tr style={{ borderTop: '2px solid #0B6B50', backgroundColor: '#EDF4EF' }}>
-                <td colSpan={4} style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#123C32' }}>
+              <tr style={{ borderTop: '2px solid #258BC5', backgroundColor: '#DCEFFA' }}>
+                <td colSpan={4} style={{ padding: '0.85rem 1rem', fontWeight: 800, color: '#123653' }}>
                   Total Estimated Cost
                 </td>
                 <td style={{ padding: '0.85rem 1rem', textAlign: 'right' }}>
@@ -299,15 +299,15 @@ export function BudgetOptimizer({
                     isInIndia={trip?.isInIndia}
                     size="md"
                     layout="inline"
-                    color="#0B6B50"
+                    color="#258BC5"
                   />
                 </td>
               </tr>
-              <tr style={{ backgroundColor: isOverBudget ? '#FDF2F2' : '#EDF4EF' }}>
-                <td colSpan={4} style={{ padding: '0.85rem 1rem', fontWeight: 800, color: isOverBudget ? '#B4434A' : '#0B6B50' }}>
+              <tr style={{ backgroundColor: isOverBudget ? '#FDF2F2' : '#DCEFFA' }}>
+                <td colSpan={4} style={{ padding: '0.85rem 1rem', fontWeight: 800, color: isOverBudget ? '#E94B4B' : '#258BC5' }}>
                   {isOverBudget ? 'Over Planned Budget By' : 'Remaining Budget'}
                 </td>
-                <td style={{ padding: '0.85rem 1rem', textAlign: 'right', fontWeight: 800, color: isOverBudget ? '#B4434A' : '#0B6B50' }}>
+                <td style={{ padding: '0.85rem 1rem', textAlign: 'right', fontWeight: 800, color: isOverBudget ? '#E94B4B' : '#258BC5' }}>
                   {isOverBudget ? '-' : ''}
                   {currency} {Math.abs(remainingBudget).toLocaleString()}
                 </td>
@@ -340,13 +340,13 @@ export function BudgetOptimizer({
           <div
             style={{
               padding: '0.9rem 1.15rem',
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
               borderRadius: '10px',
               display: 'flex',
               alignItems: 'center',
               gap: '0.75rem',
-              color: '#0B6B50',
+              color: '#258BC5',
               fontSize: '0.86rem',
             }}
           >
@@ -359,8 +359,8 @@ export function BudgetOptimizer({
 
         {/* Target Sliders & Presets */}
         {showSliders && (
-          <div className="no-print" style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #EDF4EF' }}>
-            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0B6B50', marginBottom: '0.6rem', textTransform: 'uppercase' }}>
+          <div className="no-print" style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #DCEFFA' }}>
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#258BC5', marginBottom: '0.6rem', textTransform: 'uppercase' }}>
               Allocation Strategy Presets:
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
@@ -390,8 +390,8 @@ export function BudgetOptimizer({
                   style={{
                     padding: '0.85rem',
                     borderRadius: '10px',
-                    backgroundColor: '#FAFAF5',
-                    border: '1px solid #DCE8DF',
+                    backgroundColor: '#F3F7FA',
+                    border: '1px solid #C6DCEB',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.4rem' }}>
@@ -405,7 +405,7 @@ export function BudgetOptimizer({
                     step={Math.max(10, Math.round(convertCurrency(10, currency)))}
                     value={cat.target}
                     onChange={(e) => handleSliderChange(cat.targetKey, parseInt(e.target.value, 10))}
-                    style={{ width: '100%', accentColor: '#0B6B50', cursor: 'pointer' }}
+                    style={{ width: '100%', accentColor: '#258BC5', cursor: 'pointer' }}
                   />
                 </div>
               ))}
@@ -419,14 +419,14 @@ export function BudgetOptimizer({
         <div className="glass-panel" style={{ padding: '1.85rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#123C32' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#123653' }}>
                 Day-by-Day Expense Schedule
               </h3>
-                <p style={{ color: '#748078', fontSize: '0.84rem' }}>
+                <p style={{ color: '#4D687F', fontSize: '0.84rem' }}>
                 Scheduled activity entry costs combined with daily dining and local transit allowances.
               </p>
             </div>
-            <span style={{ fontSize: '0.8rem', color: '#0B6B50', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '0.8rem', color: '#258BC5', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <Calendar size={14} /> {durationDays} Days
             </span>
           </div>
@@ -434,7 +434,7 @@ export function BudgetOptimizer({
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
               <thead>
-              <tr style={{ borderBottom: '2px solid #DCE8DF', backgroundColor: '#EDF4EF', textAlign: 'left', color: '#0B6B50' }}>
+              <tr style={{ borderBottom: '2px solid #C6DCEB', backgroundColor: '#DCEFFA', textAlign: 'left', color: '#258BC5' }}>
                   <th style={{ padding: '0.7rem 0.9rem' }}>Day</th>
                   <th style={{ padding: '0.7rem 0.9rem' }}>Focus & Date</th>
                   <th style={{ padding: '0.7rem 0.9rem' }}>Activities</th>
@@ -449,17 +449,17 @@ export function BudgetOptimizer({
                   const dayTotal = dayActCost + dailyMealsAllowance + dailyTransitPass;
 
                   return (
-                    <tr key={dp.id} style={{ borderBottom: '1px solid #EDF4EF' }}>
-                      <td style={{ padding: '0.75rem 0.9rem', fontWeight: 800, color: '#0B6B50' }}>
+                    <tr key={dp.id} style={{ borderBottom: '1px solid #DCEFFA' }}>
+                      <td style={{ padding: '0.75rem 0.9rem', fontWeight: 800, color: '#258BC5' }}>
                         Day {dp.dayNumber}
                       </td>
-                      <td style={{ padding: '0.75rem 0.9rem', color: '#263A32', fontWeight: 600 }}>
+                      <td style={{ padding: '0.75rem 0.9rem', color: '#123653', fontWeight: 600 }}>
                         {dp.destinationArea || dp.theme || dp.title}
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{dp.date}</div>
                       </td>
                       <td style={{ padding: '0.75rem 0.9rem' }}>
                         {currency} {dayActCost.toLocaleString()}{' '}
-                          <span style={{ fontSize: '0.72rem', color: '#9AA9A2' }}>
+                          <span style={{ fontSize: '0.72rem', color: '#6B8398' }}>
                           ({dp.activities.length} stops)
                         </span>
                       </td>
@@ -469,7 +469,7 @@ export function BudgetOptimizer({
                       <td style={{ padding: '0.75rem 0.9rem' }}>
                         {currency} {dailyTransitPass.toLocaleString()}
                       </td>
-                      <td style={{ padding: '0.75rem 0.9rem', textAlign: 'right', fontWeight: 800, color: '#0B6B50' }}>
+                      <td style={{ padding: '0.75rem 0.9rem', textAlign: 'right', fontWeight: 800, color: '#258BC5' }}>
                         <DualPrice
                           amount={dayTotal}
                           currency={currency}
@@ -479,7 +479,7 @@ export function BudgetOptimizer({
                           isInIndia={trip.isInIndia}
                           size="sm"
                           layout="inline"
-                          color="#0B6B50"
+                          color="#258BC5"
                         />
                       </td>
                     </tr>

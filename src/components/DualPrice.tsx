@@ -93,9 +93,9 @@ export function DualPrice({
             style={{
               fontSize: subFontSizeMap[size],
               fontWeight: 700,
-              color: '#0B6B50',
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              color: '#258BC5',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
               padding: '1px 7px',
               borderRadius: '9999px',
             }}
@@ -110,9 +110,9 @@ export function DualPrice({
             style={{
               fontSize: subFontSizeMap[size],
               fontWeight: 700,
-              color: '#0B6B50',
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              color: '#258BC5',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
               padding: '1px 7px',
               borderRadius: '9999px',
             }}
@@ -128,9 +128,9 @@ export function DualPrice({
             style={{
               fontSize: subFontSizeMap[size],
               fontWeight: 700,
-              color: '#0B6B50',
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              color: '#258BC5',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
               padding: '1px 7px',
               borderRadius: '9999px',
             }}
@@ -164,13 +164,13 @@ export function DualPrice({
             gap: '0.3rem',
             fontSize: subFontSizeMap[size],
             fontWeight: 700,
-            color: '#0B6B50',
+            color: '#258BC5',
           }}
         >
           <span
             style={{
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
               padding: '1px 7px',
               borderRadius: '6px',
             }}
@@ -189,13 +189,13 @@ export function DualPrice({
             gap: '0.3rem',
             fontSize: subFontSizeMap[size],
             fontWeight: 700,
-            color: '#0B6B50',
+            color: '#258BC5',
           }}
         >
           <span
             style={{
-              backgroundColor: '#EDF4EF',
-              border: '1px solid #DCE8DF',
+              backgroundColor: '#DCEFFA',
+              border: '1px solid #C6DCEB',
               padding: '1px 7px',
               borderRadius: '6px',
             }}

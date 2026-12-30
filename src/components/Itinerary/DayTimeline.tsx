@@ -359,9 +359,9 @@ export function DayTimeline({
                   alignItems: 'flex-start',
                   padding: '0.55rem 1rem',
                   borderRadius: '10px',
-                  backgroundColor: isActive ? '#0B6B50' : '#FFFFFF',
-                  color: isActive ? '#FFFFFF' : '#263A32',
-                  border: `1px solid ${isActive ? '#0B6B50' : '#DCE8DF'}`,
+                  backgroundColor: isActive ? '#258BC5' : '#FFFFFF',
+                  color: isActive ? '#FFFFFF' : '#123653',
+                  border: `1px solid ${isActive ? '#258BC5' : '#C6DCEB'}`,
                   minWidth: '128px',
                   textAlign: 'left',
                   transition: 'all var(--transition-fast)',
@@ -420,11 +420,11 @@ export function DayTimeline({
                     alignItems: 'center',
                     gap: '0.5rem',
                     paddingBottom: '0.4rem',
-                    borderBottom: '1px solid #EDF4EF',
+                    borderBottom: '1px solid #DCEFFA',
                   }}
                 >
                   {icon}
-                  <h4 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#0B6B50' }}>
+                  <h4 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#258BC5' }}>
                     {slotTitle}
                   </h4>
                 </div>
@@ -441,8 +441,8 @@ export function DayTimeline({
                         }}
                         style={{
                           borderRadius: 'var(--radius-md)',
-                          outline: isSelected ? '2.5px solid #0B6B50' : 'none',
-                          boxShadow: isSelected ? '0 0 0 4px rgba(11, 107, 80, 0.14)' : 'none',
+                          outline: isSelected ? '2.5px solid #258BC5' : 'none',
+                          boxShadow: isSelected ? '0 0 0 4px rgba(37, 139, 197, 0.14)' : 'none',
                           transition: 'outline 0.18s ease, box-shadow 0.18s ease',
                           cursor: 'pointer',
                         }}
@@ -492,14 +492,14 @@ export function DayTimeline({
                   flexWrap: 'wrap',
                   gap: '1rem',
                   paddingBottom: '1rem',
-                  borderBottom: '1px solid #EDF4EF',
+                  borderBottom: '1px solid #DCEFFA',
                 }}
               >
                 <div style={{ flex: '1 1 320px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
                     <span
                       style={{
-                        backgroundColor: '#0B6B50',
+                        backgroundColor: '#258BC5',
                         color: '#FFFFFF',
                         fontSize: '0.78rem',
                         fontWeight: 800,
@@ -509,7 +509,7 @@ export function DayTimeline({
                     >
                       Day {dp.dayNumber}
                     </span>
-                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0B6B50' }}>
+                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#258BC5' }}>
                       {formatDateWithWeekday(dp.date)}
                     </span>
                     {dp.destinationArea && (
@@ -520,9 +520,9 @@ export function DayTimeline({
                           gap: '4px',
                           fontSize: '0.76rem',
                           fontWeight: 600,
-                          color: '#0B6B50',
-                          backgroundColor: '#EFF5EC',
-                          border: '1px solid #DCE8DF',
+                          color: '#258BC5',
+                          backgroundColor: '#F3F7FA',
+                          border: '1px solid #C6DCEB',
                           padding: '2px 9px',
                           borderRadius: '9999px',
                         }}
@@ -532,7 +532,7 @@ export function DayTimeline({
                     )}
                   </div>
 
-                  <h3 style={{ fontSize: '1.28rem', fontWeight: 800, color: '#263A32', marginBottom: '0.25rem' }}>
+                  <h3 style={{ fontSize: '1.28rem', fontWeight: 800, color: '#123653', marginBottom: '0.25rem' }}>
                     {dp.theme || dp.title}
                   </h3>
                   {dp.notes && (
@@ -545,9 +545,9 @@ export function DayTimeline({
                     style={{
                       textAlign: 'right',
                       padding: '0.45rem 0.85rem',
-                      backgroundColor: '#EFF5EC',
+                      backgroundColor: '#F3F7FA',
                       borderRadius: '8px',
-                      border: '1px solid #DCE8DF',
+                      border: '1px solid #C6DCEB',
                     }}
                   >
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)', textTransform: 'uppercase', fontWeight: 700 }}>
@@ -561,7 +561,7 @@ export function DayTimeline({
                       localCurrency={trip.localCurrency}
                       isInIndia={trip.isInIndia}
                       size="md"
-                      color="#0B6B50"
+                      color="#258BC5"
                     />
                   </div>
 
@@ -597,7 +597,7 @@ export function DayTimeline({
                   style={{
                     padding: '2rem',
                     textAlign: 'center',
-                    backgroundColor: '#EFF5EC',
+                    backgroundColor: '#F3F7FA',
                     borderRadius: '12px',
                     color: 'var(--text-muted)',
                     fontSize: '0.9rem',
@@ -608,9 +608,9 @@ export function DayTimeline({
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                  {renderSlotSection('Morning Schedule (09:00 – 12:30)', morningActs, <Sun size={17} color="#0B6B50" />)}
-                  {renderSlotSection('Afternoon Highlights (13:00 – 17:30)', afternoonActs, <Sunset size={17} color="#0B6B50" />)}
-                  {renderSlotSection('Evening Experience (18:00 – 22:30)', eveningActs, <Moon size={17} color="#0B6B50" />)}
+                  {renderSlotSection('Morning Schedule (09:00 – 12:30)', morningActs, <Sun size={17} color="#258BC5" />)}
+                  {renderSlotSection('Afternoon Highlights (13:00 – 17:30)', afternoonActs, <Sunset size={17} color="#258BC5" />)}
+                  {renderSlotSection('Evening Experience (18:00 – 22:30)', eveningActs, <Moon size={17} color="#258BC5" />)}
                 </div>
               )}
             </section>

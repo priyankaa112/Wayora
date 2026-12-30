@@ -134,9 +134,9 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
                     fontWeight: 800,
                     letterSpacing: '0.04em',
                     backgroundColor:
-                      trackingData.status === 'ACTIVE' ? '#EDF4EF' : '#EFF5EC',
-                    color: '#0B6B50',
-                    border: '1px solid #DCE8DF',
+                      trackingData.status === 'ACTIVE' ? '#DCEFFA' : '#F3F7FA',
+                    color: '#258BC5',
+                    border: '1px solid #C6DCEB',
                   }}
                 >
                   ● {trackingData.status}
@@ -165,11 +165,11 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
               gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
               alignItems: 'center',
               gap: '1.5rem',
-              backgroundColor: '#EFF5EC',
+              backgroundColor: '#F3F7FA',
               padding: '1.5rem',
               borderRadius: 'var(--radius-md)',
               marginBottom: '1.5rem',
-              border: '1px solid #DCE8DF',
+              border: '1px solid #C6DCEB',
             }}
           >
             {/* Origin */}
@@ -183,7 +183,7 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Gate {trackingData.departure.gate || 'TBD'} • Terminal {trackingData.departure.terminal || '1'}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#0B6B50', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: '0.75rem', color: '#258BC5', marginTop: '0.35rem' }}>
                 Departed: {trackingData.departure.scheduled.replace('T', ' ').substring(0, 16)}
               </div>
             </div>
@@ -192,7 +192,7 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem', minWidth: '120px' }}>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>EN ROUTE</div>
               <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-                <div style={{ flex: 1, height: '2px', backgroundColor: '#C6B58A' }} />
+                <div style={{ flex: 1, height: '2px', backgroundColor: '#E8B83D' }} />
                 <div
                   style={{
                     width: '32px',
@@ -202,14 +202,14 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    border: '1px solid #0B6B50',
+                    border: '1px solid #258BC5',
                   }}
                 >
-                  <Plane size={16} color="#0B6B50" style={{ transform: 'rotate(45deg)' }} />
+                  <Plane size={16} color="#258BC5" style={{ transform: 'rotate(45deg)' }} />
                 </div>
-                <div style={{ flex: 1, height: '2px', backgroundColor: '#C6B58A' }} />
+                <div style={{ flex: 1, height: '2px', backgroundColor: '#E8B83D' }} />
               </div>
-              <div style={{ fontSize: '0.7rem', color: '#0B6B50', fontWeight: 600 }}>On Schedule</div>
+              <div style={{ fontSize: '0.7rem', color: '#258BC5', fontWeight: 600 }}>On Schedule</div>
             </div>
 
             {/* Destination */}
@@ -223,7 +223,7 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Gate {trackingData.arrival.gate || 'TBD'} • Terminal {trackingData.arrival.terminal || 'Intl'}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#0B6B50', marginTop: '0.35rem' }}>
+              <div style={{ fontSize: '0.75rem', color: '#258BC5', marginTop: '0.35rem' }}>
                 Estimated: {trackingData.arrival.scheduled.replace('T', ' ').substring(0, 16)}
               </div>
             </div>
@@ -236,10 +236,10 @@ export function FlightTrackerCard({ initialFlightNumber = 'SW-824' }: FlightTrac
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
                 gap: '1rem',
-                backgroundColor: '#EFF5EC',
+                backgroundColor: '#F3F7FA',
                 padding: '1rem',
                 borderRadius: 'var(--radius-md)',
-                border: '1px solid #DCE8DF',
+                border: '1px solid #C6DCEB',
               }}
             >
               <div>

@@ -53,9 +53,10 @@ export function Navbar() {
           position: 'sticky',
           top: 0,
           zIndex: 1000,
-          backgroundColor: 'rgba(250, 250, 245, 0.96)',
-          borderBottom: '1px solid #DCE8DF',
+          backgroundColor: '#123653',
+          borderBottom: '1px solid rgba(220, 239, 250, 0.18)',
           padding: '0.85rem 0',
+          boxShadow: '0 4px 18px rgba(18, 54, 83, 0.16)',
         }}
       >
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -67,7 +68,7 @@ export function Navbar() {
                   width: '38px',
                   height: '38px',
                   borderRadius: '10px',
-                  backgroundColor: '#0B6B50',
+                  backgroundColor: '#258BC5',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -82,7 +83,7 @@ export function Navbar() {
                   fontSize: '1.45rem',
                   fontWeight: 800,
                   letterSpacing: '-0.02em',
-                  color: '#123C32',
+                  color: '#FFFFFF',
                 }}
               >
                 Wayora
@@ -92,7 +93,7 @@ export function Navbar() {
               style={{
                 display: 'block',
                 fontSize: '0.65rem',
-                color: '#748078',
+                color: '#DCEFFA',
                 textTransform: 'uppercase',
                 letterSpacing: '0.12em',
                 fontWeight: 600,
@@ -113,7 +114,7 @@ export function Navbar() {
                 gap: '0.4rem',
                 fontSize: '0.92rem',
                 fontWeight: 600,
-                color: pathname === '/' ? '#0B6B50' : '#263A32',
+                color: pathname === '/' ? '#E8B83D' : '#FFFFFF',
                 transition: 'color var(--transition-fast)',
                 fontFamily: 'var(--font-display)',
               }}
@@ -131,7 +132,7 @@ export function Navbar() {
                 gap: '0.45rem',
                 fontSize: '0.92rem',
                 fontWeight: 600,
-                color: pathname === '/plan' ? '#0B6B50' : '#263A32',
+                color: pathname === '/plan' ? '#E8B83D' : '#FFFFFF',
                 transition: 'color var(--transition-fast)',
                 fontFamily: 'var(--font-display)',
               }}
@@ -148,7 +149,7 @@ export function Navbar() {
                 gap: '0.45rem',
                 fontSize: '0.92rem',
                 fontWeight: 600,
-                color: pathname === '/trips' ? '#0B6B50' : '#263A32',
+                color: pathname === '/trips' ? '#E8B83D' : '#FFFFFF',
                 transition: 'color var(--transition-fast)',
                 fontFamily: 'var(--font-display)',
               }}
@@ -164,12 +165,12 @@ export function Navbar() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
-                background: '#EDF4EF',
-                border: '1px solid #DCE8DF',
+                background: 'rgba(220, 239, 250, 0.14)',
+                border: '1px solid rgba(220, 239, 250, 0.35)',
                 padding: '0.35rem 0.78rem',
                 borderRadius: 'var(--radius-full)',
                 fontSize: '0.78rem',
-                color: '#263A32',
+                color: '#FFFFFF',
                 fontFamily: 'var(--font-display)',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -177,18 +178,18 @@ export function Navbar() {
               }}
               title="Inspect Live vs Demo Provider APIs"
             >
-              <Radio size={12} color="#0B6B50" />
+              <Radio size={12} color="#16866B" />
               <span>
-                {t('nav.apis')}: <b style={{ color: '#0B6B50' }}>{liveCount} {t('nav.live')}</b> /{' '}
-                <b style={{ color: '#064B3C' }}>{demoCount} {t('nav.demo')}</b>
+                {t('nav.apis')}: <b style={{ color: '#DCEFFA' }}>{liveCount} {t('nav.live')}</b> /{' '}
+                <b style={{ color: '#E8B83D' }}>{demoCount} {t('nav.demo')}</b>
               </span>
             </button>
           </nav>
 
           {/* Right Action */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', border: '1px solid #DCE8DF', borderRadius: 'var(--radius-full)', padding: '0.28rem 0.55rem', backgroundColor: '#FFFFFF' }}>
-              <Globe size={14} color="#0B6B50" />
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', border: '1px solid #C6DCEB', borderRadius: 'var(--radius-full)', padding: '0.28rem 0.55rem', backgroundColor: '#FFFFFF' }}>
+              <Globe size={14} color="#258BC5" />
               <select
                 aria-label={t('nav.language')}
                 value={language}
@@ -196,7 +197,7 @@ export function Navbar() {
                 style={{
                   border: 'none',
                   background: 'transparent',
-                  color: '#263A32',
+                  color: '#123653',
                   fontSize: '0.78rem',
                   fontWeight: 600,
                   outline: 'none',
@@ -221,7 +222,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="mobile-menu-btn"
               style={{
-                color: 'var(--text-main)',
+                color: '#FFFFFF',
                 padding: '0.5rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -249,25 +250,25 @@ export function Navbar() {
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#123653', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
             >
-              <Home size={18} color="#0B6B50" />
+              <Home size={18} color="#258BC5" />
               {t('nav.home')}
             </Link>
             <Link
               href="/plan"
               onClick={() => setMobileMenuOpen(false)}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#123653', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
             >
-              <Sparkles size={18} stroke="#0B6B50" />
+              <Sparkles size={18} stroke="#258BC5" />
               {t('nav.plan')}
             </Link>
             <Link
               href="/trips"
               onClick={() => setMobileMenuOpen(false)}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#263A32', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#123653', fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}
             >
-              <BookmarkCheck size={18} color="#0B6B50" />
+              <BookmarkCheck size={18} color="#258BC5" />
               {t('nav.saved')}
             </Link>
             <button
@@ -279,14 +280,14 @@ export function Navbar() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.6rem',
-                color: '#748078',
+                color: '#4D687F',
                 textAlign: 'left',
                 fontSize: '0.9rem',
                 fontWeight: 600,
                 fontFamily: 'var(--font-display)',
               }}
             >
-              <ShieldCheck size={18} color="#0B6B50" />
+              <ShieldCheck size={18} color="#258BC5" />
               {t('nav.apis')} ({liveCount} {t('nav.live')} / {demoCount} {t('nav.demo')})
             </button>
           </div>

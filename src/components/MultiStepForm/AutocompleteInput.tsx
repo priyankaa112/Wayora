@@ -128,9 +128,9 @@ export function AutocompleteInput({
             maxHeight: '220px',
             overflowY: 'auto',
             backgroundColor: '#FFFFFF',
-            border: '1px solid #DCE8DF',
+            border: '1px solid #C6DCEB',
             borderRadius: 'var(--radius-md)',
-            boxShadow: '0 8px 24px rgba(18, 60, 50, 0.12)',
+            boxShadow: '0 8px 24px rgba(18, 54, 83, 0.12)',
             listStyle: 'none',
             padding: '0.25rem',
             margin: 0,
@@ -152,8 +152,8 @@ export function AutocompleteInput({
                   padding: '0.5rem 0.75rem',
                   borderRadius: '6px',
                   fontSize: '0.88rem',
-                  color: '#263A32',
-                  backgroundColor: isActive ? '#EDF4EF' : 'transparent',
+                  color: '#123653',
+                  backgroundColor: isActive ? '#DCEFFA' : 'transparent',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -162,7 +162,7 @@ export function AutocompleteInput({
               >
                 <span style={{ fontWeight: 500 }}>{opt.label}</span>
                 {opt.sublabel && (
-                  <span style={{ fontSize: '0.75rem', color: '#748078', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.75rem', color: '#4D687F', fontWeight: 600 }}>
                     {opt.sublabel}
                   </span>
                 )}
