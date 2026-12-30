@@ -66,6 +66,7 @@ export function TripWizard() {
   const [destCountry, setDestCountry] = useState('');
   const [destCity, setDestCity] = useState('');
   const [budgetInput, setBudgetInput] = useState('');
+  const [travelersInput, setTravelersInput] = useState('1');
 
   const [formData, setFormData] = useState<TripWizardFormData>({
     origin: '',
@@ -176,35 +177,36 @@ export function TripWizard() {
   };
 
   const handleTravelerTypeSelect = (type: TravelerType) => {
+    const defaultCount = DEFAULT_TRAVELERS_BY_TYPE[type];
+    setTravelersInput(String(defaultCount));
     setFormData((prev) => ({
       ...prev,
       travelerType: type,
-      travelersCount: DEFAULT_TRAVELERS_BY_TYPE[type],
+      travelersCount: defaultCount,
     }));
   };
 
   const handleTravelersCountChange = (rawValue: string) => {
+    // Allow clearing/typing freely, especially for Group of Friends custom count
+    setTravelersInput(rawValue);
     const parsed = parseInt(rawValue, 10);
     if (isNaN(parsed) || parsed < 1) {
-      setFormData((prev) => ({ ...prev, travelersCount: 1, travelerType: 'SOLO' }));
       return;
     }
-    const clamped = Math.min(16, parsed);
-    setFormData((prev) => {
-      let syncedType = prev.travelerType;
-      if (clamped === 1) {
-        syncedType = 'SOLO';
-      } else if (clamped === 2 && (prev.travelerType === 'SOLO' || prev.travelerType === 'COUPLE')) {
-        syncedType = 'COUPLE';
-      } else if (clamped > 2 && (prev.travelerType === 'SOLO' || prev.travelerType === 'COUPLE')) {
-        syncedType = 'FRIENDS';
-      }
-      return {
-        ...prev,
-        travelersCount: clamped,
-        travelerType: syncedType,
-      };
-    });
+    const clamped = Math.min(99, parsed);
+    setFormData((prev) => ({
+      ...prev,
+      travelersCount: clamped,
+      // Keep Group of Friends selected when user enters a custom count
+      travelerType:
+        prev.travelerType === 'FRIENDS'
+          ? 'FRIENDS'
+          : clamped === 1
+          ? 'SOLO'
+          : clamped === 2 && prev.travelerType === 'SOLO'
+          ? 'COUPLE'
+          : prev.travelerType,
+    }));
   };
 
   const handleBudgetInputChange = (rawValue: string) => {
@@ -223,6 +225,12 @@ export function TripWizard() {
       if (!formData.startDate || !formData.endDate) return 'Please select both start and end dates.';
       if (Date.parse(formData.endDate) < Date.parse(formData.startDate)) {
         return 'End date must be on or after the start date.';
+      }
+    }
+    if (currentStep === 2) {
+      const parsedCount = parseInt(travelersInput, 10);
+      if (travelersInput.trim() === '' || isNaN(parsedCount) || parsedCount < 1) {
+        return 'Please enter a valid number of travelers (at least 1).';
       }
     }
     if (currentStep === 3) {
@@ -553,14 +561,15 @@ export function TripWizard() {
                   id="travelers-count"
                   type="number"
                   min="1"
-                  max="16"
+                  max="99"
                   className="form-input"
                   style={{ maxWidth: '140px' }}
-                  value={formData.travelersCount}
+                  value={travelersInput}
                   onChange={(e) => handleTravelersCountChange(e.target.value)}
                 />
                 <span style={{ color: '#748078', fontSize: '0.85rem' }}>
                   {formData.travelersCount === 1 ? 'traveler' : 'travelers in party'}
+                  {formData.travelerType === 'FRIENDS' ? ' (enter your own group size)' : ''}
                 </span>
               </div>
             </div>

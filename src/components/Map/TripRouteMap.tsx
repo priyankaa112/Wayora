@@ -20,7 +20,10 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
   const layerGroupRef = useRef<any>(null);
   const [selectedDay, setSelectedDay] = useState<number>(activeDay);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
-  const [mapProvider, setMapProvider] = useState<'LEAFLET' | 'GOOGLE'>('LEAFLET');
+  const [mapProvider, setMapProvider] = useState<'LEAFLET' | 'GOOGLE'>(() =>
+    googleMapsConfigured() ? 'GOOGLE' : 'LEAFLET'
+  );
+  const [travelMode, setTravelMode] = useState<'driving' | 'walking' | 'bicycling'>('driving');
 
   useEffect(() => {
     setSelectedDay(activeDay);
@@ -136,11 +139,16 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
 
         const marker = L.marker([act.lat, act.lng], { icon: customIcon }).addTo(layerGroupRef.current);
 
+        const imgHtml = act.imageUrl
+          ? `<img src="${act.imageUrl}" alt="${act.title}" style="width:100%;height:96px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
+          : '';
         marker.bindPopup(`
-          <div style="font-family: sans-serif; font-size: 13px; max-width: 220px; color: #263A32;">
-            <div style="font-weight: bold; color: #0B6B50; margin-bottom: 4px;">Stop ${idx + 1}: ${act.title}</div>
+          <div style="font-family: sans-serif; font-size: 13px; max-width: 230px; color: #263A32;">
+            ${imgHtml}
+            <div style="font-weight: bold; color: #0B6B50; margin-bottom: 3px;">Stop ${idx + 1}: ${act.title}</div>
+            ${act.address ? `<div style="font-size: 10px; color: #748078; margin-bottom: 3px;">📍 ${act.address}</div>` : ''}
             <div style="font-size: 11px; color: #526356; margin-bottom: 4px;">${act.suggestedArrivalTime || act.timeSlot} • ${act.durationMinutes} mins</div>
-            <div style="font-size: 11px;">${act.description.substring(0, 90)}...</div>
+            <div style="font-size: 11px;">${act.description.substring(0, 90)}${act.description.length > 90 ? '...' : ''}</div>
           </div>
         `);
       }
@@ -186,6 +194,21 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
 
   const totalDayKm = Math.round(dayLegs.reduce((s, l) => s + l.distKm, 0) * 10) / 10;
   const totalDayTravelMins = dayLegs.reduce((s, l) => s + l.mins, 0);
+
+  // Build Google Maps Directions URL using exact day-wise attraction coordinates/addresses
+  const dayStops = (currentDayPlan?.activities || []).filter((a) => (a.lat && a.lng) || a.address);
+  const googleDirectionsUrl = (() => {
+    if (dayStops.length === 0) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(trip.destination)}`;
+    }
+    const formatPoint = (a: typeof dayStops[number]) =>
+      a.lat && a.lng ? `${a.lat},${a.lng}` : a.address || `${a.title}, ${trip.destination}`;
+    const origin = formatPoint(dayStops[0]);
+    const destination = formatPoint(dayStops[dayStops.length - 1]);
+    const waypoints = dayStops.slice(1, -1).map(formatPoint).join('|');
+    const base = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${travelMode}`;
+    return waypoints ? `${base}&waypoints=${encodeURIComponent(waypoints)}` : base;
+  })();
 
   return (
     <div className="glass-panel" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -258,7 +281,7 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
             </>
           )}
 
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
             {trip.dayPlans.map((dp) => {
               const isActive = selectedDay === dp.dayNumber;
               return (
@@ -284,6 +307,54 @@ export function TripRouteMap({ trip, activeDay = 1, onSelectDay }: TripRouteMapP
                 </button>
               );
             })}
+          </div>
+
+          {/* Travel Mode Selector & Get Directions */}
+          <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            {(
+              [
+                { id: 'driving', label: 'Drive' },
+                { id: 'walking', label: 'Walk' },
+                { id: 'bicycling', label: 'Cycle' },
+              ] as const
+            ).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setTravelMode(m.id)}
+                style={{
+                  padding: '0.32rem 0.65rem',
+                  borderRadius: 'var(--radius-full)',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  backgroundColor: travelMode === m.id ? '#254D35' : '#FFFFFF',
+                  color: travelMode === m.id ? '#FFFFFF' : '#526747',
+                  border: `1px solid ${travelMode === m.id ? '#254D35' : '#DCE8DF'}`,
+                }}
+              >
+                {m.label}
+              </button>
+            ))}
+
+            <a
+              href={googleDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.36rem 0.8rem',
+                borderRadius: 'var(--radius-full)',
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                backgroundColor: '#26734F',
+                color: '#FFFFFF',
+                textDecoration: 'none',
+              }}
+            >
+              <Navigation size={12} /> Get Directions
+            </a>
           </div>
         </div>
       </div>

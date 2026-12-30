@@ -73,32 +73,6 @@ export function Footer() {
               Zero Hallucinated Availability
             </div>
           </div>
-
-          {/* Integrations */}
-          <div>
-            <h4 style={{ fontSize: '0.85rem', marginBottom: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#0B6B50', fontFamily: 'var(--font-display)', fontWeight: 700 }}>
-              Supported APIs
-            </h4>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-              {['Amadeus', 'Google Places', 'OpenWeather', 'Gemini AI', 'OpenStreetMap', 'Prisma ORM'].map((tech) => (
-                <span
-                  key={tech}
-                  style={{
-                    fontSize: '0.74rem',
-                    padding: '0.25rem 0.6rem',
-                    borderRadius: '6px',
-                    backgroundColor: '#FFFFFF',
-                    color: '#0B6B50',
-                    border: '1px solid #DCE8DF',
-                    fontWeight: 600,
-                    fontFamily: 'var(--font-display)',
-                  }}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div
