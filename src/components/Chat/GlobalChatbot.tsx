@@ -61,17 +61,36 @@ export function GlobalChatbot() {
       const res = await fetch('/api/global-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text, history: messages.slice(-5) }),
+        body: JSON.stringify({
+          message: text,
+          history: messages
+            .filter((m) => m.id !== 'welcome' && m.id !== 'error')
+            .slice(-10)
+            .map((m) => ({ role: m.role, content: m.content })),
+        }),
       });
 
-      if (!res.ok) throw new Error('Failed to connect to assistant');
+      const data = await res.json().catch(() => null);
 
-      const data = await res.json();
-      
+      if (!res.ok || !data?.success) {
+        const friendlyErr =
+          data?.error || 'Sorry, I could not generate a response right now. Please try again.';
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `error-${Date.now()}`,
+            role: 'assistant',
+            content: `⚠️ ${friendlyErr}`,
+            createdAt: new Date().toISOString(),
+          },
+        ]);
+        return;
+      }
+
       const assistantMsg: GlobalMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: data.reply || "I'm sorry, I'm having trouble processing that right now.",
+        content: data.reply,
         createdAt: new Date().toISOString(),
       };
 
@@ -80,9 +99,9 @@ export function GlobalChatbot() {
       setMessages((prev) => [
         ...prev,
         {
-          id: 'error',
+          id: `error-${Date.now()}`,
           role: 'assistant',
-          content: "⚠️ I'm having trouble connecting to the network. Please check your connection and try again.",
+          content: "⚠️ I'm having trouble connecting to the AI service right now. Please check your connection and try again.",
           createdAt: new Date().toISOString(),
         },
       ]);
@@ -216,7 +235,9 @@ export function GlobalChatbot() {
                     backgroundColor: m.role === 'user' ? '#0B6B50' : '#FFFFFF',
                     color: m.role === 'user' ? '#FFFFFF' : '#263A32',
                     fontSize: '0.9rem',
-                    lineHeight: 1.5,
+                    lineHeight: 1.55,
+                    whiteSpace: 'pre-wrap',
+                    wordBreak: 'break-word',
                     boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                     border: m.role === 'user' ? 'none' : '1px solid #DCE8DF',
                   }}
